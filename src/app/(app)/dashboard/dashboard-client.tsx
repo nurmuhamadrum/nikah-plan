@@ -383,7 +383,7 @@ export function DashboardClient({
                 <div className="grid grid-cols-1 lg:grid-cols-3 gap-2 pt-1.5">
                   <div className="flex items-center justify-between lg:block rounded-xl bg-white/10 px-3 py-2 border border-white/12 backdrop-blur-sm">
                     <p className="text-[11px] lg:text-[10px] font-medium text-cream-200/85">
-                      Target Bujet
+                      Target Budget
                     </p>
                     <p className="text-xs lg:text-sm font-bold text-cream-50 tabular-nums lg:truncate lg:mt-0.5">
                       {formatIDR(metrics.targetBudget)}

@@ -750,7 +750,7 @@ ALTER TABLE public.promo_codes ENABLE ROW LEVEL SECURITY;
 
 INSERT INTO public.promo_codes (code, discount_type, discount_value, description, is_active)
 VALUES
-    ('NIKAH2026', 'PERCENT', 15, 'Diskon 15% Spesial Calon Pengantin 2026', TRUE),
+    ('NIKAH2027', 'PERCENT', 15, 'Diskon 15% Spesial Calon Pengantin 2026', TRUE),
     ('COUPLE20', 'FIXED', 20000, 'Potongan langsung Rp20.000', TRUE),
     ('EARLYBIRD', 'PERCENT', 20, 'Diskon 20% Early Bird', TRUE)
 ON CONFLICT (code) DO NOTHING;
@@ -793,8 +793,8 @@ VALUES
     'announcement',
     '{
       "enabled": true,
-      "text": "Promo Calon Pengantin 2026: Gunakan kode NIKAH2026 saat checkout untuk diskon 15%!",
-      "promoCode": "NIKAH2026"
+      "text": "Promo Calon Pengantin 2026: Gunakan kode NIKAH2027 saat checkout untuk diskon 15%!",
+      "promoCode": "NIKAH2027"
     }'::jsonb
 ),
 (

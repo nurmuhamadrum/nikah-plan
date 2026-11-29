@@ -45,8 +45,8 @@ export const DEFAULT_HERO_CONTENT: HeroContent = {
 
 export const DEFAULT_ANNOUNCEMENT_CONTENT: AnnouncementContent = {
   enabled: false,
-  text: "Promo Calon Pengantin 2026: Gunakan kode NIKAH2026 saat checkout untuk diskon 15%!",
-  promoCode: "NIKAH2026",
+  text: "Promo Calon Pengantin 2027: Gunakan kode NIKAH2027 saat checkout untuk diskon 15%!",
+  promoCode: "NIKAH2027",
 };
 
 export const DEFAULT_EXCHANGE_RATES: Record<string, number> = {

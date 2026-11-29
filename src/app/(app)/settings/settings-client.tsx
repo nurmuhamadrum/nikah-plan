@@ -387,7 +387,7 @@ export function SettingsClient({
                     Target Budget &amp; Profil
                   </p>
                   <p className="text-[11px] text-[#5F6978] truncate">
-                    Ubah nama, tanggal &amp; target bujet
+                    Ubah nama, tanggal &amp; target budget
                   </p>
                 </div>
               </div>

@@ -597,7 +597,7 @@ export function CheckoutClient({
                   <div className="flex gap-2">
                     <Input
                       id="promo-code"
-                      placeholder="Contoh: NIKAH2026"
+                      placeholder="Contoh: NIKAH2027"
                       value={promoInput}
                       onChange={(e) =>
                         setPromoInput(e.target.value.toUpperCase())

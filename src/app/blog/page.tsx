@@ -60,7 +60,7 @@ export default function BlogIndexPage() {
           </h1>
           <p className="text-sm sm:text-base text-[#5F6978] leading-relaxed">
             Artikel praktis untuk calon pengantin Indonesia — mulai dari rincian
-            bujet 50 juta, pembagian biaya dua keluarga, hingga strategi
+            budget 50 juta, pembagian biaya dua keluarga, hingga strategi
             mengelola angpao resepsi.
           </p>
         </div>
