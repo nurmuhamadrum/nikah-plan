@@ -25,6 +25,7 @@ import {
 } from "lucide-react";
 import { calculateWeddingPreview } from "@/lib/plans";
 import { formatIDR, formatNumberID } from "@/lib/utils";
+import { trackEvent } from "@/lib/analytics";
 import { Slider } from "@/components/ui/slider";
 
 const BUDGET_PRESETS = [75000000, 150000000, 250000000, 400000000];
@@ -238,7 +239,10 @@ export function InteractiveBudgetPreview() {
         <div className="grid grid-cols-2 sm:inline-flex w-full sm:w-auto rounded-full bg-[#F4F5F7] p-1 border border-black/[0.05]">
           <button
             type="button"
-            onClick={() => setActiveTab("wedding")}
+            onClick={() => {
+              setActiveTab("wedding");
+              trackEvent("try_sandbox", { label: "wedding_tab" });
+            }}
             className={`relative flex items-center justify-center rounded-full px-3 py-1.5 text-[11px] font-semibold transition-colors ${activeTab === "wedding"
               ? "text-white"
               : "text-[#5F6978] hover:text-[#141618]"
@@ -258,7 +262,10 @@ export function InteractiveBudgetPreview() {
           </button>
           <button
             type="button"
-            onClick={() => setActiveTab("honeymoon")}
+            onClick={() => {
+              setActiveTab("honeymoon");
+              trackEvent("try_sandbox", { label: "honeymoon_tab" });
+            }}
             className={`relative flex items-center justify-center rounded-full px-3 py-1.5 text-[11px] font-semibold transition-colors ${activeTab === "honeymoon"
               ? "text-white"
               : "text-[#5F6978] hover:text-[#141618]"

@@ -115,6 +115,7 @@ export type Workspace = {
   monthly_saving_bride?: number;
   plan: PlanType;
   invite_code: string;
+  referral_code?: string | null;
   onboarding_completed: boolean;
   created_at: string;
   updated_at: string;
@@ -347,6 +348,20 @@ export type InvitationRsvp = {
   created_at: string;
 };
 
+export type ReferralRedemptionStatus = "PENDING" | "COMPLETED" | "EXPIRED";
+
+export type ReferralRedemptionRow = {
+  id: string;
+  referrer_workspace_id: string;
+  referred_user_id: string;
+  order_id: string;
+  referral_code: string;
+  discount_amount: number;
+  status: ReferralRedemptionStatus;
+  created_at: string;
+  completed_at: string | null;
+};
+
 export type Database = {
   public: {
     Tables: {
@@ -492,6 +507,19 @@ export type Database = {
         Insert: Partial<WorkspaceActivity> &
           Pick<WorkspaceActivity, "workspace_id" | "actor_name" | "summary">;
         Update: Partial<WorkspaceActivity>;
+        Relationships: [];
+      };
+      referral_redemptions: {
+        Row: ReferralRedemptionRow;
+        Insert: Partial<ReferralRedemptionRow> &
+          Pick<
+            ReferralRedemptionRow,
+            | "referrer_workspace_id"
+            | "referred_user_id"
+            | "order_id"
+            | "referral_code"
+          >;
+        Update: Partial<ReferralRedemptionRow>;
         Relationships: [];
       };
     };

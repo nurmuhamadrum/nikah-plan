@@ -8,6 +8,7 @@ import {
   getDynamicPricingPlans,
 } from "@/lib/dynamic-config";
 import { getAppUrl } from "@/lib/utils";
+import { buildFallbackReferralCode } from "@/lib/referral";
 import { SettingsClient } from "./settings-client";
 
 export const metadata: Metadata = {
@@ -26,13 +27,18 @@ export default async function SettingsPage() {
   if (!bundle) redirect("/onboarding");
 
   // Jalankan query pendukung secara paralel untuk memangkas latency perpindahan tab
-  const [membersRes, adminFlag, plans] = await Promise.all([
+  const [membersRes, adminFlag, plans, referralRes] = await Promise.all([
     supabase
       .from("workspace_members")
       .select("user_id, role")
       .eq("workspace_id", bundle.workspace.id),
     isUserAdmin(profile.id, profile.email),
     getDynamicPricingPlans(),
+    supabase
+      .from("referral_redemptions")
+      .select("id", { count: "exact", head: true })
+      .eq("referrer_workspace_id", bundle.workspace.id)
+      .eq("status", "COMPLETED"),
   ]);
 
   const memberRows = membersRes.data ?? [];
@@ -58,7 +64,15 @@ export default async function SettingsPage() {
     };
   });
 
-  const inviteUrl = `${getAppUrl()}/join/${bundle.workspace.invite_code}`;
+  const appUrl = getAppUrl();
+  const inviteUrl = `${appUrl}/join/${bundle.workspace.invite_code}`;
+  const wsWithRef = bundle.workspace as typeof bundle.workspace & {
+    referral_code?: string | null;
+  };
+  const referralCode =
+    wsWithRef.referral_code || buildFallbackReferralCode(bundle.workspace.id);
+  const referralUrl = `${appUrl}/checkout?ref=${encodeURIComponent(referralCode)}`;
+  const referralCompletedCount = referralRes.error ? 0 : (referralRes.count ?? 0);
   const upgradePrice = calculateUpgradePrice(plans);
 
   return (
@@ -67,6 +81,9 @@ export default async function SettingsPage() {
       initialBundle={bundle}
       members={members}
       inviteUrl={inviteUrl}
+      referralCode={referralCode}
+      referralUrl={referralUrl}
+      referralCompletedCount={referralCompletedCount}
       isAdmin={adminFlag}
       upgradePrice={upgradePrice}
     />

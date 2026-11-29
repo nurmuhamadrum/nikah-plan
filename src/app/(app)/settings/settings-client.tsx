@@ -48,6 +48,7 @@ import {
 } from "@/lib/export-reports";
 import { SyncStatusBadge } from "@/components/dashboard/sync-status-badge";
 import { PushNotificationCard } from "@/components/settings/push-notification-card";
+import { ReferralCard } from "@/components/settings/referral-card";
 import { PwaInstallCard } from "@/components/pwa/pwa-install-card";
 import { SignOutButton } from "@/components/auth/sign-out-button";
 import { SupportFeedbackDialog } from "@/components/support/support-feedback-dialog";
@@ -71,6 +72,9 @@ interface SettingsClientProps {
   initialBundle: WorkspaceBundle;
   members: { full_name: string; email: string; role: string }[];
   inviteUrl: string;
+  referralCode: string;
+  referralUrl: string;
+  referralCompletedCount: number;
   isAdmin?: boolean;
   upgradePrice?: number;
 }
@@ -80,6 +84,9 @@ export function SettingsClient({
   initialBundle,
   members,
   inviteUrl,
+  referralCode,
+  referralUrl,
+  referralCompletedCount,
   isAdmin = false,
   upgradePrice = 50000,
 }: SettingsClientProps) {
@@ -457,6 +464,13 @@ export function SettingsClient({
 
       {/* 1a. Download / Install Aplikasi PWA (Otomatis muncul hanya jika belum mode PWA standalone) */}
       <PwaInstallCard />
+
+      {/* 1a-2. Program Referral Pasangan */}
+      <ReferralCard
+        referralCode={referralCode}
+        referralUrl={referralUrl}
+        completedCount={referralCompletedCount}
+      />
 
       {/* 1b. Upgrade Banner khusus Wedding Only Pass */}
       {workspace.plan === "WEDDING_ONLY" && (
