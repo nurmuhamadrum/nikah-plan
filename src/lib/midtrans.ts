@@ -1,5 +1,6 @@
 import crypto from "crypto";
 import { createAdminClient } from "@/lib/supabase/admin";
+import { markReferralCompleted } from "@/lib/referral";
 import { generateInviteCode } from "@/lib/utils";
 import type { PlanType } from "@/types/database";
 
@@ -223,6 +224,10 @@ export async function activatePaidSubscription(params: {
   const transitionedToPaid = Boolean(
     transitionedRows && transitionedRows.length > 0
   );
+
+  if (transitionedToPaid) {
+    await markReferralCompleted(subscription.order_id);
+  }
 
   if (transitionedToPaid && subscription.promo_code) {
     const { data: promoRow } = await admin

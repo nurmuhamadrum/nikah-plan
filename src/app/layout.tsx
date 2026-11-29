@@ -2,6 +2,7 @@ import type { Metadata, Viewport } from "next";
 import { Allura, Inter, Plus_Jakarta_Sans } from "next/font/google";
 import { AppProviders } from "@/components/providers/app-providers";
 import { BackgroundDecor } from "@/components/brand/background-decor";
+import { AnalyticsScripts } from "@/components/analytics/analytics-scripts";
 import { getAppUrl } from "@/lib/utils";
 import "./globals.css";
 
@@ -71,6 +72,13 @@ export const metadata: Metadata = {
     "aplikasi persiapan nikah",
     "angpao tracker",
   ],
+  ...(process.env.NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION
+    ? {
+        verification: {
+          google: process.env.NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION,
+        },
+      }
+    : {}),
 };
 
 export const viewport: Viewport = {
@@ -98,6 +106,7 @@ export default function RootLayout({
       >
         <BackgroundDecor />
         <AppProviders>{children}</AppProviders>
+        <AnalyticsScripts />
       </body>
     </html>
   );

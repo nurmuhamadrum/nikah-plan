@@ -4,7 +4,7 @@ import {
   getDynamicPricingPlans,
   getDynamicSiteContents,
 } from "@/lib/dynamic-config";
-import { formatIDR } from "@/lib/utils";
+import { formatIDR, getAppUrl } from "@/lib/utils";
 import { NikahPlanLogo } from "@/components/brand/logo";
 import { HeroSection } from "@/components/landing/hero-section";
 import { BentoShowcase } from "@/components/landing/bento-showcase";
@@ -26,9 +26,30 @@ export default async function LandingPage() {
     plans.WEDDING_ONLY.price,
     plans.COMPLETE_PASS.price
   );
+  const appUrl = getAppUrl();
+  const softwareJsonLd = {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    name: "NikahPlan",
+    applicationCategory: "FinanceApplication",
+    operatingSystem: "Web, iOS, Android (PWA)",
+    url: appUrl,
+    description:
+      "Aplikasi perencana anggaran pernikahan, termin DP vendor, undangan digital 8 tema, angpao tracker, hingga dompet bulan madu untuk pasangan Indonesia.",
+    offers: {
+      "@type": "AggregateOffer",
+      lowPrice: lowestPrice,
+      highPrice: Math.max(plans.WEDDING_ONLY.price, plans.COMPLETE_PASS.price),
+      priceCurrency: "IDR",
+    },
+  };
 
   return (
     <div className="min-h-screen overflow-x-clip text-foreground">
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(softwareJsonLd) }}
+      />
       {/* Dynamic Announcement Bar (managed from /admin) */}
       {announcement.enabled && announcement.text && (
         <div className="bg-midnight-luxury px-4 py-2 text-center text-xs font-medium text-white">
@@ -191,6 +212,12 @@ export default async function LandingPage() {
             </span>
           </div>
           <div className="flex flex-wrap items-center gap-x-5 gap-y-2 font-medium text-[#161917]">
+            <Link href="/kalkulator-nikah" className="hover:text-sage">
+              Kalkulator Nikah
+            </Link>
+            <Link href="/blog" className="hover:text-sage">
+              Blog
+            </Link>
             <Link href="/user-guide" className="hover:text-sage">
               Panduan
             </Link>

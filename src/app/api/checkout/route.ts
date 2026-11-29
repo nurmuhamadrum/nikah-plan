@@ -9,6 +9,7 @@ import {
   validateDynamicPromoCode,
 } from "@/lib/dynamic-config";
 import { createMidtransSnapTransaction } from "@/lib/midtrans";
+import { recordPendingReferral, validateReferralCode } from "@/lib/referral";
 import { getAppUrl } from "@/lib/utils";
 
 const checkoutSchema = z.object({
@@ -88,10 +89,28 @@ export async function POST(request: Request) {
       );
     }
 
-    const promoResult = await validateDynamicPromoCode(
+    let promoResult = await validateDynamicPromoCode(
       parsed.data.promoCode,
       basePrice
     );
+    let appliedReferrerWorkspaceId: string | null = null;
+
+    if (
+      !promoResult.valid &&
+      !isUpgrade &&
+      parsed.data.promoCode &&
+      parsed.data.promoCode.trim().toUpperCase().startsWith("REF-")
+    ) {
+      const refResult = await validateReferralCode(
+        parsed.data.promoCode,
+        basePrice,
+        user.id
+      );
+      if (refResult.valid && refResult.referrerWorkspaceId) {
+        promoResult = refResult;
+        appliedReferrerWorkspaceId = refResult.referrerWorkspaceId;
+      }
+    }
     const finalAmount = promoResult.finalAmount;
 
     const randomSuffix = crypto.randomBytes(3).toString("hex").toUpperCase();
@@ -133,6 +152,16 @@ export async function POST(request: Request) {
         { error: "Gagal menyimpan data transaksi." },
         { status: 500 }
       );
+    }
+
+    if (appliedReferrerWorkspaceId && promoResult.valid && promoResult.code) {
+      await recordPendingReferral({
+        referrerWorkspaceId: appliedReferrerWorkspaceId,
+        referredUserId: user.id,
+        orderId,
+        referralCode: promoResult.code,
+        discountAmount: promoResult.discountAmount,
+      });
     }
 
     return NextResponse.json({

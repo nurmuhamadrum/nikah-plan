@@ -18,7 +18,12 @@ export const metadata: Metadata = {
 export default async function CheckoutPage({
   searchParams,
 }: {
-  searchParams: Promise<{ plan?: string; order_id?: string; upgrade?: string }>;
+  searchParams: Promise<{
+    plan?: string;
+    order_id?: string;
+    upgrade?: string;
+    ref?: string;
+  }>;
 }) {
   const params = await searchParams;
   const supabase = await createClient();
@@ -27,7 +32,10 @@ export default async function CheckoutPage({
   } = await supabase.auth.getUser();
 
   if (!user) {
-    redirect("/login?next=/checkout");
+    const nextUrl = params.ref
+      ? `/checkout?ref=${encodeURIComponent(params.ref)}`
+      : "/checkout";
+    redirect(`/login?next=${encodeURIComponent(nextUrl)}`);
   }
 
   const { data: profile } = await supabase
@@ -72,6 +80,7 @@ export default async function CheckoutPage({
       snapJsUrl={MIDTRANS_SNAP_JS_URL}
       midtransClientKey={process.env.MIDTRANS_PUBLIC_MIDTRANS_CLIENT_KEY || ""}
       callbackOrderId={params.order_id}
+      initialReferralCode={params.ref}
     />
   );
 }

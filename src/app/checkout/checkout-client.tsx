@@ -17,6 +17,7 @@ import {
 } from "lucide-react";
 import type { PlanDefinition } from "@/lib/plans";
 import { formatIDR } from "@/lib/utils";
+import { trackEvent } from "@/lib/analytics";
 import type { PlanType } from "@/types/database";
 import { NikahPlanLogo } from "@/components/brand/logo";
 import { SignOutButton } from "@/components/auth/sign-out-button";
@@ -59,6 +60,7 @@ interface CheckoutClientProps {
   snapJsUrl: string;
   midtransClientKey: string;
   callbackOrderId?: string;
+  initialReferralCode?: string;
 }
 
 export function CheckoutClient({
@@ -71,6 +73,7 @@ export function CheckoutClient({
   snapJsUrl,
   midtransClientKey,
   callbackOrderId,
+  initialReferralCode,
 }: CheckoutClientProps) {
   const router = useRouter();
   const toast = useToast();
@@ -78,7 +81,9 @@ export function CheckoutClient({
   const [selectedPlan, setSelectedPlan] = useState<PlanType>(
     isUpgrade ? "COMPLETE_PASS" : initialPlan
   );
-  const [promoInput, setPromoInput] = useState("");
+  const [promoInput, setPromoInput] = useState(
+    initialReferralCode ? initialReferralCode.trim().toUpperCase() : ""
+  );
   const [checkingPromo, setCheckingPromo] = useState(false);
   const [appliedPromo, setAppliedPromo] = useState<{
     code: string;
@@ -157,6 +162,12 @@ export function CheckoutClient({
         });
         const data = await res.json();
         if (res.ok && data.status === "PAID") {
+          trackEvent("purchase", {
+            plan: selectedPlan,
+            value: finalAmount,
+            currency: "IDR",
+            transaction_id: orderId,
+          });
           toast.success(
             "Pembayaran terverifikasi!",
             "Akun Couple Pass Anda sudah aktif."
@@ -193,7 +204,7 @@ export function CheckoutClient({
         setVerifying(false);
       }
     },
-    [router, isUpgrade, toast]
+    [router, isUpgrade, toast, selectedPlan, finalAmount]
   );
 
   useEffect(() => {
@@ -201,6 +212,16 @@ export function CheckoutClient({
       verifyOrderStatus(callbackOrderId);
     }
   }, [callbackOrderId, verifyOrderStatus]);
+
+  useEffect(() => {
+    if (initialReferralCode && !isUpgrade) {
+      void revalidateAppliedPromo(
+        initialReferralCode.trim().toUpperCase(),
+        selectedPlan
+      );
+    }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [initialReferralCode, isUpgrade]);
 
   const handleApplyPromo = async () => {
     if (!promoInput.trim()) {
@@ -212,6 +233,10 @@ export function CheckoutClient({
     setPromoFeedback(null);
     try {
       await revalidateAppliedPromo(promoInput.trim(), selectedPlan);
+      trackEvent("apply_promo", {
+        code: promoInput.trim().toUpperCase(),
+        plan: selectedPlan,
+      });
     } finally {
       setCheckingPromo(false);
     }
@@ -226,6 +251,13 @@ export function CheckoutClient({
       confirmLabel: "Ya, Lanjut Bayar",
     });
     if (!ok) return;
+
+    trackEvent("begin_checkout", {
+      plan: selectedPlan,
+      value: finalAmount,
+      currency: "IDR",
+      code: appliedPromo?.code,
+    });
 
     setErrorMsg(null);
     setSubmitting(true);
@@ -373,11 +405,10 @@ export function CheckoutClient({
                     type="button"
                     aria-pressed={isSelected}
                     onClick={() => handlePlanChange(key)}
-                    className={`relative overflow-hidden w-full text-left rounded-[2rem] border p-6 sm:p-7 transition-all duration-300 ${
-                      isSelected
-                        ? "border-[#E09F3E]/35 bg-midnight-luxury text-white shadow-lift"
-                        : "border-black/[0.07] bg-white text-[#141618] shadow-[0_2px_16px_rgba(0,0,0,0.03)] hover:border-black/20 hover:-translate-y-0.5"
-                    }`}
+                    className={`relative overflow-hidden w-full text-left rounded-[2rem] border p-6 sm:p-7 transition-all duration-300 ${isSelected
+                      ? "border-[#E09F3E]/35 bg-midnight-luxury text-white shadow-lift"
+                      : "border-black/[0.07] bg-white text-[#141618] shadow-[0_2px_16px_rgba(0,0,0,0.03)] hover:border-black/20 hover:-translate-y-0.5"
+                      }`}
                   >
                     {/* Ornamen botani monoline halus pada kartu terpilih */}
                     {isSelected && (
@@ -416,11 +447,10 @@ export function CheckoutClient({
                       <div className="flex items-start justify-between gap-3">
                         <div className="flex items-start gap-3">
                           <span
-                            className={`mt-1 flex h-5 w-5 shrink-0 items-center justify-center rounded-full border transition-colors ${
-                              isSelected
-                                ? "border-[#E09F3E] bg-[#E09F3E] text-[#141618]"
-                                : "border-black/20 bg-white"
-                            }`}
+                            className={`mt-1 flex h-5 w-5 shrink-0 items-center justify-center rounded-full border transition-colors ${isSelected
+                              ? "border-[#E09F3E] bg-[#E09F3E] text-[#141618]"
+                              : "border-black/20 bg-white"
+                              }`}
                           >
                             {isSelected && <Check className="h-3 w-3 stroke-[3]" />}
                           </span>
@@ -433,9 +463,8 @@ export function CheckoutClient({
                               </span>
                             </div>
                             <p
-                              className={`mt-1 text-xs leading-relaxed ${
-                                isSelected ? "text-white/70" : "text-[#5F6978]"
-                              }`}
+                              className={`mt-1 text-xs leading-relaxed ${isSelected ? "text-white/70" : "text-[#5F6978]"
+                                }`}
                             >
                               {item.tagline}
                             </p>
@@ -445,11 +474,10 @@ export function CheckoutClient({
                         <div className="flex flex-col items-end gap-1.5 shrink-0">
                           {item.badge && (
                             <span
-                              className={`rounded-full px-2.5 py-0.5 text-[10px] font-semibold uppercase tracking-wider ${
-                                isSelected
-                                  ? "bg-white/15 text-[#E09F3E]"
-                                  : "bg-[#F4F5F7] text-[#141618]"
-                              }`}
+                              className={`rounded-full px-2.5 py-0.5 text-[10px] font-semibold uppercase tracking-wider ${isSelected
+                                ? "bg-white/15 text-[#E09F3E]"
+                                : "bg-[#F4F5F7] text-[#141618]"
+                                }`}
                             >
                               {item.badge}
                             </span>
@@ -465,9 +493,8 @@ export function CheckoutClient({
 
                       {/* Blok Harga + Harga Coret */}
                       <div
-                        className={`mt-4 border-y py-3.5 flex flex-wrap items-baseline justify-between gap-2 ${
-                          isSelected ? "border-white/10" : "border-black/[0.06]"
-                        }`}
+                        className={`mt-4 border-y py-3.5 flex flex-wrap items-baseline justify-between gap-2 ${isSelected ? "border-white/10" : "border-black/[0.06]"
+                          }`}
                       >
                         <div className="flex items-baseline gap-2.5">
                           <span className="font-display text-2xl sm:text-3xl font-bold tracking-tight tabular-nums">
@@ -475,18 +502,16 @@ export function CheckoutClient({
                           </span>
                           {!isUpgrade && item.originalPrice > item.price && (
                             <span
-                              className={`text-xs sm:text-sm line-through tabular-nums ${
-                                isSelected ? "text-white/40" : "text-[#9AA29D]"
-                              }`}
+                              className={`text-xs sm:text-sm line-through tabular-nums ${isSelected ? "text-white/40" : "text-[#9AA29D]"
+                                }`}
                             >
                               {formatIDR(item.originalPrice)}
                             </span>
                           )}
                         </div>
                         <span
-                          className={`text-[11px] font-medium ${
-                            isSelected ? "text-white/65" : "text-[#5F6978]"
-                          }`}
+                          className={`text-[11px] font-medium ${isSelected ? "text-white/65" : "text-[#5F6978]"
+                            }`}
                         >
                           {isUpgrade
                             ? "Bayar selisih paket"
@@ -499,31 +524,28 @@ export function CheckoutClient({
                         {item.features.map((feat) => (
                           <div
                             key={feat.label}
-                            className={`flex items-start gap-2 text-xs ${
-                              feat.included
-                                ? isSelected
-                                  ? "text-white/90"
-                                  : "text-[#2E3531]"
-                                : isSelected
-                                  ? "text-white/40 line-through"
-                                  : "text-[#9AA29D] line-through"
-                            }`}
+                            className={`flex items-start gap-2 text-xs ${feat.included
+                              ? isSelected
+                                ? "text-white/90"
+                                : "text-[#2E3531]"
+                              : isSelected
+                                ? "text-white/40 line-through"
+                                : "text-[#9AA29D] line-through"
+                              }`}
                           >
                             {feat.included ? (
                               <Check
-                                className={`h-3.5 w-3.5 shrink-0 mt-0.5 ${
-                                  isSelected
-                                    ? "text-emerald-400"
-                                    : "text-[#4F6BF6]"
-                                }`}
+                                className={`h-3.5 w-3.5 shrink-0 mt-0.5 ${isSelected
+                                  ? "text-emerald-400"
+                                  : "text-[#4F6BF6]"
+                                  }`}
                               />
                             ) : (
                               <Minus
-                                className={`h-3.5 w-3.5 shrink-0 mt-0.5 ${
-                                  isSelected
-                                    ? "text-white/30"
-                                    : "text-black/25"
-                                }`}
+                                className={`h-3.5 w-3.5 shrink-0 mt-0.5 ${isSelected
+                                  ? "text-white/30"
+                                  : "text-black/25"
+                                  }`}
                               />
                             )}
                             <span>{feat.label}</span>
@@ -599,11 +621,10 @@ export function CheckoutClient({
                   </div>
                   {promoFeedback && (
                     <p
-                      className={`text-xs ${
-                        promoFeedback.type === "success"
-                          ? "text-emerald-700 font-medium"
-                          : "text-red-600"
-                      }`}
+                      className={`text-xs ${promoFeedback.type === "success"
+                        ? "text-emerald-700 font-medium"
+                        : "text-red-600"
+                        }`}
                     >
                       {promoFeedback.text}
                     </p>
