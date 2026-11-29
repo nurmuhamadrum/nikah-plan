@@ -198,38 +198,93 @@ export default async function LandingPage() {
         </section>
       </main>
 
-      {/* Footer 1 Baris Minimal */}
-      <footer className="border-t border-black/[0.06] bg-white px-4 py-7">
-        <div className="mx-auto flex max-w-5xl flex-col items-start justify-between gap-3 text-xs text-[#6B746F] sm:flex-row sm:items-center">
-          <div className="flex flex-wrap items-center gap-2.5">
-            <NikahPlanLogo size="sm" />
-            <span className="text-black/20">&middot;</span>
-            <span>&copy; {new Date().getFullYear()} NikahPlan</span>
-            <span className="hidden sm:inline text-black/20">&middot;</span>
-            <span className="hidden sm:inline-flex items-center gap-1 text-[#727B88]">
-              Dibuat dengan <Heart className="h-3 w-3 text-[#E09F3E]" /> untuk
-              pasangan Indonesia
-            </span>
+      {/* Footer Responsif (2 Kolom Terstruktur di Mobile · 1 Baris Minimal di Desktop) */}
+      <footer className="border-t border-black/[0.06] bg-white px-5 pt-8 pb-[calc(2rem+env(safe-area-inset-bottom))] md:px-6 md:py-8">
+        <div className="mx-auto max-w-5xl space-y-6 md:space-y-0">
+          {/* Mobile & Tablet: Brand + 2 Kolom Terstruktur */}
+          <div className="flex flex-col gap-6 md:flex-row md:items-center md:justify-between">
+            <div className="space-y-2">
+              <div className="flex flex-wrap items-center gap-2.5 text-xs text-[#6B746F]">
+                <NikahPlanLogo size="sm" />
+                <span className="hidden md:inline text-black/20">&middot;</span>
+                <span className="hidden md:inline">
+                  &copy; {new Date().getFullYear()} NikahPlan
+                </span>
+                <span className="hidden lg:inline text-black/20">&middot;</span>
+                <span className="hidden lg:inline-flex items-center gap-1 text-[#727B88]">
+                  Dibuat dengan <Heart className="h-3 w-3 text-[#E09F3E]" />{" "}
+                  untuk pasangan Indonesia
+                </span>
+              </div>
+              <p className="inline-flex items-center gap-1 text-xs text-[#727B88] md:hidden">
+                Dibuat dengan <Heart className="h-3 w-3 text-[#E09F3E]" /> untuk
+                pasangan Indonesia
+              </p>
+            </div>
+
+            {/* Mobile 2-Column Structured Links */}
+            <div className="grid grid-cols-2 gap-6 text-xs md:hidden">
+              <div className="space-y-2.5">
+                <p className="text-[10.5px] font-bold uppercase tracking-wider text-[#8994A4]">
+                  Eksplorasi
+                </p>
+                <nav className="flex flex-col gap-2 font-medium text-[#161917]">
+                  <Link href="/kalkulator-nikah" className="py-0.5 hover:text-sage">
+                    Kalkulator Nikah
+                  </Link>
+                  <Link href="/blog" className="py-0.5 hover:text-sage">
+                    Blog Panduan
+                  </Link>
+                  <Link href="/user-guide" className="py-0.5 hover:text-sage">
+                    User Guide
+                  </Link>
+                </nav>
+              </div>
+
+              <div className="space-y-2.5">
+                <p className="text-[10.5px] font-bold uppercase tracking-wider text-[#8994A4]">
+                  Layanan
+                </p>
+                <nav className="flex flex-col gap-2 font-medium text-[#161917]">
+                  <Link href="/terms" className="py-0.5 hover:text-sage">
+                    Syarat &amp; Ketentuan
+                  </Link>
+                  <Link href="/privacy" className="py-0.5 hover:text-sage">
+                    Kebijakan Privasi
+                  </Link>
+                  <Link href="/login" className="py-0.5 hover:text-sage">
+                    Masuk Akun
+                  </Link>
+                </nav>
+              </div>
+            </div>
+
+            {/* Desktop Inline Minimal Links */}
+            <nav className="hidden md:flex flex-wrap items-center gap-x-5 gap-y-2 text-xs font-medium text-[#161917]">
+              <Link href="/kalkulator-nikah" className="hover:text-sage">
+                Kalkulator Nikah
+              </Link>
+              <Link href="/blog" className="hover:text-sage">
+                Blog
+              </Link>
+              <Link href="/user-guide" className="hover:text-sage">
+                Panduan
+              </Link>
+              <Link href="/terms" className="hover:text-sage">
+                Syarat &amp; Ketentuan
+              </Link>
+              <Link href="/privacy" className="hover:text-sage">
+                Privasi
+              </Link>
+              <Link href="/login" className="hover:text-sage">
+                Masuk
+              </Link>
+            </nav>
           </div>
-          <div className="flex flex-wrap items-center gap-x-5 gap-y-2 font-medium text-[#161917]">
-            <Link href="/kalkulator-nikah" className="hover:text-sage">
-              Kalkulator Nikah
-            </Link>
-            <Link href="/blog" className="hover:text-sage">
-              Blog
-            </Link>
-            <Link href="/user-guide" className="hover:text-sage">
-              Panduan
-            </Link>
-            <Link href="/terms" className="hover:text-sage">
-              Syarat &amp; Ketentuan
-            </Link>
-            <Link href="/privacy" className="hover:text-sage">
-              Privasi
-            </Link>
-            <Link href="/login" className="hover:text-sage">
-              Masuk
-            </Link>
+
+          {/* Mobile Bottom Copyright */}
+          <div className="border-t border-black/[0.06] pt-4 text-[11px] text-[#727B88] md:hidden">
+            &copy; {new Date().getFullYear()} NikahPlan. Hak cipta dilindungi.
           </div>
         </div>
       </footer>

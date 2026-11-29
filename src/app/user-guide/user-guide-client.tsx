@@ -110,36 +110,67 @@ export function UserGuideClient({ isLoggedIn }: { isLoggedIn: boolean }) {
     <div className="min-h-screen overflow-x-clip text-foreground">
       {/* Sticky Header */}
       <ScrollHeader>
-        <div className="mx-auto flex h-14 max-w-6xl items-center justify-between px-4">
-          <div className="flex items-center gap-3">
-            <Link href={isLoggedIn ? "/dashboard" : "/"} aria-label="NikahPlan">
-              <NikahPlanLogo size="md" />
+        <div className="mx-auto flex h-14 max-w-6xl items-center justify-between gap-2 px-4">
+          <div className="flex items-center gap-2.5 min-w-0">
+            <Link
+              href={isLoggedIn ? "/dashboard" : "/"}
+              aria-label="NikahPlan"
+              className="shrink-0"
+            >
+              <span className="sm:hidden">
+                <NikahPlanLogo size="sm" />
+              </span>
+              <span className="hidden sm:inline-flex">
+                <NikahPlanLogo size="md" />
+              </span>
             </Link>
-            <span className="hidden sm:inline-flex items-center gap-1 rounded-full border border-sage/15 bg-white/80 px-2.5 py-0.5 text-[11px] font-semibold text-sage-700">
+            <span className="hidden sm:inline-flex items-center gap-1 rounded-full border border-sage/15 bg-white/80 px-2.5 py-0.5 text-[11px] font-semibold text-sage-700 shrink-0">
               <BookOpen className="h-3 w-3 text-terracotta" />
               User Guide
             </span>
           </div>
 
-          <div className="flex items-center gap-2">
+          <div className="flex items-center gap-1.5 sm:gap-2 shrink-0">
             {isLoggedIn ? (
               <>
-                <Button asChild variant="ghost" size="sm">
-                  <Link href="/settings">
-                    <ArrowLeft className="h-3.5 w-3.5" />
-                    Pengaturan
+                <Button
+                  asChild
+                  variant="ghost"
+                  size="sm"
+                  className="h-8 w-8 p-0 sm:h-9 sm:w-auto sm:px-3"
+                >
+                  <Link href="/settings" aria-label="Kembali ke Pengaturan">
+                    <ArrowLeft className="h-4 w-4 sm:h-3.5 sm:w-3.5" />
+                    <span className="hidden sm:inline">Pengaturan</span>
                   </Link>
                 </Button>
-                <Button asChild size="sm">
-                  <Link href="/dashboard">Buka Dashboard</Link>
+                <Button
+                  asChild
+                  size="sm"
+                  className="h-8 px-3 text-xs sm:h-9 sm:px-4"
+                >
+                  <Link href="/dashboard">
+                    <span className="sm:hidden">Dashboard</span>
+                    <span className="hidden sm:inline">Buka Dashboard</span>
+                  </Link>
                 </Button>
               </>
             ) : (
               <>
-                <Button asChild variant="ghost" size="sm">
+                <Button
+                  asChild
+                  variant="ghost"
+                  size="sm"
+                  className="h-8 px-2.5 text-xs sm:h-9 sm:px-3"
+                >
                   <Link href="/">Beranda</Link>
                 </Button>
-                <Button asChild variant="outline" size="sm">
+                <Button
+                  asChild
+                  variant="outline"
+                  size="sm"
+                  className="h-8 px-3 text-xs sm:h-9 sm:px-4"
+                >
                   <Link href="/login">Masuk</Link>
                 </Button>
                 <Button asChild size="sm" className="hidden sm:inline-flex">

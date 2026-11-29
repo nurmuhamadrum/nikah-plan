@@ -26,24 +26,30 @@ export default async function PrivacyPage() {
   );
 
   return (
-    <div className="min-h-screen bg-[#F4F5F7] text-[#141618]">
+    <div className="min-h-[100dvh] bg-[#F4F5F7] text-[#141618]">
       <div className="pointer-events-none fixed inset-x-0 top-0 h-72 bg-gradient-to-b from-[#E5EAF8]/80 to-transparent" />
 
-      <header className="sticky top-0 z-30 border-b border-black/[0.06] bg-white/90 backdrop-blur-md">
-        <div className="mx-auto flex h-16 max-w-4xl items-center justify-between px-4">
-          <Link href="/" aria-label="NikahPlan Beranda">
-            <NikahPlanLogo size="md" />
+      <header className="sticky top-0 z-30 border-b border-black/[0.06] bg-white/90 backdrop-blur-md pt-[env(safe-area-inset-top)]">
+        <div className="mx-auto flex h-14 sm:h-16 max-w-4xl items-center justify-between gap-2 px-4">
+          <Link href="/" aria-label="NikahPlan Beranda" className="shrink-0">
+            <span className="sm:hidden">
+              <NikahPlanLogo size="sm" />
+            </span>
+            <span className="hidden sm:inline-flex">
+              <NikahPlanLogo size="md" />
+            </span>
           </Link>
-          <div className="flex items-center gap-3">
+          <div className="flex items-center gap-2 sm:gap-3 shrink-0">
             <Link
               href="/terms"
-              className="text-xs font-semibold text-[#5F6978] hover:text-[#141618] transition-colors"
+              className="whitespace-nowrap text-xs font-semibold text-[#5F6978] hover:text-[#141618] transition-colors"
             >
-              Syarat &amp; Ketentuan
+              <span className="sm:hidden">Ketentuan</span>
+              <span className="hidden sm:inline">Syarat &amp; Ketentuan</span>
             </Link>
             <Link
               href="/"
-              className="inline-flex h-9 items-center gap-1.5 rounded-full bg-midnight-btn px-4 text-xs font-semibold text-white transition-opacity hover:opacity-90"
+              className="inline-flex h-8 sm:h-9 items-center gap-1.5 rounded-full bg-midnight-btn px-3 sm:px-4 text-xs font-semibold text-white transition-opacity hover:opacity-90 shrink-0"
             >
               <ArrowLeft className="h-3.5 w-3.5" />
               Beranda
