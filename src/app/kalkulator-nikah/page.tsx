@@ -46,7 +46,7 @@ const CALCULATOR_FAQS = [
   },
   {
     q: "Berapa dana darurat (buffer) yang wajib disiapkan?",
-    a: "Minimal 10% dari total bujet untuk menutup hidden cost seperti biaya KUA, konsumsi panitia/crew, seragam keluarga inti, dan charge gedung.",
+    a: "Minimal 10% dari total budget untuk menutup hidden cost seperti biaya KUA, konsumsi panitia/crew, seragam keluarga inti, dan charge gedung.",
   },
   {
     q: "Apakah hasil kalkulator ini bisa disimpan dan dipakai berdua dengan pasangan?",

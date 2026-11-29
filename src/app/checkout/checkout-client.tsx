@@ -106,7 +106,7 @@ export function CheckoutClient({
 
   const planDef = plans[selectedPlan];
   const basePrice = isUpgrade ? upgradePrice : planDef.price;
-  const discountAmount = appliedPromo?.discountAmount ?? 0;
+  const discountAmount = isUpgrade ? 0 : (appliedPromo?.discountAmount ?? 0);
   const finalAmount = Math.max(10000, basePrice - discountAmount);
 
   // Reset promo discount calculation when plan changes
@@ -224,6 +224,7 @@ export function CheckoutClient({
   }, [initialReferralCode, isUpgrade]);
 
   const handleApplyPromo = async () => {
+    if (isUpgrade) return;
     if (!promoInput.trim()) {
       setAppliedPromo(null);
       setPromoFeedback(null);
@@ -268,7 +269,7 @@ export function CheckoutClient({
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
           plan: selectedPlan,
-          promoCode: appliedPromo?.code ?? null,
+          promoCode: isUpgrade ? null : (appliedPromo?.code ?? null),
           isUpgrade,
         }),
       });
@@ -585,53 +586,57 @@ export function CheckoutClient({
               </CardHeader>
 
               <CardContent className="space-y-4">
-                {/* Promo Code Input */}
-                <div className="space-y-2">
-                  <label
-                    htmlFor="promo-code"
-                    className="text-xs font-semibold text-[#141618] inline-flex items-center gap-1.5"
-                  >
-                    <Tag className="h-3.5 w-3.5 text-[#4F6BF6]" />
-                    Kode Promo (Opsional)
-                  </label>
-                  <div className="flex gap-2">
-                    <Input
-                      id="promo-code"
-                      placeholder="Contoh: NIKAH2026"
-                      value={promoInput}
-                      onChange={(e) =>
-                        setPromoInput(e.target.value.toUpperCase())
-                      }
-                      className="uppercase font-mono text-xs h-10"
-                    />
-                    <Button
-                      type="button"
-                      variant="outline"
-                      size="sm"
-                      className="h-10 px-4 shrink-0"
-                      disabled={checkingPromo}
-                      onClick={handleApplyPromo}
-                    >
-                      {checkingPromo ? (
-                        <Loader2 className="h-3.5 w-3.5 animate-spin" />
-                      ) : (
-                        "Pakai"
+                {/* Promo Code Input — hanya untuk pembelian baru (bukan upgrade) */}
+                {!isUpgrade && (
+                  <>
+                    <div className="space-y-2">
+                      <label
+                        htmlFor="promo-code"
+                        className="text-xs font-semibold text-[#141618] inline-flex items-center gap-1.5"
+                      >
+                        <Tag className="h-3.5 w-3.5 text-[#4F6BF6]" />
+                        Kode Promo (Opsional)
+                      </label>
+                      <div className="flex gap-2">
+                        <Input
+                          id="promo-code"
+                          placeholder="Contoh: NIKAH2027"
+                          value={promoInput}
+                          onChange={(e) =>
+                            setPromoInput(e.target.value.toUpperCase())
+                          }
+                          className="uppercase font-mono text-xs h-10"
+                        />
+                        <Button
+                          type="button"
+                          variant="outline"
+                          size="sm"
+                          className="h-10 px-4 shrink-0"
+                          disabled={checkingPromo}
+                          onClick={handleApplyPromo}
+                        >
+                          {checkingPromo ? (
+                            <Loader2 className="h-3.5 w-3.5 animate-spin" />
+                          ) : (
+                            "Pakai"
+                          )}
+                        </Button>
+                      </div>
+                      {promoFeedback && (
+                        <p
+                          className={`text-xs ${promoFeedback.type === "success"
+                            ? "text-emerald-700 font-medium"
+                            : "text-red-600"
+                            }`}
+                        >
+                          {promoFeedback.text}
+                        </p>
                       )}
-                    </Button>
-                  </div>
-                  {promoFeedback && (
-                    <p
-                      className={`text-xs ${promoFeedback.type === "success"
-                        ? "text-emerald-700 font-medium"
-                        : "text-red-600"
-                        }`}
-                    >
-                      {promoFeedback.text}
-                    </p>
-                  )}
-                </div>
+                    </div>
 
-                <Separator />
+                    <Separator />
+                  </>
+                )}
 
                 {/* Price Breakdown */}
                 <div className="space-y-2 text-sm">

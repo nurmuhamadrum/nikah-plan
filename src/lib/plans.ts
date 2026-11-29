@@ -61,8 +61,8 @@ export interface PromoCodeRule {
 }
 
 const PROMO_CODES: Record<string, PromoCodeRule> = {
-  NIKAH2026: {
-    code: "NIKAH2026",
+  NIKAH2027: {
+    code: "NIKAH2027",
     discountPercent: 15,
     description: "Diskon 15% Spesial Calon Pengantin 2026",
   },

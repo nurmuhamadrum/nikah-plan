@@ -149,7 +149,7 @@ export function exportBudgetToPDF(bundle: WorkspaceBundle) {
     head: [["Metrik", "Nominal (IDR)", "Sumber Dana (Terbayar)", "Nominal (IDR)"]],
     body: [
       [
-        "Target Bujet Pernikahan",
+        "Target Budget Pernikahan",
         formatIDR(stats.targetWedding),
         "Tabungan Bersama",
         formatIDR(stats.fundingTotals.JOINT),
@@ -658,7 +658,7 @@ export function exportBudgetToExcel(bundle: WorkspaceBundle) {
     ["Tanggal Export", getTodayStamp()],
     [],
     ["RINGKASAN PERNIKAHAN", "NOMINAL (IDR)"],
-    ["Target Bujet Pernikahan", stats.targetWedding],
+    ["Target Budget Pernikahan", stats.targetWedding],
     ["Total Estimasi Awal Vendor", stats.totalEstimated],
     ["Total Harga Deal Vendor", stats.totalDeal],
     ["Total Aktual Sudah Dibayar", stats.totalPaid],

@@ -436,7 +436,7 @@ export function OnboardingWizard({
                       </h1>
                       <p className="text-xs sm:text-sm text-sage-600">
                         Sistem menghitung estimasi alokasi ideal berdasarkan total
-                        bujet &amp; jumlah tamu Anda.
+                        budget &amp; jumlah tamu Anda.
                       </p>
                     </div>
 

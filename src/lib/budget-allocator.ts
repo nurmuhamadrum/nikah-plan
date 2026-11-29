@@ -33,7 +33,7 @@ export function getCurrencyOption(code: string): CurrencyOption {
 
 /**
  * Menghasilkan 6 pos anggaran pernikahan awal secara cerdas berdasarkan
- * target bujet dan jumlah tamu (pax).
+ * target budget dan jumlah tamu (pax).
  */
 export function buildSmartWeddingAllocations(
   totalBudget: number,
@@ -42,7 +42,7 @@ export function buildSmartWeddingAllocations(
   const safeBudget = Math.max(0, totalBudget);
   const costPerGuest = guestEstimate > 0 ? safeBudget / guestEstimate : 500000;
 
-  // Sesuaikan bobot Katering & Venue bila jumlah tamu relatif padat terhadap bujet
+  // Sesuaikan bobot Katering & Venue bila jumlah tamu relatif padat terhadap budget
   const cateringPct =
     costPerGuest < 350000 ? 48 : costPerGuest > 750000 ? 40 : 45;
   const decorPct = 15;

@@ -30,6 +30,16 @@ export async function POST(request: Request) {
       ? calculateUpgradePrice(plans)
       : plans[parsed.data.plan].price;
 
+    if (parsed.data.isUpgrade) {
+      return NextResponse.json({
+        valid: false,
+        code: null,
+        discountAmount: 0,
+        finalAmount: basePrice,
+        reason: "Kode promo tidak berlaku untuk transaksi upgrade paket.",
+      });
+    }
+
     // 1. Cek kode promo reguler terlebih dahulu
     const result = await validateDynamicPromoCode(parsed.data.code, basePrice);
     if (result.valid) {

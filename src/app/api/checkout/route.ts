@@ -89,26 +89,41 @@ export async function POST(request: Request) {
       );
     }
 
-    let promoResult = await validateDynamicPromoCode(
-      parsed.data.promoCode,
-      basePrice
-    );
+    let promoResult: {
+      valid: boolean;
+      code: string | null;
+      discountAmount: number;
+      finalAmount: number;
+      description?: string;
+      reason?: string;
+    } = {
+      valid: false,
+      code: null,
+      discountAmount: 0,
+      finalAmount: basePrice,
+    };
     let appliedReferrerWorkspaceId: string | null = null;
 
-    if (
-      !promoResult.valid &&
-      !isUpgrade &&
-      parsed.data.promoCode &&
-      parsed.data.promoCode.trim().toUpperCase().startsWith("REF-")
-    ) {
-      const refResult = await validateReferralCode(
+    // Kode promo & referral hanya berlaku untuk pembelian paket baru (bukan upgrade)
+    if (!isUpgrade && parsed.data.promoCode) {
+      promoResult = await validateDynamicPromoCode(
         parsed.data.promoCode,
-        basePrice,
-        user.id
+        basePrice
       );
-      if (refResult.valid && refResult.referrerWorkspaceId) {
-        promoResult = refResult;
-        appliedReferrerWorkspaceId = refResult.referrerWorkspaceId;
+
+      if (
+        !promoResult.valid &&
+        parsed.data.promoCode.trim().toUpperCase().startsWith("REF-")
+      ) {
+        const refResult = await validateReferralCode(
+          parsed.data.promoCode,
+          basePrice,
+          user.id
+        );
+        if (refResult.valid && refResult.referrerWorkspaceId) {
+          promoResult = refResult;
+          appliedReferrerWorkspaceId = refResult.referrerWorkspaceId;
+        }
       }
     }
     const finalAmount = promoResult.finalAmount;

@@ -35,7 +35,7 @@ export const BLOG_POSTS: BlogPost[] = [
       {
         heading: "1. Kunci Utama Budget 50 Juta: Batasi Jumlah Tamu",
         paragraphs: [
-          "Di Indonesia, 45% hingga 55% total biaya pernikahan hampir selalu terserap pada venue dan katering. Dengan bujet Rp 50 juta, skala ideal adalah 150 hingga 250 tamu (sekitar 75–125 undangan) agar kualitas makanan tetap enak dan tidak terburu-buru.",
+          "Di Indonesia, 45% hingga 55% total biaya pernikahan hampir selalu terserap pada venue dan katering. Dengan budget Rp 50 juta, skala ideal adalah 150 hingga 250 tamu (sekitar 75–125 undangan) agar kualitas makanan tetap enak dan tidak terburu-buru.",
         ],
         bullets: [
           "Katering & Venue (45% — Rp 22.500.000): Paket rumah/aula/restoran dengan menu prasmanan ~Rp 75.000–90.000/pax.",
@@ -61,12 +61,12 @@ export const BLOG_POSTS: BlogPost[] = [
       {
         heading: "3. Catat Setiap Termin DP agar Cashflow Tidak Kaget",
         paragraphs: [
-          "Kesalahan paling sering pada bujet 50 juta bukan karena totalnya kurang, melainkan karena jadwal pelunasan H-14 menumpuk di bulan yang sama. Pecah setiap vendor menjadi termin Booking Fee, DP 30%, dan Pelunasan, lalu cocokkan dengan target tabungan bulanan berdua.",
+          "Kesalahan paling sering pada budget 50 juta bukan karena totalnya kurang, melainkan karena jadwal pelunasan H-14 menumpuk di bulan yang sama. Pecah setiap vendor menjadi termin Booking Fee, DP 30%, dan Pelunasan, lalu cocokkan dengan target tabungan bulanan berdua.",
         ],
       },
     ],
     takeaway:
-      "Dengan pembagian proporsional dan kontrol termin DP sejak H-6 bulan, bujet Rp 50 juta cukup untuk acara hangat, makanan enak, dan dokumentasi memuaskan tanpa utang setelah menikah.",
+      "Dengan pembagian proporsional dan kontrol termin DP sejak H-6 bulan, budget Rp 50 juta cukup untuk acara hangat, makanan enak, dan dokumentasi memuaskan tanpa utang setelah menikah.",
   },
   {
     slug: "cara-membagi-biaya-nikah-pria-dan-wanita",
@@ -146,7 +146,7 @@ export const BLOG_POSTS: BlogPost[] = [
       {
         heading: "Cara Mengantisipasi Hidden Cost di Awal Perencanaan",
         paragraphs: [
-          "Sisihkan minimal 10% dari total target bujet sebagai pos Dana Darurat & Hidden Cost. Setiap kali melakukan negosiasi vendor, tanyakan secara eksplisit: apakah harga paket sudah termasuk charge gedung, transport crew, dan overtime?",
+          "Sisihkan minimal 10% dari total target budget sebagai pos Dana Darurat & Hidden Cost. Setiap kali melakukan negosiasi vendor, tanyakan secara eksplisit: apakah harga paket sudah termasuk charge gedung, transport crew, dan overtime?",
         ],
       },
     ],
