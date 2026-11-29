@@ -23,7 +23,7 @@ Buka berkas `.env.local` di root proyek NikahPlan, lalu isi nilai kredensial ter
 
 ```env
 # App Base URL
-NEXT_PUBLIC_APP_URL=http://localhost:3000
+NEXT_APP_URL=http://localhost:3000
 
 # Supabase Project Credentials
 NEXT_PUBLIC_SUPABASE_URL=https://[project-ref].supabase.co
