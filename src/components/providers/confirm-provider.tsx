@@ -9,7 +9,7 @@ import {
 } from "react";
 import * as DialogPrimitive from "@radix-ui/react-dialog";
 import { AnimatePresence, motion } from "motion/react";
-import { AlertTriangle, CheckCircle2, Trash2 } from "lucide-react";
+import { AlertTriangle, CheckCircle2, LogOut, Trash2 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 
 export interface ConfirmOptions {
@@ -18,6 +18,8 @@ export interface ConfirmOptions {
   confirmLabel?: string;
   cancelLabel?: string;
   variant?: "default" | "destructive";
+  icon?: "default" | "delete" | "logout";
+  warningText?: string | null;
 }
 
 type ConfirmFn = (options: ConfirmOptions) => Promise<boolean>;
@@ -58,6 +60,14 @@ export function ConfirmProvider({ children }: { children: React.ReactNode }) {
   }, []);
 
   const isDestructive = options.variant === "destructive";
+  const resolvedIcon =
+    options.icon ?? (isDestructive ? "delete" : "default");
+  const resolvedWarning =
+    options.warningText !== undefined
+      ? options.warningText
+      : isDestructive
+        ? "Tindakan ini tidak dapat dibatalkan setelah dihapus."
+        : null;
 
   return (
     <ConfirmContext.Provider value={confirm}>
@@ -106,7 +116,9 @@ export function ConfirmProvider({ children }: { children: React.ReactNode }) {
                             : "border-sage/20 bg-sage-50 text-sage"
                         }`}
                       >
-                        {isDestructive ? (
+                        {resolvedIcon === "logout" ? (
+                          <LogOut className="h-5 w-5" />
+                        ) : resolvedIcon === "delete" ? (
                           <Trash2 className="h-5 w-5" />
                         ) : (
                           <CheckCircle2 className="h-5 w-5" />
@@ -125,12 +137,10 @@ export function ConfirmProvider({ children }: { children: React.ReactNode }) {
                       </div>
                     </div>
 
-                    {isDestructive && (
+                    {resolvedWarning && (
                       <div className="flex items-center gap-2 rounded-xl border border-red-100 bg-red-50/70 px-3 py-2 text-[11.5px] text-red-700">
                         <AlertTriangle className="h-3.5 w-3.5 shrink-0" />
-                        <span>
-                          Tindakan ini tidak dapat dibatalkan setelah dihapus.
-                        </span>
+                        <span>{resolvedWarning}</span>
                       </div>
                     )}
 

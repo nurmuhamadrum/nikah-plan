@@ -43,11 +43,10 @@ export default async function AdminPage() {
             <h1 className="font-display text-2xl font-bold text-sage-900">
               Akses Khusus Admin
             </h1>
-            <p className="text-sm text-sage-600">
-              Akun Anda tidak memiliki izin Administrator. Tambahkan email Anda
-              ke <span className="font-mono">ADMIN_EMAILS</span> di environment
-              atau set <span className="font-mono">profiles.is_admin = true</span>{" "}
-              di Supabase.
+            <p className="text-sm text-sage-600 leading-relaxed">
+              Halaman ini hanya dapat diakses oleh Administrator NikahPlan. Jika
+              Anda merasa ini sebuah kekeliruan, silakan hubungi tim dukungan
+              kami.
             </p>
             <Button asChild variant="sage">
               <Link href="/dashboard">Kembali ke Dashboard</Link>

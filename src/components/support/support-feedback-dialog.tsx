@@ -231,11 +231,13 @@ export function SupportFeedbackDialog({
         `Halo Tim CS NikahPlan, saya butuh bantuan terkait halaman ${pathname}.`
       )}`
     : null;
-  const mailHref = supportContact.email
-    ? `mailto:${supportContact.email}?subject=${encodeURIComponent(
-        "[Bantuan NikahPlan]"
-      )}`
-    : null;
+  const SHOW_SUPPORT_EMAIL = false;
+  const mailHref =
+    SHOW_SUPPORT_EMAIL && supportContact.email
+      ? `mailto:${supportContact.email}?subject=${encodeURIComponent(
+          "[Bantuan NikahPlan]"
+        )}`
+      : null;
 
   // --- HANDLER: CREATE SUPPORT TICKET ---
   const handleCreateTicket = async (e: React.FormEvent) => {
@@ -451,9 +453,9 @@ export function SupportFeedbackDialog({
           <div className="flex items-start gap-2.5 rounded-2xl border border-amberwarm/40 bg-amberwarm-light/50 p-3 text-xs text-sage-900">
             <AlertTriangle className="h-4 w-4 shrink-0 text-terracotta mt-0.5" />
             <span>
-              Tabel CS &amp; Feedback belum diaktifkan di database. Jalankan{" "}
-              <strong className="font-mono">Migration 006</strong> di Supabase
-              SQL Editor agar tiket &amp; masukan dapat tersimpan.
+              Layanan tiket bantuan sedang dalam pemeliharaan singkat. Sementara
+              itu, silakan hubungi kami langsung melalui tombol WhatsApp CS di
+              bawah.
             </span>
           </div>
         )}

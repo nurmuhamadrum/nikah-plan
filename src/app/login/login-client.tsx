@@ -46,7 +46,7 @@ function mapSupabaseAuthError(rawMessage: string): string {
     lower.includes("provider is not enabled") ||
     lower.includes("unsupported provider")
   ) {
-    return "Login dengan Google belum diaktifkan pada proyek Supabase. Silakan masuk menggunakan Email & Sandi atau Magic Link.";
+    return "Login dengan Google sedang tidak tersedia saat ini. Silakan masuk menggunakan Email & Sandi atau Magic Link.";
   }
   if (lower.includes("invalid login credentials")) {
     return "Email atau kata sandi salah. Periksa kembali atau daftar akun baru.";

@@ -62,7 +62,7 @@ export const DEFAULT_EXCHANGE_RATES: Record<string, number> = {
 
 export const DEFAULT_SUPPORT_CONTACT: SupportContactContent = {
   whatsappNumber: "6281234567890",
-  email: "support@nikahplan.id",
+  email: "",
   operationalHours: "Senin–Minggu, 09.00–21.00 WIB",
   responseEstimate: "Rata-rata balas < 15 menit pada jam operasional",
 };

@@ -12,7 +12,6 @@ import {
   ShieldCheck,
   Loader2,
   AlertCircle,
-  LogOut,
   CheckCircle2,
   ExternalLink,
 } from "lucide-react";
@@ -20,6 +19,7 @@ import type { PlanDefinition } from "@/lib/plans";
 import { formatIDR } from "@/lib/utils";
 import type { PlanType } from "@/types/database";
 import { NikahPlanLogo } from "@/components/brand/logo";
+import { SignOutButton } from "@/components/auth/sign-out-button";
 import { useToast } from "@/components/providers/toast-provider";
 import { useConfirm } from "@/components/providers/confirm-provider";
 import { Button } from "@/components/ui/button";
@@ -328,12 +328,13 @@ export function CheckoutClient({
                 <p className="text-xs font-semibold text-sage-900">{userName}</p>
                 <p className="text-[11px] text-sage-600">{userEmail}</p>
               </div>
-              <form action="/auth/signout" method="post">
-                <Button variant="outline" size="sm" type="submit">
-                  <LogOut className="h-3.5 w-3.5" />
-                  Keluar
-                </Button>
-              </form>
+              <SignOutButton
+                label="Keluar"
+                variant="outline"
+                size="sm"
+                className=""
+                formClassName=""
+              />
             </div>
           </div>
 

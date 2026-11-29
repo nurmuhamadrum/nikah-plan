@@ -27,7 +27,7 @@ export default function OfflineFallbackPage() {
               <p className="text-sm text-[#5F6978] leading-relaxed">
                 Halaman yang Anda buka belum tersimpan di cache perangkat.
                 Kembali ke Dashboard untuk tetap melihat dan mencatat transaksi
-                dari penyimpanan lokal IndexedDB.
+                dari penyimpanan offline perangkat.
               </p>
             </div>
 

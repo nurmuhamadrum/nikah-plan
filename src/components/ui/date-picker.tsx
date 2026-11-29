@@ -1,6 +1,7 @@
 "use client";
 
 import * as React from "react";
+import { createPortal } from "react-dom";
 import * as DialogPrimitive from "@radix-ui/react-dialog";
 import { AnimatePresence, motion } from "motion/react";
 import {
@@ -158,6 +159,61 @@ function useIsMobileViewport(): boolean {
   return isMobile;
 }
 
+function useFloatingPopoverPosition(
+  open: boolean,
+  enabled: boolean,
+  anchorRef: React.RefObject<HTMLElement | null>,
+  panelWidth: number,
+  panelHeight: number
+) {
+  const [coords, setCoords] = React.useState<{
+    top: number;
+    left: number;
+    openUpward: boolean;
+  } | null>(null);
+
+  const recompute = React.useCallback(() => {
+    if (!anchorRef.current || typeof window === "undefined") return;
+    const rect = anchorRef.current.getBoundingClientRect();
+    const margin = 12;
+    const gap = 8;
+
+    const spaceBelow = window.innerHeight - rect.bottom - margin;
+    const spaceAbove = rect.top - margin;
+    const openUpward = spaceBelow < panelHeight && spaceAbove > spaceBelow;
+
+    const rawTop = openUpward
+      ? rect.top - panelHeight - gap
+      : rect.bottom + gap;
+    const clampedTop = Math.max(
+      margin,
+      Math.min(rawTop, window.innerHeight - panelHeight - margin)
+    );
+    const clampedLeft = Math.max(
+      margin,
+      Math.min(rect.left, window.innerWidth - panelWidth - margin)
+    );
+
+    setCoords({ top: clampedTop, left: clampedLeft, openUpward });
+  }, [anchorRef, panelWidth, panelHeight]);
+
+  React.useLayoutEffect(() => {
+    if (!open || !enabled) {
+      setCoords(null);
+      return;
+    }
+    recompute();
+    window.addEventListener("scroll", recompute, true);
+    window.addEventListener("resize", recompute);
+    return () => {
+      window.removeEventListener("scroll", recompute, true);
+      window.removeEventListener("resize", recompute);
+    };
+  }, [open, enabled, recompute]);
+
+  return coords;
+}
+
 export interface DatePickerProps {
   id?: string;
   value: string;
@@ -184,11 +240,18 @@ export function DatePicker({
   className,
 }: DatePickerProps) {
   const containerRef = React.useRef<HTMLDivElement | null>(null);
+  const portalRef = React.useRef<HTMLDivElement | null>(null);
   const isMobile = useIsMobileViewport();
   const effectiveMode = displayMode === "modal" || isMobile ? "modal" : "popover";
   const [open, setOpen] = React.useState(false);
-  const [openUpward, setOpenUpward] = React.useState(false);
   const [pickerView, setPickerView] = React.useState<"days" | "months" | "years">("days");
+  const popoverCoords = useFloatingPopoverPosition(
+    open,
+    effectiveMode === "popover",
+    containerRef,
+    324,
+    404
+  );
 
   const todayIso = React.useMemo(() => getTodayIso(), []);
   const parsedValue = React.useMemo(() => parseIsoDate(value), [value]);
@@ -207,23 +270,19 @@ export function DatePicker({
       setViewYear(target?.year ?? now.getFullYear());
       setViewMonth(target?.month ?? now.getMonth());
       setPickerView("days");
-
-      if (effectiveMode === "popover" && containerRef.current) {
-        const rect = containerRef.current.getBoundingClientRect();
-        const spaceBelow = window.innerHeight - rect.bottom;
-        setOpenUpward(spaceBelow < 360 && rect.top > 360);
-      }
     }
-  }, [open, value, minDate, effectiveMode]);
+  }, [open, value, minDate]);
 
   // Tutup popover saat klik di luar atau tekan Escape
   React.useEffect(() => {
     if (!open || effectiveMode !== "popover") return;
 
     const handlePointerDown = (e: MouseEvent) => {
+      const target = e.target as Node;
       if (
         containerRef.current &&
-        !containerRef.current.contains(e.target as Node)
+        !containerRef.current.contains(target) &&
+        (!portalRef.current || !portalRef.current.contains(target))
       ) {
         setOpen(false);
       }
@@ -565,22 +624,37 @@ export function DatePicker({
   return (
     <div ref={containerRef} className="relative w-full">
       {triggerButton}
-      <AnimatePresence>
-        {open && (
-          <motion.div
-            initial={{ opacity: 0, y: openUpward ? 6 : -6, scale: 0.98 }}
-            animate={{ opacity: 1, y: 0, scale: 1 }}
-            exit={{ opacity: 0, y: openUpward ? 4 : -4, scale: 0.98 }}
-            transition={{ duration: 0.16, ease: "easeOut" }}
-            className={cn(
-              "absolute left-0 z-50",
-              openUpward ? "bottom-full mb-2" : "top-full mt-2"
+      {typeof document !== "undefined" &&
+        createPortal(
+          <AnimatePresence>
+            {open && popoverCoords && (
+              <motion.div
+                ref={portalRef}
+                initial={{
+                  opacity: 0,
+                  y: popoverCoords.openUpward ? 6 : -6,
+                  scale: 0.98,
+                }}
+                animate={{ opacity: 1, y: 0, scale: 1 }}
+                exit={{
+                  opacity: 0,
+                  y: popoverCoords.openUpward ? 4 : -4,
+                  scale: 0.98,
+                }}
+                transition={{ duration: 0.16, ease: "easeOut" }}
+                style={{
+                  position: "fixed",
+                  top: popoverCoords.top,
+                  left: popoverCoords.left,
+                }}
+                className="z-[75]"
+              >
+                {calendarCard}
+              </motion.div>
             )}
-          >
-            {calendarCard}
-          </motion.div>
+          </AnimatePresence>,
+          document.body
         )}
-      </AnimatePresence>
     </div>
   );
 }
@@ -603,8 +677,16 @@ export function MonthPicker({
   className,
 }: MonthPickerProps) {
   const containerRef = React.useRef<HTMLDivElement | null>(null);
+  const portalRef = React.useRef<HTMLDivElement | null>(null);
   const isMobile = useIsMobileViewport();
   const [open, setOpen] = React.useState(false);
+  const popoverCoords = useFloatingPopoverPosition(
+    open,
+    !isMobile,
+    containerRef,
+    288,
+    240
+  );
 
   const parsed = React.useMemo(() => {
     const m = /^(\d{4})-(\d{2})$/.exec(value.trim());
@@ -628,9 +710,11 @@ export function MonthPicker({
   React.useEffect(() => {
     if (!open || isMobile) return;
     const handlePointerDown = (e: MouseEvent) => {
+      const target = e.target as Node;
       if (
         containerRef.current &&
-        !containerRef.current.contains(e.target as Node)
+        !containerRef.current.contains(target) &&
+        (!portalRef.current || !portalRef.current.contains(target))
       ) {
         setOpen(false);
       }
@@ -753,19 +837,37 @@ export function MonthPicker({
     <div ref={containerRef} className="relative w-full">
       {monthTrigger}
 
-      <AnimatePresence>
-        {open && (
-          <motion.div
-            initial={{ opacity: 0, y: -6, scale: 0.98 }}
-            animate={{ opacity: 1, y: 0, scale: 1 }}
-            exit={{ opacity: 0, y: -4, scale: 0.98 }}
-            transition={{ duration: 0.16, ease: "easeOut" }}
-            className="absolute left-0 top-full mt-2 z-50"
-          >
-            {monthCard}
-          </motion.div>
+      {typeof document !== "undefined" &&
+        createPortal(
+          <AnimatePresence>
+            {open && popoverCoords && (
+              <motion.div
+                ref={portalRef}
+                initial={{
+                  opacity: 0,
+                  y: popoverCoords.openUpward ? 6 : -6,
+                  scale: 0.98,
+                }}
+                animate={{ opacity: 1, y: 0, scale: 1 }}
+                exit={{
+                  opacity: 0,
+                  y: popoverCoords.openUpward ? 4 : -4,
+                  scale: 0.98,
+                }}
+                transition={{ duration: 0.16, ease: "easeOut" }}
+                style={{
+                  position: "fixed",
+                  top: popoverCoords.top,
+                  left: popoverCoords.left,
+                }}
+                className="z-[75]"
+              >
+                {monthCard}
+              </motion.div>
+            )}
+          </AnimatePresence>,
+          document.body
         )}
-      </AnimatePresence>
     </div>
   );
 }

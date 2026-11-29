@@ -198,7 +198,7 @@ export function SavingsTrackerCard({
         "Gagal menyimpan target tabungan",
         err instanceof Error
           ? err.message
-          : "Pastikan Migrasi 008 sudah dijalankan di Supabase."
+          : "Silakan coba lagi beberapa saat atau periksa koneksi internet Anda."
       );
     } finally {
       setSavingTarget(false);
@@ -249,7 +249,7 @@ export function SavingsTrackerCard({
         "Gagal mencatat tabungan",
         err instanceof Error
           ? err.message
-          : "Pastikan Migrasi 008 sudah dijalankan di Supabase."
+          : "Silakan coba lagi beberapa saat atau periksa koneksi internet Anda."
       );
     } finally {
       setSavingEntry(false);

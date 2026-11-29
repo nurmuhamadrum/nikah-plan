@@ -1,7 +1,8 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { Bell, BellOff, Loader2 } from "lucide-react";
+import Link from "next/link";
+import { Bell, BellOff, CalendarClock, Clock, Loader2 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { useToast } from "@/components/providers/toast-provider";
@@ -25,6 +26,8 @@ function urlBase64ToUint8Array(base64String: string): Uint8Array {
   return outputArray;
 }
 
+const PUSH_FEATURE_IN_DEVELOPMENT = true;
+
 export function PushNotificationCard() {
   const vapidPublicKey = process.env.NEXT_PUBLIC_VAPID_PUBLIC_KEY || "";
   const toast = useToast();
@@ -36,6 +39,7 @@ export function PushNotificationCard() {
   const [statusMsg, setStatusMsg] = useState<string | null>(null);
 
   useEffect(() => {
+    if (PUSH_FEATURE_IN_DEVELOPMENT) return;
     if (
       typeof window === "undefined" ||
       !("serviceWorker" in navigator) ||
@@ -59,7 +63,7 @@ export function PushNotificationCard() {
   const handleEnable = async () => {
     if (!vapidPublicKey) {
       setStatusMsg(
-        "VAPID Public Key belum diset oleh Admin (NEXT_PUBLIC_VAPID_PUBLIC_KEY)."
+        "Layanan notifikasi perangkat sedang dalam pemeliharaan. Silakan coba lagi nanti."
       );
       return;
     }
@@ -155,14 +159,21 @@ export function PushNotificationCard() {
   return (
     <Card className="rounded-3xl border-sage/12 bg-white shadow-card">
       <CardHeader className="pb-3">
-        <div className="flex items-center justify-between gap-2">
+        <div className="flex flex-wrap items-center justify-between gap-2">
           <CardTitle className="text-base inline-flex items-center gap-2">
-            <Bell className="h-4.5 w-4.5 text-terracotta" />
-            Notifikasi Jatuh Tempo Vendor (H-3)
+            <Bell className="h-4.5 w-4.5 shrink-0 text-terracotta" />
+            <span>Notifikasi Jatuh Tempo Vendor (H-3)</span>
           </CardTitle>
-          <Badge variant={subscribed ? "default" : "outline"}>
-            {subscribed ? "Aktif" : "Nonaktif"}
-          </Badge>
+          {PUSH_FEATURE_IN_DEVELOPMENT ? (
+            <span className="inline-flex items-center gap-1 whitespace-nowrap rounded-full border border-amber-200 bg-amber-50 px-2.5 py-0.5 text-[11px] font-semibold text-amber-800">
+              <Clock className="h-3 w-3 shrink-0" />
+              Dalam Pengembangan
+            </span>
+          ) : (
+            <Badge variant={subscribed ? "default" : "outline"}>
+              {subscribed ? "Aktif" : "Nonaktif"}
+            </Badge>
+          )}
         </div>
         <CardDescription>
           Terima pengingat otomatis H-3 sebelum tanggal jatuh tempo termin DP
@@ -171,7 +182,47 @@ export function PushNotificationCard() {
       </CardHeader>
 
       <CardContent className="space-y-3">
-        {!supported ? (
+        {PUSH_FEATURE_IN_DEVELOPMENT ? (
+          <div className="space-y-3">
+            <div className="rounded-2xl border border-amber-200/80 bg-amber-50/70 p-3.5 text-xs text-amber-950 leading-relaxed space-y-1.5">
+              <p className="font-semibold">
+                Fitur Push Notification otomatis H-3 sedang dalam tahap
+                pengembangan.
+              </p>
+              <p className="text-amber-900/85">
+                Sementara itu, Anda tetap bisa menambahkan pengingat jatuh tempo
+                sekali klik ke{" "}
+                <strong>Google Calendar, Apple Calendar (.ics)</strong>, atau{" "}
+                <strong>WhatsApp</strong> langsung dari setiap jadwal termin di
+                menu Vendor atau Beranda.
+              </p>
+            </div>
+
+            <div className="flex flex-col sm:flex-row items-center gap-2">
+              <Button
+                type="button"
+                variant="outline"
+                size="sm"
+                disabled
+                className="w-full sm:w-auto"
+              >
+                <Clock className="h-3.5 w-3.5" />
+                Segera Hadir
+              </Button>
+              <Button
+                asChild
+                variant="sage"
+                size="sm"
+                className="w-full sm:w-auto"
+              >
+                <Link href="/vendors">
+                  <CalendarClock className="h-3.5 w-3.5" />
+                  Atur Pengingat di Jadwal Termin
+                </Link>
+              </Button>
+            </div>
+          </div>
+        ) : !supported ? (
           <p className="text-xs text-sage-600">
             Browser ini belum mendukung Web Push API (di iOS, install NikahPlan
             ke Layar Utama terlebih dahulu).

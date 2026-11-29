@@ -1,11 +1,12 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { redirect } from "next/navigation";
-import { AlertCircle, LogOut, RefreshCw } from "lucide-react";
+import { AlertCircle, RefreshCw } from "lucide-react";
 import { createClient } from "@/lib/supabase/server";
 import { ensurePaidUserWorkspace } from "@/lib/workspace-provisioning";
 import { getAppUrl } from "@/lib/utils";
 import { NikahPlanLogo } from "@/components/brand/logo";
+import { SignOutButton } from "@/components/auth/sign-out-button";
 import { Card, CardContent } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { OnboardingWizard } from "./onboarding-wizard";
@@ -53,11 +54,9 @@ export default async function OnboardingPage({
 
   // Self-healing: jika user sudah has_paid=true namun belum tertaut ke workspace/workspace_members,
   // buatkan workspace otomatis agar tidak terjadi redirect loop /onboarding <-> /checkout.
-  let provisionError: string | null = null;
   if (!workspace) {
     const result = await ensurePaidUserWorkspace(user.id);
     workspace = result.workspace;
-    provisionError = result.errorReason;
   }
 
   if (!workspace) {
@@ -76,14 +75,10 @@ export default async function OnboardingPage({
                 Workspace Belum Siap
               </h1>
               <p className="text-sm text-sage-700 leading-relaxed">
-                Akun Anda sudah berstatus <strong>Aktif (has_paid = true)</strong>
-                , tetapi workspace belum terhubung dengan akun Anda.
+                Akun Couple Pass Anda sudah aktif, namun ruang kerja Anda sedang
+                dalam proses penyiapan. Silakan muat ulang halaman atau hubungi
+                Customer Service jika kendala masih berlanjut.
               </p>
-              {provisionError && (
-                <div className="rounded-xl border border-terracotta/25 bg-terracotta-50/80 p-3.5 text-left text-xs text-terracotta-900 leading-relaxed">
-                  <strong>Detail:</strong> {provisionError}
-                </div>
-              )}
               <div className="flex flex-col sm:flex-row gap-2.5 pt-2 justify-center">
                 <Button asChild variant="sage">
                   <Link href="/onboarding">
@@ -91,12 +86,12 @@ export default async function OnboardingPage({
                     Muat Ulang Halaman
                   </Link>
                 </Button>
-                <form action="/auth/signout" method="post">
-                  <Button type="submit" variant="outline" className="w-full">
-                    <LogOut className="h-4 w-4" />
-                    Keluar Akun
-                  </Button>
-                </form>
+                <SignOutButton
+                  variant="outline"
+                  size="default"
+                  className="w-full"
+                  formClassName="w-full sm:w-auto"
+                />
               </div>
             </CardContent>
           </Card>

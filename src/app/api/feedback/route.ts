@@ -151,7 +151,7 @@ export async function POST(request: Request) {
         return NextResponse.json(
           {
             error:
-              "Tabel `customer_feedbacks` belum dibuat di Supabase. Jalankan Migration 006 di Supabase SQL Editor.",
+              "Layanan sedang dalam pemeliharaan singkat. Silakan coba lagi beberapa saat.",
           },
           { status: 503 }
         );

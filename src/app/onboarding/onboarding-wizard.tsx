@@ -111,14 +111,15 @@ export function OnboardingWizard({
   const [hmEndDate, setHmEndDate] = useState(
     workspace.honeymoon_end_date || ""
   );
-  const [hmCurrency, setHmCurrency] = useState(
-    workspace.honeymoon_currency || "JPY"
-  );
-  const [hmExchangeRate, setHmExchangeRate] = useState<number>(
-    workspace.honeymoon_currency && workspace.honeymoon_currency !== "IDR"
-      ? Number(workspace.honeymoon_exchange_rate)
-      : getCurrencyOption("JPY").defaultRateToIDR
-  );
+  const initialHmCurrency = workspace.honeymoon_currency || "JPY";
+  const [hmCurrency, setHmCurrency] = useState(initialHmCurrency);
+  const [hmExchangeRate, setHmExchangeRate] = useState<number>(() => {
+    if (initialHmCurrency === "IDR") return 1;
+    const savedRate = Number(workspace.honeymoon_exchange_rate);
+    return savedRate > 0
+      ? savedRate
+      : getCurrencyOption(initialHmCurrency).defaultRateToIDR;
+  });
   const [hmBudget, setHmBudget] = useState<number>(
     Number(workspace.honeymoon_budget_target) || 35000000
   );
@@ -212,7 +213,7 @@ export function OnboardingWizard({
             startDate: hmStartDate || null,
             endDate: hmEndDate || null,
             currency: hmCurrency,
-            exchangeRate: hmExchangeRate,
+            exchangeRate: hmCurrency === "IDR" ? 1 : hmExchangeRate,
             budgetTarget: hmBudget,
           },
         }),
@@ -287,7 +288,7 @@ export function OnboardingWizard({
         </div>
 
         {/* Main Card */}
-        <Card className="glass-strong rounded-[2rem] shadow-lift overflow-hidden">
+        <Card className="glass-strong rounded-[2rem] shadow-lift">
           <CardContent className="p-5 sm:p-7 space-y-6">
             {errorMsg && (
               <div className="flex items-start gap-2 rounded-xl border border-terracotta/30 bg-terracotta-50 p-3.5 text-sm text-terracotta-800">
@@ -756,7 +757,8 @@ export function OnboardingWizard({
                             <CurrencyInput
                               id="hm-rate"
                               allowDecimal
-                              value={hmExchangeRate}
+                              disabled={hmCurrency === "IDR"}
+                              value={hmCurrency === "IDR" ? 1 : hmExchangeRate}
                               onValueChange={(raw) =>
                                 setHmExchangeRate(Number(raw) || 1)
                               }

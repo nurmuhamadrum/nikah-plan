@@ -673,7 +673,7 @@ export function UndanganClient({
         if (upErr) {
           throw new Error(
             upErr.message.includes("not found")
-              ? "Bucket storage `invitations` belum ada. Jalankan Migration 004 di Supabase SQL Editor."
+              ? "Gagal mengunggah media saat ini. Silakan coba lagi beberapa saat atau hubungi Customer Service."
               : upErr.message
           );
         }
@@ -868,14 +868,9 @@ export function UndanganClient({
         <div className="flex items-start gap-2.5 rounded-2xl border border-amber-300 bg-amber-50 p-4 text-xs text-amber-950 leading-relaxed">
           <AlertCircle className="h-4 w-4 shrink-0 mt-0.5 text-amber-700" />
           <div>
-            <strong>Migrasi Database 004 Diperlukan:</strong> Tabel{" "}
-            <code className="font-mono">wedding_invitations</code> belum dibuat
-            di Supabase. Jalankan berkas{" "}
-            <code className="font-mono">
-              supabase/migrations/20261127000004_digital_invitations.sql
-            </code>{" "}
-            di Supabase SQL Editor terlebih dahulu agar penyimpanan &amp; RSVP
-            aktif.
+            <strong>Layanan Sedang Pemeliharaan:</strong> Fitur penyimpanan
+            undangan digital sedang dalam pemeliharaan singkat. Silakan muat
+            ulang halaman beberapa saat lagi atau hubungi Customer Service kami.
           </div>
         </div>
       )}

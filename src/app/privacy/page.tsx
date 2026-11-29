@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { ArrowLeft, Lock, Mail, MessageCircle, ShieldCheck } from "lucide-react";
+import { ArrowLeft, Lock, MessageCircle, ShieldCheck } from "lucide-react";
 import { getDynamicSiteContents } from "@/lib/dynamic-config";
 import { NikahPlanLogo } from "@/components/brand/logo";
 
@@ -165,7 +165,7 @@ export default async function PrivacyPage() {
               </li>
               <li>
                 Meminta penghapusan akun beserta seluruh data workspace secara permanen
-                melalui email atau tiket Customer Service di bawah ini.
+                melalui WhatsApp atau tiket Customer Service di bawah ini.
               </li>
             </ul>
           </section>
@@ -180,13 +180,6 @@ export default async function PrivacyPage() {
               {supportContact.responseEstimate}
             </p>
             <div className="flex flex-wrap gap-2.5 pt-1">
-              <a
-                href={`mailto:${supportContact.email}`}
-                className="inline-flex items-center gap-1.5 rounded-full border border-black/10 bg-white px-4 py-2 text-xs font-semibold text-[#141618] hover:border-black/25 transition-colors"
-              >
-                <Mail className="h-3.5 w-3.5 text-[#4F6BF6]" />
-                {supportContact.email}
-              </a>
               <a
                 href={waHref}
                 target="_blank"

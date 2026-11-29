@@ -16,7 +16,6 @@ import {
   Headphones,
   HeartHandshake,
   Loader2,
-  LogOut,
   MessageCircle,
   RefreshCw,
   RotateCcw,
@@ -50,6 +49,7 @@ import {
 import { SyncStatusBadge } from "@/components/dashboard/sync-status-badge";
 import { PushNotificationCard } from "@/components/settings/push-notification-card";
 import { PwaInstallCard } from "@/components/pwa/pwa-install-card";
+import { SignOutButton } from "@/components/auth/sign-out-button";
 import { SupportFeedbackDialog } from "@/components/support/support-feedback-dialog";
 import { useToast } from "@/components/providers/toast-provider";
 import { useConfirm } from "@/components/providers/confirm-provider";
@@ -287,8 +287,8 @@ export function SettingsClient({
       await queryClient.invalidateQueries({
         queryKey: ["workspace-data", workspaceId],
       });
-      setSyncMessage("Cache lokal IndexedDB dibersihkan.");
-      toast.success("Cache lokal dibersihkan", "IndexedDB perangkat telah direset.");
+      setSyncMessage("Cache lokal perangkat berhasil dibersihkan.");
+      toast.success("Cache lokal dibersihkan", "Penyimpanan offline perangkat telah direset.");
     } catch {
       toast.error("Gagal membersihkan cache lokal");
     }
@@ -450,17 +450,7 @@ export function SettingsClient({
           </div>
 
           <div className="pt-2 border-t border-black/[0.06] flex justify-end">
-            <form action="/auth/signout" method="post" className="w-full sm:w-auto">
-              <Button
-                variant="ghost"
-                size="sm"
-                type="submit"
-                className="w-full sm:w-auto text-red-600 hover:text-red-700 hover:bg-red-50"
-              >
-                <LogOut className="h-3.5 w-3.5" />
-                Keluar Akun
-              </Button>
-            </form>
+            <SignOutButton />
           </div>
         </CardContent>
       </Card>
@@ -652,8 +642,8 @@ export function SettingsClient({
             Penyimpanan Offline &amp; Sinkronisasi
           </CardTitle>
           <CardDescription>
-            Seluruh perubahan saat offline disimpan di IndexedDB perangkat dan
-            disinkronkan otomatis saat kembali online.
+            Seluruh perubahan saat offline disimpan di penyimpanan lokal
+            perangkat dan disinkronkan otomatis saat kembali online.
           </CardDescription>
         </CardHeader>
         <CardContent className="space-y-3">

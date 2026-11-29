@@ -55,7 +55,9 @@ export function ReceiptPreviewDialog({
         }
       } catch {
         if (active) {
-          setErrorMsg("Gagal menghubungi Supabase Storage.");
+          setErrorMsg(
+            "Gagal memuat lampiran bukti bayar. Periksa koneksi internet Anda lalu coba lagi."
+          );
         }
       } finally {
         if (active) setLoading(false);

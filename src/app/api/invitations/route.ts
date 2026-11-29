@@ -221,7 +221,7 @@ export async function PUT(request: Request) {
     if (upsertErr) {
       const hint =
         upsertErr.code === "42P01" || upsertErr.code === "PGRST205"
-          ? "Tabel wedding_invitations belum dibuat. Jalankan Migration 004 di Supabase SQL Editor."
+          ? "Layanan undangan digital sedang dalam pemeliharaan singkat. Silakan coba lagi beberapa saat."
           : upsertErr.message;
       return NextResponse.json({ error: hint }, { status: 500 });
     }
