@@ -54,11 +54,13 @@ export async function updateSessionAndGuard(request: NextRequest) {
 
   const { pathname, search } = request.nextUrl;
 
-  // 1. Webhook, cron, callback auth, reset password, dan halaman legal tidak perlu dialihkan middleware
+  // 1. Webhook, cron, callback auth, reset password, claim-account, dan halaman legal tidak perlu dialihkan middleware
   if (
     pathname.startsWith("/api/webhooks") ||
     pathname.startsWith("/api/cron") ||
     pathname.startsWith("/auth/") ||
+    pathname === "/claim-account" ||
+    pathname.startsWith("/claim-account/") ||
     pathname === "/reset-password" ||
     pathname === "/terms" ||
     pathname === "/privacy"
@@ -77,16 +79,19 @@ export async function updateSessionAndGuard(request: NextRequest) {
     return supabaseResponse;
   }
 
-  // 2. Halaman /checkout memerlukan autentikasi
+  // 2. Halaman /checkout mendukung Guest Checkout; hanya mode upgrade yang mewajibkan login
   if (pathname === "/checkout" || pathname.startsWith("/checkout/")) {
-    if (!user) {
-      const loginUrl = request.nextUrl.clone();
-      loginUrl.pathname = "/login";
-      loginUrl.searchParams.set("next", `${pathname}${search}`);
-      return NextResponse.redirect(loginUrl);
-    }
-
     const isUpgradeFlow = request.nextUrl.searchParams.get("upgrade") === "1";
+
+    if (!user) {
+      if (isUpgradeFlow) {
+        const loginUrl = request.nextUrl.clone();
+        loginUrl.pathname = "/login";
+        loginUrl.searchParams.set("next", `${pathname}${search}`);
+        return NextResponse.redirect(loginUrl);
+      }
+      return supabaseResponse;
+    }
 
     // Jika user sudah membayar dan bukan alur upgrade, arahkan ke /onboarding atau /dashboard
     const { data: profile } = await supabase

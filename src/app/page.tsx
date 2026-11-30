@@ -184,7 +184,7 @@ export default async function LandingPage() {
               </p>
               <div className="pt-2 flex flex-col sm:flex-row items-center justify-center gap-3">
                 <Link
-                  href="/login?next=/checkout"
+                  href="/checkout"
                   className="group inline-flex items-center gap-3 rounded-full bg-white py-2 pl-6 pr-2 text-sm font-semibold text-[#141618] shadow-sm transition-colors hover:bg-[#F4F5F7]"
                 >
                   <span>Mulai Rencana Berdua</span>

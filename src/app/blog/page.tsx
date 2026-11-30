@@ -30,7 +30,7 @@ export default function BlogIndexPage() {
               Kalkulator Nikah
             </Link>
             <Link
-              href="/login?next=/checkout"
+              href="/checkout"
               className="inline-flex items-center gap-1.5 rounded-full bg-midnight-btn px-4 py-2 text-white hover:opacity-90 transition-opacity"
             >
               Mulai NikahPlan

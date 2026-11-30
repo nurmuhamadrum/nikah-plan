@@ -94,7 +94,7 @@ export default async function BlogDetailPage({
               Kalkulator Nikah
             </Link>
             <Link
-              href="/login?next=/checkout"
+              href="/checkout"
               className="inline-flex items-center gap-1.5 rounded-full bg-midnight-btn px-4 py-2 text-white hover:opacity-90 transition-opacity"
             >
               Coba NikahPlan
@@ -198,7 +198,7 @@ export default async function BlogDetailPage({
               Coba Kalkulator Gratis
             </Link>
             <Link
-              href="/login?next=/checkout"
+              href="/checkout"
               className="inline-flex items-center justify-center gap-2 rounded-full border border-white/25 bg-white/10 px-5 py-2.5 text-xs sm:text-sm font-semibold text-white hover:bg-white/20 transition-colors"
             >
               Mulai NikahPlan

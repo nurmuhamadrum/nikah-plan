@@ -69,7 +69,7 @@ function mapSupabaseAuthError(rawMessage: string): string {
 export function LoginClient({
   nextPath,
   initialError,
-  googleAuthEnabled = true,
+  googleAuthEnabled = false,
 }: LoginClientProps) {
   const router = useRouter();
   const [authMethod, setAuthMethod] = useState<"password" | "magiclink">(
@@ -120,6 +120,25 @@ export function LoginClient({
         .maybeSingle();
 
       if (!profile?.has_paid) {
+        // Safety net: cek apakah user ini sebelumnya sudah membayar lewat Guest Checkout
+        try {
+          const claimRes = await fetch("/api/auth/auto-claim", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({}),
+          });
+          if (claimRes.ok) {
+            const claimData = await claimRes.json();
+            if (claimData.claimed) {
+              router.push("/onboarding");
+              router.refresh();
+              return;
+            }
+          }
+        } catch {
+          // Lanjut ke /checkout jika pemeriksaan gagal
+        }
+
         router.push("/checkout");
         router.refresh();
         return;

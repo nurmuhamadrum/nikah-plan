@@ -174,7 +174,7 @@ export function UserGuideClient({ isLoggedIn }: { isLoggedIn: boolean }) {
                   <Link href="/login">Masuk</Link>
                 </Button>
                 <Button asChild size="sm" className="hidden sm:inline-flex">
-                  <Link href="/login?next=/checkout">Mulai Sekarang</Link>
+                  <Link href="/checkout">Mulai Sekarang</Link>
                 </Button>
               </>
             )}
@@ -604,7 +604,7 @@ export function UserGuideClient({ isLoggedIn }: { isLoggedIn: boolean }) {
                   ) : (
                     <>
                       <Button asChild size="lg">
-                        <Link href="/login?next=/checkout">
+                        <Link href="/checkout">
                           Aktifkan Couple Pass
                         </Link>
                       </Button>

@@ -86,7 +86,7 @@ export type Profile = {
 
 export type Subscription = {
   id: string;
-  user_id: string;
+  user_id: string | null;
   order_id: string;
   plan: PlanType;
   amount: number;
@@ -94,6 +94,12 @@ export type Subscription = {
   status: PaymentStatus;
   payment_method: string | null;
   snap_token: string | null;
+  guest_email?: string | null;
+  guest_name?: string | null;
+  guest_whatsapp?: string | null;
+  claim_token?: string | null;
+  password_set_required?: boolean;
+  claimed_at?: string | null;
   paid_at: string | null;
   expires_at: string | null;
   created_at: string;
@@ -353,7 +359,7 @@ export type ReferralRedemptionStatus = "PENDING" | "COMPLETED" | "EXPIRED";
 export type ReferralRedemptionRow = {
   id: string;
   referrer_workspace_id: string;
-  referred_user_id: string;
+  referred_user_id: string | null;
   order_id: string;
   referral_code: string;
   discount_amount: number;
@@ -374,7 +380,7 @@ export type Database = {
       subscriptions: {
         Row: Subscription;
         Insert: Partial<Subscription> &
-          Pick<Subscription, "user_id" | "order_id" | "plan" | "amount">;
+          Pick<Subscription, "order_id" | "plan" | "amount">;
         Update: Partial<Subscription>;
         Relationships: [];
       };
@@ -515,7 +521,6 @@ export type Database = {
           Pick<
             ReferralRedemptionRow,
             | "referrer_workspace_id"
-            | "referred_user_id"
             | "order_id"
             | "referral_code"
           >;

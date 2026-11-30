@@ -108,7 +108,7 @@ export default function KalkulatorNikahPage() {
               Blog Panduan
             </Link>
             <Link
-              href="/login?next=/checkout"
+              href="/checkout"
               className="inline-flex items-center gap-1.5 rounded-full bg-midnight-btn px-4 py-2 text-white hover:opacity-90 transition-opacity"
             >
               Simpan Rencana
@@ -216,7 +216,7 @@ export default function KalkulatorNikahPage() {
           </p>
           <div className="flex flex-col sm:flex-row items-center justify-center gap-3 pt-2">
             <Link
-              href="/login?next=/checkout"
+              href="/checkout"
               className="inline-flex items-center gap-2 rounded-full bg-white px-6 py-3 text-sm font-bold text-[#141618] hover:bg-[#F4F5F7] transition-colors"
             >
               Mulai NikahPlan Sekarang

@@ -21,6 +21,7 @@ export default async function CheckoutPage({
   searchParams: Promise<{
     plan?: string;
     order_id?: string;
+    claim_token?: string;
     upgrade?: string;
     ref?: string;
   }>;
@@ -31,20 +32,28 @@ export default async function CheckoutPage({
     data: { user },
   } = await supabase.auth.getUser();
 
-  if (!user) {
-    const nextUrl = params.ref
-      ? `/checkout?ref=${encodeURIComponent(params.ref)}`
-      : "/checkout";
-    redirect(`/login?next=${encodeURIComponent(nextUrl)}`);
+  const isUpgradeRequested = params.upgrade === "1";
+
+  // Hanya alur upgrade yang mewajibkan login sebelum masuk /checkout
+  if (!user && isUpgradeRequested) {
+    redirect(`/login?next=${encodeURIComponent("/checkout?upgrade=1")}`);
   }
 
-  const { data: profile } = await supabase
-    .from("profiles")
-    .select("full_name, email, has_paid, active_workspace_id")
-    .eq("id", user.id)
-    .maybeSingle();
+  let profile: {
+    full_name: string;
+    email: string;
+    has_paid: boolean;
+    active_workspace_id: string | null;
+  } | null = null;
 
-  const isUpgradeRequested = params.upgrade === "1";
+  if (user) {
+    const { data } = await supabase
+      .from("profiles")
+      .select("full_name, email, has_paid, active_workspace_id")
+      .eq("id", user.id)
+      .maybeSingle();
+    profile = data;
+  }
 
   if (profile?.has_paid) {
     if (isUpgradeRequested && profile.active_workspace_id) {
@@ -71,8 +80,9 @@ export default async function CheckoutPage({
 
   return (
     <CheckoutClient
-      userEmail={profile?.email || user.email || ""}
-      userName={profile?.full_name || user.email?.split("@")[0] || "Pengguna"}
+      isGuest={!user}
+      userEmail={profile?.email || user?.email || ""}
+      userName={profile?.full_name || user?.email?.split("@")[0] || ""}
       initialPlan={initialPlan}
       plans={plans}
       isUpgrade={isUpgradeRequested && Boolean(profile?.has_paid)}
@@ -80,6 +90,7 @@ export default async function CheckoutPage({
       snapJsUrl={MIDTRANS_SNAP_JS_URL}
       midtransClientKey={process.env.MIDTRANS_PUBLIC_MIDTRANS_CLIENT_KEY || ""}
       callbackOrderId={params.order_id}
+      callbackClaimToken={params.claim_token}
       initialReferralCode={params.ref}
     />
   );

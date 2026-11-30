@@ -747,7 +747,7 @@ export function InteractiveBudgetPreview() {
                 </div>
 
                 <Link
-                  href="/login?next=/checkout?plan=COMPLETE_PASS"
+                  href="/checkout?plan=COMPLETE_PASS"
                   className="inline-flex items-center gap-1.5 text-[11.5px] font-semibold text-white/85 hover:text-white transition-colors"
                 >
                   <span>
