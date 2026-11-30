@@ -155,7 +155,7 @@ export function PricingSection({
 
                 <div className="mt-7">
                   <Link
-                    href={`/login?next=${encodeURIComponent(`/checkout?plan=${plan.id}`)}`}
+                    href={`/checkout?plan=${plan.id}`}
                     className={`group flex w-full items-center justify-between rounded-full py-2 pl-5 pr-2 text-sm font-semibold transition-all ${
                       isPrimary
                         ? "bg-white text-[#161917] hover:bg-[#EFEFED]"

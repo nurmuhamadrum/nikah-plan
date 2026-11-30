@@ -93,7 +93,7 @@ export default async function AdminPage() {
     admin.from("subscriptions").select("amount").eq("status", "PAID"),
     admin
       .from("subscriptions")
-      .select("id, user_id, order_id, plan, amount, promo_code, status, payment_method, created_at")
+      .select("id, user_id, guest_email, order_id, plan, amount, promo_code, status, payment_method, created_at")
       .order("created_at", { ascending: false })
       .limit(15),
     admin
@@ -149,7 +149,13 @@ export default async function AdminPage() {
   }));
 
   const recentSubs = recentSubsRes.data ?? [];
-  const subUserIds = Array.from(new Set(recentSubs.map((s) => s.user_id)));
+  const subUserIds = Array.from(
+    new Set(
+      recentSubs
+        .map((s) => s.user_id)
+        .filter((id): id is string => Boolean(id))
+    )
+  );
   const { data: subProfiles } =
     subUserIds.length > 0
       ? await admin.from("profiles").select("id, email").in("id", subUserIds)
@@ -166,7 +172,7 @@ export default async function AdminPage() {
     status: s.status,
     payment_method: s.payment_method,
     created_at: s.created_at,
-    user_email: emailMap.get(s.user_id) || "-",
+    user_email: (s.user_id ? emailMap.get(s.user_id) : null) || s.guest_email || "-",
   }));
 
   const totalRevenue = (paidSubsRes.data ?? []).reduce(

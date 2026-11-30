@@ -14,6 +14,9 @@ import {
   AlertCircle,
   CheckCircle2,
   ExternalLink,
+  User,
+  Mail,
+  Phone,
 } from "lucide-react";
 import type { PlanDefinition } from "@/lib/plans";
 import { formatIDR } from "@/lib/utils";
@@ -51,6 +54,7 @@ declare global {
 }
 
 interface CheckoutClientProps {
+  isGuest?: boolean;
   userEmail: string;
   userName: string;
   initialPlan: PlanType;
@@ -60,10 +64,12 @@ interface CheckoutClientProps {
   snapJsUrl: string;
   midtransClientKey: string;
   callbackOrderId?: string;
+  callbackClaimToken?: string;
   initialReferralCode?: string;
 }
 
 export function CheckoutClient({
+  isGuest = false,
   userEmail,
   userName,
   initialPlan,
@@ -73,6 +79,7 @@ export function CheckoutClient({
   snapJsUrl,
   midtransClientKey,
   callbackOrderId,
+  callbackClaimToken,
   initialReferralCode,
 }: CheckoutClientProps) {
   const router = useRouter();
@@ -81,6 +88,9 @@ export function CheckoutClient({
   const [selectedPlan, setSelectedPlan] = useState<PlanType>(
     isUpgrade ? "COMPLETE_PASS" : initialPlan
   );
+  const [guestName, setGuestName] = useState(userName || "");
+  const [guestEmail, setGuestEmail] = useState(userEmail || "");
+  const [guestWhatsapp, setGuestWhatsapp] = useState("");
   const [promoInput, setPromoInput] = useState(
     initialReferralCode ? initialReferralCode.trim().toUpperCase() : ""
   );
@@ -99,10 +109,16 @@ export function CheckoutClient({
   const [submitting, setSubmitting] = useState(false);
   const [verifying, setVerifying] = useState(false);
   const [errorMsg, setErrorMsg] = useState<string | null>(null);
+  const [existingPaidAccount, setExistingPaidAccount] = useState(false);
   const [pendingOrder, setPendingOrder] = useState<{
     orderId: string;
     redirectUrl?: string;
-  } | null>(callbackOrderId ? { orderId: callbackOrderId } : null);
+    claimToken?: string | null;
+  } | null>(
+    callbackOrderId
+      ? { orderId: callbackOrderId, claimToken: callbackClaimToken ?? null }
+      : null
+  );
 
   const planDef = plans[selectedPlan];
   const basePrice = isUpgrade ? upgradePrice : planDef.price;
@@ -151,14 +167,30 @@ export function CheckoutClient({
   };
 
   const verifyOrderStatus = useCallback(
-    async (orderId: string) => {
+    async (orderId: string, overrideClaimToken?: string | null) => {
       setVerifying(true);
       setErrorMsg(null);
+      setExistingPaidAccount(false);
+
+      let storedClaimToken = overrideClaimToken ?? callbackClaimToken ?? null;
+      if (!storedClaimToken && typeof window !== "undefined") {
+        try {
+          storedClaimToken = window.sessionStorage.getItem(
+            `nikahplan_guest_claim_${orderId}`
+          );
+        } catch {
+          // Abaikan jika sessionStorage dibatasi
+        }
+      }
+
       try {
         const res = await fetch("/api/checkout/verify", {
           method: "POST",
           headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({ orderId }),
+          body: JSON.stringify({
+            orderId,
+            claimToken: storedClaimToken ?? undefined,
+          }),
         });
         const data = await res.json();
         if (res.ok && data.status === "PAID") {
@@ -168,6 +200,15 @@ export function CheckoutClient({
             currency: "IDR",
             transaction_id: orderId,
           });
+          if (data.requiresAccountSetup && data.redirectTo) {
+            toast.success(
+              "Pembayaran berhasil!",
+              "Satu langkah lagi: buat akun untuk mengaktifkan workspace Anda."
+            );
+            router.push(data.redirectTo);
+            router.refresh();
+            return;
+          }
           toast.success(
             "Pembayaran terverifikasi!",
             "Akun Couple Pass Anda sudah aktif."
@@ -180,6 +221,7 @@ export function CheckoutClient({
           setPendingOrder((prev) => ({
             orderId,
             redirectUrl: prev?.redirectUrl,
+            claimToken: storedClaimToken ?? prev?.claimToken ?? null,
           }));
           const msg =
             "Pembayaran Anda masih menunggu penyelesaian. Selesaikan pembayaran lalu klik 'Periksa Status Pembayaran'.";
@@ -204,14 +246,14 @@ export function CheckoutClient({
         setVerifying(false);
       }
     },
-    [router, isUpgrade, toast, selectedPlan, finalAmount]
+    [router, isUpgrade, toast, selectedPlan, finalAmount, callbackClaimToken]
   );
 
   useEffect(() => {
     if (callbackOrderId) {
-      verifyOrderStatus(callbackOrderId);
+      verifyOrderStatus(callbackOrderId, callbackClaimToken);
     }
-  }, [callbackOrderId, verifyOrderStatus]);
+  }, [callbackOrderId, callbackClaimToken, verifyOrderStatus]);
 
   useEffect(() => {
     if (initialReferralCode && !isUpgrade) {
@@ -244,6 +286,28 @@ export function CheckoutClient({
   };
 
   const handleCheckout = async () => {
+    setErrorMsg(null);
+    setExistingPaidAccount(false);
+
+    if (isGuest) {
+      const cleanName = guestName.trim();
+      const cleanEmail = guestEmail.trim().toLowerCase();
+      const cleanWaDigits = guestWhatsapp.replace(/\D/g, "");
+      const emailValid = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(cleanEmail);
+      if (cleanName.length < 2) {
+        setErrorMsg("Mohon isi nama panggilan Anda terlebih dahulu (minimal 2 karakter).");
+        return;
+      }
+      if (!emailValid) {
+        setErrorMsg("Mohon masukkan alamat email aktif yang valid.");
+        return;
+      }
+      if (cleanWaDigits.length < 9 || cleanWaDigits.length > 15) {
+        setErrorMsg("Mohon masukkan nomor WhatsApp aktif yang valid (contoh: 081234567890).");
+        return;
+      }
+    }
+
     const ok = await confirm({
       title: isUpgrade
         ? "Lanjutkan Upgrade ke Complete Couple Pass?"
@@ -271,13 +335,29 @@ export function CheckoutClient({
           plan: selectedPlan,
           promoCode: isUpgrade ? null : (appliedPromo?.code ?? null),
           isUpgrade,
+          ...(isGuest
+            ? {
+                guestName: guestName.trim(),
+                guestEmail: guestEmail.trim().toLowerCase(),
+                guestWhatsapp: guestWhatsapp.trim(),
+              }
+            : {}),
         }),
       });
 
       const data = await response.json();
 
       if (!response.ok) {
-        if (data.alreadyPaid) {
+        if (data.existingPaidAccount) {
+          setExistingPaidAccount(true);
+          setErrorMsg(
+            data.error ||
+              "Email ini sudah terdaftar dan memiliki paket aktif. Silakan masuk ke akun Anda."
+          );
+          setSubmitting(false);
+          return;
+        }
+        if (data.alreadyPaid && !isGuest) {
           router.push(isUpgrade ? "/dashboard" : "/onboarding");
           router.refresh();
           return;
@@ -287,19 +367,31 @@ export function CheckoutClient({
         return;
       }
 
-      const { orderId, snapToken, redirectUrl } = data as {
+      const { orderId, snapToken, redirectUrl, claimToken } = data as {
         orderId: string;
         snapToken: string;
         redirectUrl: string;
+        claimToken?: string | null;
       };
 
-      setPendingOrder({ orderId, redirectUrl });
+      if (claimToken && typeof window !== "undefined") {
+        try {
+          window.sessionStorage.setItem(
+            `nikahplan_guest_claim_${orderId}`,
+            claimToken
+          );
+        } catch {
+          // Abaikan jika sessionStorage dibatasi
+        }
+      }
+
+      setPendingOrder({ orderId, redirectUrl, claimToken: claimToken ?? null });
 
       if (typeof window !== "undefined" && window.snap && snapToken) {
         setSubmitting(false);
         window.snap.pay(snapToken, {
           onSuccess: () => {
-            verifyOrderStatus(orderId);
+            verifyOrderStatus(orderId, claimToken);
           },
           onPending: () => {
             setErrorMsg(
@@ -310,7 +402,7 @@ export function CheckoutClient({
             setErrorMsg("Pembayaran gagal diproses. Silakan coba metode lain.");
           },
           onClose: () => {
-            verifyOrderStatus(orderId);
+            verifyOrderStatus(orderId, claimToken);
           },
         });
       } else if (redirectUrl) {
@@ -357,17 +449,25 @@ export function CheckoutClient({
               <NikahPlanLogo size="md" />
             </div>
             <div className="flex items-center gap-3">
-              <div className="hidden sm:block text-right">
-                <p className="text-xs font-semibold text-sage-900">{userName}</p>
-                <p className="text-[11px] text-sage-600">{userEmail}</p>
-              </div>
-              <SignOutButton
-                label="Keluar"
-                variant="outline"
-                size="sm"
-                className=""
-                formClassName=""
-              />
+              {isGuest ? (
+                <Button asChild variant="outline" size="sm">
+                  <Link href="/login">Sudah punya akun? Masuk</Link>
+                </Button>
+              ) : (
+                <>
+                  <div className="hidden sm:block text-right">
+                    <p className="text-xs font-semibold text-sage-900">{userName}</p>
+                    <p className="text-[11px] text-sage-600">{userEmail}</p>
+                  </div>
+                  <SignOutButton
+                    label="Keluar"
+                    variant="outline"
+                    size="sm"
+                    className=""
+                    formClassName=""
+                  />
+                </>
+              )}
             </div>
           </div>
 
@@ -586,6 +686,76 @@ export function CheckoutClient({
               </CardHeader>
 
               <CardContent className="space-y-4">
+                {/* Data Pembeli (khusus Guest Checkout — bayar dulu baru buat password) */}
+                {isGuest && (
+                  <>
+                    <div className="space-y-3">
+                      <div className="space-y-1.5">
+                        <label
+                          htmlFor="guest-name"
+                          className="text-xs font-semibold text-[#141618] inline-flex items-center gap-1.5"
+                        >
+                          <User className="h-3.5 w-3.5 text-[#4F6BF6]" />
+                          Nama Panggilan
+                        </label>
+                        <Input
+                          id="guest-name"
+                          placeholder="Contoh: Budi atau Rani"
+                          value={guestName}
+                          onChange={(e) => setGuestName(e.target.value)}
+                          autoComplete="given-name"
+                          className="h-10 text-sm"
+                        />
+                      </div>
+                      <div className="space-y-1.5">
+                        <label
+                          htmlFor="guest-email"
+                          className="text-xs font-semibold text-[#141618] inline-flex items-center gap-1.5"
+                        >
+                          <Mail className="h-3.5 w-3.5 text-[#4F6BF6]" />
+                          Alamat Email Aktif
+                        </label>
+                        <Input
+                          id="guest-email"
+                          type="email"
+                          placeholder="contoh@email.com"
+                          value={guestEmail}
+                          onChange={(e) => setGuestEmail(e.target.value)}
+                          autoComplete="email"
+                          className="h-10 text-sm"
+                        />
+                        <p className="text-[11px] text-[#5F6978] leading-snug">
+                          Akses masuk &amp; bukti bayar akan dikirim ke email ini.
+                        </p>
+                      </div>
+                      <div className="space-y-1.5">
+                        <label
+                          htmlFor="guest-whatsapp"
+                          className="text-xs font-semibold text-[#141618] inline-flex items-center gap-1.5"
+                        >
+                          <Phone className="h-3.5 w-3.5 text-[#4F6BF6]" />
+                          Nomor WhatsApp
+                        </label>
+                        <Input
+                          id="guest-whatsapp"
+                          type="tel"
+                          inputMode="tel"
+                          placeholder="Contoh: 081234567890"
+                          value={guestWhatsapp}
+                          onChange={(e) => setGuestWhatsapp(e.target.value)}
+                          autoComplete="tel"
+                          className="h-10 text-sm"
+                        />
+                        <p className="text-[11px] text-[#5F6978] leading-snug">
+                          Untuk kirim link akses otomatis &amp; kode pasangan via WA.
+                        </p>
+                      </div>
+                    </div>
+
+                    <Separator />
+                  </>
+                )}
+
                 {/* Promo Code Input — hanya untuk pembelian baru (bukan upgrade) */}
                 {!isUpgrade && (
                   <>
@@ -668,9 +838,16 @@ export function CheckoutClient({
                 </div>
 
                 {errorMsg && (
-                  <div className="flex items-start gap-2 rounded-xl border border-red-200 bg-red-50 p-3 text-xs text-red-800">
-                    <AlertCircle className="h-4 w-4 shrink-0 text-red-600 mt-0.5" />
-                    <span>{errorMsg}</span>
+                  <div className="flex flex-col gap-2 rounded-xl border border-red-200 bg-red-50 p-3 text-xs text-red-800">
+                    <div className="flex items-start gap-2">
+                      <AlertCircle className="h-4 w-4 shrink-0 text-red-600 mt-0.5" />
+                      <span>{errorMsg}</span>
+                    </div>
+                    {existingPaidAccount && (
+                      <Button asChild variant="outline" size="sm" className="w-full bg-white">
+                        <Link href="/login">Masuk ke Akun Anda</Link>
+                      </Button>
+                    )}
                   </div>
                 )}
 
@@ -707,7 +884,12 @@ export function CheckoutClient({
                         variant="sage"
                         size="sm"
                         className="w-full"
-                        onClick={() => verifyOrderStatus(pendingOrder.orderId)}
+                        onClick={() =>
+                          verifyOrderStatus(
+                            pendingOrder.orderId,
+                            pendingOrder.claimToken
+                          )
+                        }
                         disabled={verifying}
                       >
                         {verifying ? (

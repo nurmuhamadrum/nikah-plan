@@ -16,7 +16,21 @@ const checkoutSchema = z.object({
   plan: z.enum(["WEDDING_ONLY", "COMPLETE_PASS"]),
   promoCode: z.string().trim().max(32).optional().nullable(),
   isUpgrade: z.boolean().optional(),
+  guestName: z.string().trim().min(2).max(80).optional(),
+  guestEmail: z.string().trim().email().max(120).optional(),
+  guestWhatsapp: z.string().trim().min(9).max(24).optional(),
 });
+
+function normalizeIndonesianWhatsapp(raw: string): string {
+  const digits = raw.replace(/\D/g, "");
+  if (digits.startsWith("0")) {
+    return `62${digits.slice(1)}`;
+  }
+  if (digits.startsWith("8")) {
+    return `62${digits}`;
+  }
+  return digits;
+}
 
 export async function POST(request: Request) {
   try {
@@ -25,31 +39,92 @@ export async function POST(request: Request) {
       data: { user },
     } = await supabase.auth.getUser();
 
-    if (!user) {
-      return NextResponse.json(
-        { error: "Silakan login terlebih dahulu sebelum melanjutkan checkout." },
-        { status: 401 }
-      );
-    }
-
     const body = await request.json();
     const parsed = checkoutSchema.safeParse(body);
     if (!parsed.success) {
       return NextResponse.json(
-        { error: "Pilihan paket tidak valid." },
+        { error: "Data checkout tidak valid. Pastikan nama dan email terisi dengan benar." },
         { status: 400 }
       );
     }
 
     const admin = createAdminClient();
-    const { data: profile } = await admin
-      .from("profiles")
-      .select("id, full_name, email, has_paid, active_workspace_id")
-      .eq("id", user.id)
-      .maybeSingle();
-
     const plans = await getDynamicPricingPlans();
     const isUpgrade = Boolean(parsed.data.isUpgrade);
+
+    if (!user && isUpgrade) {
+      return NextResponse.json(
+        { error: "Silakan login terlebih dahulu untuk melakukan upgrade paket." },
+        { status: 401 }
+      );
+    }
+
+    let profile: {
+      id: string;
+      full_name: string;
+      email: string;
+      has_paid: boolean;
+      active_workspace_id: string | null;
+    } | null = null;
+
+    if (user) {
+      const { data } = await admin
+        .from("profiles")
+        .select("id, full_name, email, has_paid, active_workspace_id")
+        .eq("id", user.id)
+        .maybeSingle();
+      profile = data;
+    }
+
+    let guestName: string | null = null;
+    let guestEmail: string | null = null;
+    let guestWhatsapp: string | null = null;
+
+    if (!user) {
+      if (
+        !parsed.data.guestName ||
+        !parsed.data.guestEmail ||
+        !parsed.data.guestWhatsapp
+      ) {
+        return NextResponse.json(
+          {
+            error:
+              "Mohon isi nama panggilan, alamat email aktif, dan nomor WhatsApp Anda terlebih dahulu.",
+          },
+          { status: 400 }
+        );
+      }
+
+      guestName = parsed.data.guestName.trim();
+      guestEmail = parsed.data.guestEmail.trim().toLowerCase();
+      guestWhatsapp = normalizeIndonesianWhatsapp(parsed.data.guestWhatsapp);
+
+      if (guestWhatsapp.length < 10 || guestWhatsapp.length > 16) {
+        return NextResponse.json(
+          { error: "Format nomor WhatsApp tidak valid." },
+          { status: 400 }
+        );
+      }
+
+      // Cegah pembayaran ganda jika email sudah memiliki akun aktif (has_paid = true)
+      const { data: existingPaidProfile } = await admin
+        .from("profiles")
+        .select("id, has_paid")
+        .ilike("email", guestEmail)
+        .maybeSingle();
+
+      if (existingPaidProfile?.has_paid) {
+        return NextResponse.json(
+          {
+            error:
+              "Email ini sudah terdaftar dan memiliki paket aktif. Silakan masuk ke akun Anda.",
+            alreadyPaid: true,
+            existingPaidAccount: true,
+          },
+          { status: 409 }
+        );
+      }
+    }
 
     let targetPlan = parsed.data.plan;
     let basePrice = plans[targetPlan].price;
@@ -118,7 +193,7 @@ export async function POST(request: Request) {
         const refResult = await validateReferralCode(
           parsed.data.promoCode,
           basePrice,
-          user.id
+          user?.id ?? null
         );
         if (refResult.valid && refResult.referrerWorkspaceId) {
           promoResult = refResult;
@@ -130,11 +205,21 @@ export async function POST(request: Request) {
 
     const randomSuffix = crypto.randomBytes(3).toString("hex").toUpperCase();
     const orderId = `${isUpgrade ? "NPUPG" : "NP"}-${Date.now()}-${randomSuffix}`;
+    const claimToken = !user ? crypto.randomBytes(32).toString("hex") : null;
     const appUrl = getAppUrl();
 
     const finishUrl = isUpgrade
       ? `${appUrl}/checkout?upgrade=1&order_id=${encodeURIComponent(orderId)}&status=finish`
-      : `${appUrl}/checkout?order_id=${encodeURIComponent(orderId)}&status=finish`;
+      : claimToken
+        ? `${appUrl}/checkout?order_id=${encodeURIComponent(orderId)}&claim_token=${encodeURIComponent(claimToken)}&status=finish`
+        : `${appUrl}/checkout?order_id=${encodeURIComponent(orderId)}&status=finish`;
+
+    const customerName = user
+      ? profile?.full_name || user.email?.split("@")[0] || "Pengguna"
+      : guestName || "Pengguna";
+    const customerEmail = user
+      ? profile?.email || user.email || ""
+      : guestEmail || "";
 
     const snap = await createMidtransSnapTransaction({
       orderId,
@@ -142,8 +227,9 @@ export async function POST(request: Request) {
       planName: planLabel,
       planId: targetPlan,
       customer: {
-        firstName: profile?.full_name || user.email?.split("@")[0] || "Pengguna",
-        email: profile?.email || user.email || "",
+        firstName: customerName,
+        email: customerEmail,
+        phone: guestWhatsapp || undefined,
       },
       finishUrl,
     });
@@ -151,13 +237,17 @@ export async function POST(request: Request) {
     const expiresAt = new Date(Date.now() + 24 * 60 * 60 * 1000).toISOString();
 
     const { error: insertError } = await admin.from("subscriptions").insert({
-      user_id: user.id,
+      user_id: user ? user.id : null,
       order_id: orderId,
       plan: targetPlan,
       amount: finalAmount,
       promo_code: promoResult.valid ? promoResult.code : null,
       status: "PENDING",
       snap_token: snap.token,
+      guest_email: guestEmail,
+      guest_name: guestName,
+      guest_whatsapp: guestWhatsapp,
+      claim_token: claimToken,
       expires_at: expiresAt,
     });
 
@@ -172,7 +262,7 @@ export async function POST(request: Request) {
     if (appliedReferrerWorkspaceId && promoResult.valid && promoResult.code) {
       await recordPendingReferral({
         referrerWorkspaceId: appliedReferrerWorkspaceId,
-        referredUserId: user.id,
+        referredUserId: user ? user.id : null,
         orderId,
         referralCode: promoResult.code,
         discountAmount: promoResult.discountAmount,
@@ -186,6 +276,7 @@ export async function POST(request: Request) {
       amount: finalAmount,
       discountAmount: promoResult.discountAmount,
       promoApplied: promoResult.valid ? promoResult.code : null,
+      claimToken,
     });
   } catch (err) {
     console.error("[API /api/checkout] Error:", err);

@@ -220,7 +220,7 @@ export function HeroSection({
             transition={{ duration: 0.5, delay: 0.24, ease: EASE }}
           >
             <Link
-              href="/login?next=/checkout"
+              href="/checkout"
               className="group inline-flex items-center gap-3 rounded-full bg-midnight-btn py-2 pl-6 pr-2 text-sm font-semibold text-white shadow-sm transition-opacity hover:opacity-90"
             >
               <span>{hero.primaryCta}</span>

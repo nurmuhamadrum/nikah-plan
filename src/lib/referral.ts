@@ -103,7 +103,7 @@ export async function validateReferralCode(
 
 export async function recordPendingReferral(params: {
   referrerWorkspaceId: string;
-  referredUserId: string;
+  referredUserId: string | null;
   orderId: string;
   referralCode: string;
   discountAmount: number;
@@ -122,7 +122,23 @@ export async function recordPendingReferral(params: {
       { onConflict: "order_id" }
     );
   } catch {
-    // Graceful jika Migration 009 belum dijalankan
+    // Graceful jika Migration 009/010 belum dijalankan
+  }
+}
+
+export async function linkReferralToUser(
+  orderId: string,
+  userId: string
+): Promise<void> {
+  try {
+    const admin = createAdminClient();
+    await admin
+      .from("referral_redemptions")
+      .update({ referred_user_id: userId })
+      .eq("order_id", orderId)
+      .is("referred_user_id", null);
+  } catch {
+    // Graceful fallback
   }
 }
 
