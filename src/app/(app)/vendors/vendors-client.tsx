@@ -683,16 +683,19 @@ export function VendorsClient({
                         </p>
                         <Button
                           type="button"
-                          variant="outline"
                           size="sm"
-                          className="h-8 px-3 text-[11px]"
+                          className={`h-8 px-3.5 text-[11px] font-semibold bg-[#4F6BF6] text-white border border-[#4F6BF6] hover:bg-[#3F5AE6] hover:border-[#3F5AE6] shadow-sm shadow-[#4F6BF6]/25 active:scale-[0.98] transition-all ${
+                            itemPayments.length === 0
+                              ? "ring-2 ring-[#4F6BF6]/25"
+                              : ""
+                          }`}
                           onClick={() => {
                             setPaymentTargetItem(item);
                             setEditingPayment(null);
                             setPaymentDialogOpen(true);
                           }}
                         >
-                          <Plus className="h-3 w-3" />
+                          <Plus className="h-3.5 w-3.5 stroke-[2.5]" />
                           Tambah Termin
                         </Button>
                       </div>

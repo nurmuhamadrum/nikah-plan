@@ -51,7 +51,7 @@ self.addEventListener("push", (event) => {
   const title = payload.title || "Pengingat Tagihan NikahPlan";
   const options: NotificationOptions = {
     body: payload.body || "Ada termin pembayaran vendor yang segera jatuh tempo.",
-    icon: "/icons/icon-192.png",
+    icon: "/icons/icon-maskable-512.png",
     badge: "/icons/icon-192.png",
     tag: payload.tag || "nikahplan-due-reminder",
     data: { url: payload.url || "/vendors" },

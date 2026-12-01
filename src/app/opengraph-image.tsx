@@ -1,4 +1,11 @@
 import { ImageResponse } from "next/og";
+import { LOGO_ASPECT, buildLogoMarkSvg } from "@/lib/brand-logo.mjs";
+
+const LOGO_H = 60;
+const LOGO_W = LOGO_H * LOGO_ASPECT;
+const LOGO_DATA_URI = `data:image/svg+xml;utf8,${encodeURIComponent(
+  buildLogoMarkSvg({ variant: "dark", id: "og" })
+)}`;
 
 export const alt = "NikahPlan — Wedding & Honeymoon Budget Planner";
 export const size = {
@@ -48,7 +55,7 @@ export default function OpenGraphImage() {
             height: "440px",
             borderRadius: "9999px",
             background:
-              "radial-gradient(circle, rgba(224,159,62,0.22) 0%, rgba(224,159,62,0) 70%)",
+              "radial-gradient(circle, rgba(79, 107, 246,0.22) 0%, rgba(79, 107, 246,0) 70%)",
             display: "flex",
           }}
         />
@@ -63,42 +70,13 @@ export default function OpenGraphImage() {
           }}
         >
           <div style={{ display: "flex", alignItems: "center", gap: "18px" }}>
-            <div
-              style={{
-                width: "56px",
-                height: "56px",
-                borderRadius: "16px",
-                background: "rgba(255,255,255,0.08)",
-                border: "1px solid rgba(255,255,255,0.18)",
-                display: "flex",
-                alignItems: "center",
-                justifyContent: "center",
-              }}
-            >
-              <svg
-                width="34"
-                height="34"
-                viewBox="0 0 64 64"
-                fill="none"
-                xmlns="http://www.w3.org/2000/svg"
-              >
-                <circle
-                  cx="25"
-                  cy="34"
-                  r="13"
-                  stroke="#FFFFFF"
-                  strokeWidth="4.2"
-                />
-                <circle
-                  cx="39"
-                  cy="34"
-                  r="13"
-                  stroke="#4F6BF6"
-                  strokeWidth="4.2"
-                />
-                <circle cx="32" cy="18" r="3.5" fill="#E09F3E" />
-              </svg>
-            </div>
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img
+              src={LOGO_DATA_URI}
+              width={Math.round(LOGO_W)}
+              height={LOGO_H}
+              alt=""
+            />
             <div style={{ display: "flex", flexDirection: "column" }}>
               <span
                 style={{
@@ -125,12 +103,12 @@ export default function OpenGraphImage() {
               display: "flex",
               alignItems: "center",
               borderRadius: "9999px",
-              border: "1px solid rgba(224,159,62,0.45)",
-              background: "rgba(224,159,62,0.14)",
+              border: "1px solid rgba(79, 107, 246,0.45)",
+              background: "rgba(79, 107, 246,0.14)",
               padding: "10px 22px",
               fontSize: "16px",
               fontWeight: 700,
-              color: "#F8D28C",
+              color: "#B7C8FF",
             }}
           >
             1× Bayar untuk 2 Akun Pasangan

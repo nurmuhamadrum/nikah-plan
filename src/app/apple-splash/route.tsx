@@ -1,6 +1,13 @@
 import { ImageResponse } from "next/og";
+import { LOGO_ASPECT, buildLogoMarkSvg } from "@/lib/brand-logo.mjs";
 
 export const runtime = "edge";
+
+const LOGO_H = 230;
+const LOGO_W = LOGO_H * LOGO_ASPECT;
+const LOGO_DATA_URI = `data:image/svg+xml;utf8,${encodeURIComponent(
+  buildLogoMarkSvg({ variant: "dark", id: "as" })
+)}`;
 
 export async function GET() {
   return new ImageResponse(
@@ -15,54 +22,21 @@ export async function GET() {
           justifyContent: "center",
           backgroundColor: "#141726",
           backgroundImage:
-            "radial-gradient(circle at 88% 12%, rgba(79, 107, 246, 0.34), transparent 48%), radial-gradient(circle at 12% 88%, rgba(224, 159, 62, 0.22), transparent 50%), linear-gradient(155deg, #1B2038 0%, #141724 55%, #1D1B2C 100%)",
+            "radial-gradient(circle at 88% 12%, rgba(79, 107, 246, 0.34), transparent 48%), radial-gradient(circle at 12% 88%, rgba(79, 107, 246, 0.22), transparent 50%), linear-gradient(155deg, #1B2038 0%, #141724 55%, #1D1B2C 100%)",
           fontFamily: "sans-serif",
           color: "#FFFFFF",
           position: "relative",
         }}
       >
-        {/* Subtle Gold Double Ring Emblem */}
-        <div
-          style={{
-            display: "flex",
-            alignItems: "center",
-            justifyContent: "center",
-            width: 196,
-            height: 196,
-            borderRadius: 56,
-            background: "rgba(255, 255, 255, 0.05)",
-            border: "2px solid rgba(224, 159, 62, 0.35)",
-            boxShadow: "0 24px 64px rgba(0, 0, 0, 0.4)",
-            marginBottom: 44,
-          }}
-        >
-          <svg
-            width="116"
-            height="116"
-            viewBox="0 0 64 64"
-            fill="none"
-            xmlns="http://www.w3.org/2000/svg"
-          >
-            <circle
-              cx="25"
-              cy="34"
-              r="14"
-              stroke="#E09F3E"
-              strokeWidth="3.2"
-            />
-            <circle
-              cx="39"
-              cy="34"
-              r="14"
-              stroke="#7A94FF"
-              strokeWidth="3.2"
-            />
-            <path
-              d="M32 14L35.2 20L32 23.5L28.8 20L32 14Z"
-              fill="#F6D38C"
-            />
-          </svg>
-        </div>
+        {/* Logo brand resmi — tanpa kotak */}
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        <img
+          src={LOGO_DATA_URI}
+          width={Math.round(LOGO_W)}
+          height={Math.round(LOGO_H)}
+          alt=""
+          style={{ marginBottom: 44 }}
+        />
 
         {/* Brand Wordmark */}
         <div
@@ -75,7 +49,7 @@ export async function GET() {
           }}
         >
           Nikah
-          <span style={{ color: "#E09F3E" }}>Plan</span>
+          <span style={{ color: "#6F94FF" }}>Plan</span>
         </div>
 
         {/* Subtitle */}
@@ -109,7 +83,7 @@ export async function GET() {
               height: 4,
               borderRadius: 999,
               background:
-                "linear-gradient(90deg, rgba(79,107,246,0.2) 0%, #E09F3E 50%, rgba(79,107,246,0.2) 100%)",
+                "linear-gradient(90deg, rgba(79,107,246,0.2) 0%, #6F94FF 50%, rgba(79,107,246,0.2) 100%)",
             }}
           />
           <div

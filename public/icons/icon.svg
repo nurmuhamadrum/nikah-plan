@@ -1,32 +1,23 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none">
-  <defs>
-    <linearGradient id="bg" x1="0" y1="0" x2="64" y2="64" gradientUnits="userSpaceOnUse">
-      <stop offset="0%" stop-color="#1E2440" />
-      <stop offset="55%" stop-color="#141724" />
-      <stop offset="100%" stop-color="#1D1B2E" />
-    </linearGradient>
-    <radialGradient id="indigoGlow" cx="1" cy="0" r="0.9">
-      <stop offset="0%" stop-color="#637CF8" stop-opacity="0.45" />
-      <stop offset="100%" stop-color="#637CF8" stop-opacity="0" />
-    </radialGradient>
-    <radialGradient id="goldGlow" cx="0" cy="1" r="0.8">
-      <stop offset="0%" stop-color="#E09F3E" stop-opacity="0.25" />
-      <stop offset="100%" stop-color="#E09F3E" stop-opacity="0" />
-    </radialGradient>
-  </defs>
-
-  <rect width="64" height="64" rx="16" fill="url(#bg)" />
-  <rect width="64" height="64" rx="16" fill="url(#indigoGlow)" />
-  <rect width="64" height="64" rx="16" fill="url(#goldGlow)" />
-
-  <!-- Twin Wedding Rings + Diamond Mark -->
-  <circle cx="24" cy="37" r="11.5" stroke="#FFFFFF" stroke-width="3.2" />
-  <circle cx="40" cy="37" r="11.5" stroke="#818CF8" stroke-width="3.2" />
-  <path
-    d="M32 14.5L37.2 20L32 25.5L26.8 20L32 14.5Z"
-    fill="#E09F3E"
-    stroke="#FFFFFF"
-    stroke-width="1.8"
-    stroke-linejoin="round"
-  />
-</svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none"><rect width="64" height="64" rx="15" fill="#141726" /><g transform="translate(-4.411149825783971 -2.034843205574912) scale(0.07665505226480836)"><defs>
+  <clipPath id="fv-ct"><circle cx="474" cy="369.05964934882945" r="62" /></clipPath>
+  <clipPath id="fv-cb"><circle cx="474" cy="586.9403506511705" r="62" /></clipPath>
+  <mask id="fv-ml" maskUnits="userSpaceOnUse" x="188" y="228" width="574" height="432">
+    <rect x="188" y="228" width="574" height="432" fill="#fff" />
+    <g clip-path="url(#fv-ct)">
+      <circle cx="580" cy="478" r="152" fill="none" stroke="#000" stroke-width="72" />
+    </g>
+  </mask>
+  <mask id="fv-mr" maskUnits="userSpaceOnUse" x="188" y="228" width="574" height="432">
+    <rect x="188" y="228" width="574" height="432" fill="#fff" />
+    <g clip-path="url(#fv-cb)">
+      <circle cx="368" cy="478" r="152" fill="none" stroke="#000" stroke-width="72" />
+    </g>
+  </mask>
+</defs>
+<g mask="url(#fv-ml)">
+  <circle cx="368" cy="478" r="152" fill="none" stroke="#FFFFFF" stroke-width="36" />
+  <path d="M338 247H398L430 281L368 318L306 281Z" fill="none" stroke="#FFFFFF" stroke-width="17" stroke-linejoin="miter" />
+</g>
+<g mask="url(#fv-mr)">
+  <circle cx="580" cy="478" r="152" fill="none" stroke="#3566E0" stroke-width="36" />
+</g></g></svg>

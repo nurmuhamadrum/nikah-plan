@@ -165,7 +165,7 @@ export function AppShell({
       </aside>
 
       {/* Main Content Area */}
-      <main className="flex-1 min-w-0 w-full md:pl-64 pb-[calc(5.75rem+env(safe-area-inset-bottom))] md:pb-10">
+      <main className="flex-1 min-w-0 w-full md:pl-64 pb-[calc(5.25rem+min(env(safe-area-inset-bottom,0px),16px))] md:pb-10">
         <div
           className={cn(
             "mx-auto w-full min-w-0 px-4 pt-[calc(1.25rem+env(safe-area-inset-top))] sm:px-6 sm:pt-7",
@@ -180,9 +180,9 @@ export function AppShell({
       {/* Mobile Bottom Navigation Bar */}
       <nav
         aria-label="Navigasi utama"
-        className="md:hidden fixed bottom-0 inset-x-0 z-40 border-t border-black/[0.06] bg-white/95 backdrop-blur-xl shadow-soft pb-[env(safe-area-inset-bottom)]"
+        className="md:hidden fixed bottom-0 inset-x-0 z-40 border-t border-black/[0.06] bg-white/95 backdrop-blur-xl shadow-soft pb-[min(env(safe-area-inset-bottom,0px),16px)] after:pointer-events-none after:content-[''] after:absolute after:inset-x-0 after:top-full after:h-16 after:bg-white/95"
       >
-        <div className="mx-auto grid max-w-md grid-cols-5 h-16 px-1">
+        <div className="mx-auto grid max-w-md grid-cols-5 h-14 px-1">
           {MOBILE_NAV_ITEMS.map((item) => {
             const Icon = item.icon;
             const isActive =

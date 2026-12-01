@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="188 228 574 432" fill="none"><defs>
+  <clipPath id="bm-light-ct"><circle cx="474" cy="369.05964934882945" r="62" /></clipPath>
+  <clipPath id="bm-light-cb"><circle cx="474" cy="586.9403506511705" r="62" /></clipPath>
+  <mask id="bm-light-ml" maskUnits="userSpaceOnUse" x="188" y="228" width="574" height="432">
+    <rect x="188" y="228" width="574" height="432" fill="#fff" />
+    <g clip-path="url(#bm-light-ct)">
+      <circle cx="580" cy="478" r="152" fill="none" stroke="#000" stroke-width="72" />
+    </g>
+  </mask>
+  <mask id="bm-light-mr" maskUnits="userSpaceOnUse" x="188" y="228" width="574" height="432">
+    <rect x="188" y="228" width="574" height="432" fill="#fff" />
+    <g clip-path="url(#bm-light-cb)">
+      <circle cx="368" cy="478" r="152" fill="none" stroke="#000" stroke-width="72" />
+    </g>
+  </mask>
+</defs>
+<g mask="url(#bm-light-ml)">
+  <circle cx="368" cy="478" r="152" fill="none" stroke="#161C32" stroke-width="36" />
+  <path d="M338 247H398L430 281L368 318L306 281Z" fill="none" stroke="#161C32" stroke-width="17" stroke-linejoin="miter" />
+</g>
+<g mask="url(#bm-light-mr)">
+  <circle cx="580" cy="478" r="152" fill="none" stroke="#3B6FF0" stroke-width="36" />
+</g></svg>
