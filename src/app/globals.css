@@ -57,6 +57,19 @@
     overflow-x: clip;
   }
 
+  /* Perbaikan bug 100dvh pada mode PWA standalone (iOS & Android) agar tidak menyisakan celah bawah */
+  @media (display-mode: standalone) {
+    html {
+      height: 100%;
+      height: -webkit-fill-available;
+    }
+
+    body {
+      min-height: 100vh;
+      min-height: -webkit-fill-available;
+    }
+  }
+
   h1,
   h2,
   h3 {
