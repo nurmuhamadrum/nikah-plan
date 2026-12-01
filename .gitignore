@@ -40,3 +40,18 @@ yarn-error.log*
 # TypeScript
 *.tsbuildinfo
 next-env.d.ts
+
+# Local 3D video toolchain
+/.video-venv/
+/.video-tools/
+
+# Video promo (aset & hasil render, tidak untuk repo aplikasi)
+/video-promo-nikahplan/
+
+# Berkas media render/cache dari toolchain video
+*.mp4
+*.mov
+*.wav
+__pycache__/
+*.pyc
+

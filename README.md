@@ -1,5 +1,7 @@
 <div align="center">
 
+<img src="public/brand/logo-mark-light.png" alt="Logo NikahPlan" width="120" />
+
 # NikahPlan
 
 **From *"I Do"* to Honeymoon — Aplikasi PWA Offline-First untuk Perencanaan Anggaran Pernikahan, Undangan Digital, Angpao, & Dompet Bulan Madu Pasangan Indonesia.**
