@@ -19,7 +19,6 @@ import {
   MessageCircle,
   RefreshCw,
   RotateCcw,
-  ShieldCheck,
   SlidersHorizontal,
   Sparkles,
   Trash2,
@@ -75,7 +74,6 @@ interface SettingsClientProps {
   referralCode: string;
   referralUrl: string;
   referralCompletedCount: number;
-  isAdmin?: boolean;
   upgradePrice?: number;
 }
 
@@ -87,7 +85,6 @@ export function SettingsClient({
   referralCode,
   referralUrl,
   referralCompletedCount,
-  isAdmin = false,
   upgradePrice = 50000,
 }: SettingsClientProps) {
   const queryClient = useQueryClient();
@@ -350,7 +347,7 @@ export function SettingsClient({
             </div>
           </div>
 
-          {/* Plan Pill + Admin Shortcut */}
+          {/* Plan Pill */}
           <div className="flex flex-wrap items-center justify-between gap-2 pt-1 border-t border-white/10">
             <span className="inline-flex items-center gap-1.5 whitespace-nowrap rounded-full border border-[#E09F3E]/35 bg-[#E09F3E]/15 px-3 py-1 text-[11px] font-semibold text-[#F6D38C]">
               <Crown className="h-3.5 w-3.5 shrink-0" />
@@ -358,16 +355,6 @@ export function SettingsClient({
                 ? "Complete Couple Pass"
                 : "Wedding Only Pass"}
             </span>
-
-            {isAdmin && (
-              <Link
-                href="/admin"
-                className="inline-flex items-center gap-1.5 whitespace-nowrap rounded-full bg-white/12 hover:bg-white/20 border border-white/15 px-3 py-1 text-[11px] font-semibold text-white transition-colors"
-              >
-                <ShieldCheck className="h-3.5 w-3.5 text-[#8BA2FF]" />
-                Buka Admin Portal
-              </Link>
-            )}
           </div>
         </div>
 

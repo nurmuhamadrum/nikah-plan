@@ -156,6 +156,9 @@ export function PricingSection({
                 <div className="mt-7">
                   <Link
                     href={`/checkout?plan=${plan.id}`}
+                    data-track-btn={`cta_pricing_${plan.id.toLowerCase()}`}
+                    data-track-section="pricing"
+                    data-track-label={`Pilih ${plan.name}`}
                     className={`group flex w-full items-center justify-between rounded-full py-2 pl-5 pr-2 text-sm font-semibold transition-all ${
                       isPrimary
                         ? "bg-white text-[#161917] hover:bg-[#EFEFED]"
@@ -175,6 +178,22 @@ export function PricingSection({
               </div>
             );
           })}
+        </div>
+
+        {/* Payment Trust & Demo Fallback */}
+        <div className="mt-6 flex flex-col sm:flex-row items-center justify-between gap-3 rounded-2xl border border-black/[0.06] bg-white px-5 py-4 text-xs text-[#5F6978]">
+          <p className="text-center sm:text-left">
+            <strong className="text-[#141618]">Pembayaran Instan &amp; Aman:</strong>{" "}
+            QRIS, BCA, Mandiri, BRI, BNI, GoPay &amp; Kartu &bull;{" "}
+            <strong className="text-emerald-700">Garansi 7 Hari Uang Kembali</strong>
+          </p>
+          <Link
+            href="/demo"
+            className="inline-flex items-center gap-1 font-bold text-[#4F6BF6] hover:underline shrink-0"
+          >
+            Masih ragu? Coba Demo Gratis dulu
+            <ArrowUpRight className="h-3.5 w-3.5" />
+          </Link>
         </div>
       </div>
     </section>

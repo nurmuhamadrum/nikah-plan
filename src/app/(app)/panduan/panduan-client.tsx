@@ -26,6 +26,7 @@ import {
   XCircle,
 } from "lucide-react";
 import type { WorkspaceBundle } from "@/lib/workspace-data";
+import { getDemoBundle, isDemoWorkspace, setDemoBundle } from "@/lib/demo-workspace";
 import { formatIDR, formatNumberID } from "@/lib/utils";
 import {
   BUDGET_SCENARIOS,
@@ -248,6 +249,24 @@ export function PanduanClient({
     setApplyingScenario(true);
     setScenarioFeedback(null);
     try {
+      if (isDemoWorkspace(workspace.id)) {
+        const current = getDemoBundle();
+        const updatedBundle: WorkspaceBundle = {
+          ...current,
+          workspace: {
+            ...current.workspace,
+            wedding_budget_target: activeScenarioData.totalBudget,
+            guest_estimate: activeScenarioData.guestRecommendation,
+          },
+        };
+        setDemoBundle(updatedBundle);
+        queryClient.setQueryData(["workspace-data", workspace.id], updatedBundle);
+        const msg = `Skenario ${activeScenarioData.label} (${formatIDR(activeScenarioData.totalBudget)}) diterapkan di Mode Demo (tidak disimpan ke server).`;
+        setScenarioFeedback({ type: "success", text: msg });
+        toast.success("Skenario demo diterapkan!", msg);
+        return;
+      }
+
       const res = await fetch("/api/workspace/apply-scenario", {
         method: "POST",
         headers: { "Content-Type": "application/json" },

@@ -2,7 +2,6 @@ import type { Metadata } from "next";
 import { redirect } from "next/navigation";
 import { createClient } from "@/lib/supabase/server";
 import { getAuthenticatedProfileAndWorkspace } from "@/lib/workspace-server";
-import { isUserAdmin } from "@/lib/admin-auth";
 import {
   calculateUpgradePrice,
   getDynamicPricingPlans,
@@ -27,12 +26,11 @@ export default async function SettingsPage() {
   if (!bundle) redirect("/onboarding");
 
   // Jalankan query pendukung secara paralel untuk memangkas latency perpindahan tab
-  const [membersRes, adminFlag, plans, referralRes] = await Promise.all([
+  const [membersRes, plans, referralRes] = await Promise.all([
     supabase
       .from("workspace_members")
       .select("user_id, role")
       .eq("workspace_id", bundle.workspace.id),
-    isUserAdmin(profile.id, profile.email),
     getDynamicPricingPlans(),
     supabase
       .from("referral_redemptions")
@@ -84,7 +82,6 @@ export default async function SettingsPage() {
       referralCode={referralCode}
       referralUrl={referralUrl}
       referralCompletedCount={referralCompletedCount}
-      isAdmin={adminFlag}
       upgradePrice={upgradePrice}
     />
   );

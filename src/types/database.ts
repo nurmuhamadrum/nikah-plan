@@ -7,6 +7,10 @@ export type GiftType = "CASH" | "TRANSFER" | "PHYSICAL";
 export type GiftAllocation = "UNALLOCATED" | "WEDDING_COVER" | "HONEYMOON_FUND";
 export type PromoDiscountType = "PERCENT" | "FIXED";
 export type InvitationTheme =
+  | "NEWSPAPER_ZINE"
+  | "AURA_GLASS"
+  | "CINEMA_TICKET"
+  | "MATCHA_MINIMAL"
   | "BOTANICAL_SAGE"
   | "WARM_TERRACOTTA"
   | "CLASSIC_GOLD"
@@ -368,6 +372,26 @@ export type ReferralRedemptionRow = {
   completed_at: string | null;
 };
 
+export type AnalyticsEventType = "page_view" | "button_click" | "funnel_event";
+
+export type AnalyticsEventRow = {
+  id: string;
+  session_id: string;
+  user_id: string | null;
+  event_type: AnalyticsEventType;
+  event_name: string;
+  button_label: string | null;
+  page_path: string;
+  section: string | null;
+  referrer: string | null;
+  utm_source: string | null;
+  utm_medium: string | null;
+  utm_campaign: string | null;
+  device_type: string;
+  metadata: Record<string, unknown>;
+  created_at: string;
+};
+
 export type Database = {
   public: {
     Tables: {
@@ -525,6 +549,16 @@ export type Database = {
             | "referral_code"
           >;
         Update: Partial<ReferralRedemptionRow>;
+        Relationships: [];
+      };
+      analytics_events: {
+        Row: AnalyticsEventRow;
+        Insert: Partial<AnalyticsEventRow> &
+          Pick<
+            AnalyticsEventRow,
+            "session_id" | "event_type" | "event_name" | "page_path"
+          >;
+        Update: Partial<AnalyticsEventRow>;
         Relationships: [];
       };
     };

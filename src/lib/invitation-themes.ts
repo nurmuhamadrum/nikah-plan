@@ -1,6 +1,10 @@
 import type { InvitationTheme } from "@/types/database";
 
 export type InvitationLayoutStyle =
+  | "newspaper"
+  | "aura"
+  | "cinema"
+  | "matcha"
   | "botanical"
   | "boho"
   | "royal"
@@ -18,6 +22,8 @@ export interface InvitationThemeConfig {
   tagline: string;
   swatches: [string, string, string];
   layoutStyle: InvitationLayoutStyle;
+  /** Penanda tema baru bergaya anak muda */
+  isNew?: boolean;
   /** Teks pembuka khas tiap tema di atas nama mempelai pada Cover */
   coverEyebrow: string;
   /** Sapaan/judul seksi mempelai */
@@ -46,6 +52,121 @@ export interface InvitationThemeConfig {
 }
 
 export const INVITATION_THEMES: Record<InvitationTheme, InvitationThemeConfig> = {
+  NEWSPAPER_ZINE: {
+    id: "NEWSPAPER_ZINE",
+    name: "The Wedding Times",
+    styleLabel: "Koran Indie Gen-Z",
+    tagline: "Gaya koran broadsheet viral: masthead tegas, kertas newsprint & tipografi editorial",
+    swatches: ["#F4F1EA", "#18181B", "#B91C1C"],
+    layoutStyle: "newspaper",
+    isNew: true,
+    coverEyebrow: "THE WEDDING TIMES · SPECIAL EDITION",
+    coupleGreeting: "BREAKING LOVE NEWS",
+    pageBg: "bg-[#F4F1EA] text-[#18181B]",
+    coverBg: "bg-[#18181B]",
+    coverFallbackBg: "#18181B",
+    coverText: "text-[#F4F1EA]",
+    coverSubText: "text-[#D4D0C8]",
+    coverBtn:
+      "bg-[#F4F1EA] text-[#18181B] hover:bg-white rounded-none border border-[#18181B] uppercase tracking-[0.16em]",
+    cardBg: "bg-[#FAF8F3] border-[#18181B]/30",
+    headingText: "text-[#18181B]",
+    bodyText: "text-[#27272A]",
+    mutedText: "text-[#52525B]",
+    accentText: "text-[#B91C1C]",
+    badgeClass:
+      "bg-[#18181B] text-[#F4F1EA] border-[#18181B] uppercase tracking-[0.14em]",
+    primaryBtn: "bg-[#18181B] text-[#F4F1EA] hover:bg-[#27272A]",
+    outlineBtn: "border-[#18181B]/50 text-[#18181B] hover:bg-[#18181B]/5",
+    dividerColor: "border-[#18181B]/25",
+    isDark: false,
+  },
+  AURA_GLASS: {
+    id: "AURA_GLASS",
+    name: "Aura Glass",
+    styleLabel: "Pastel Dreamy Y2K",
+    tagline: "Gradien aura lavender-langit, kartu kaca frosted & estetika Pinterest kekinian",
+    swatches: ["#F6F3FF", "#6366F1", "#F472B6"],
+    layoutStyle: "aura",
+    isNew: true,
+    coverEyebrow: "SAVE THE DATE · FOREVER ERA",
+    coupleGreeting: "Two Souls, One Aura",
+    pageBg:
+      "bg-gradient-to-b from-[#F5F3FF] via-[#FDF2F8] to-[#EFF6FF] text-[#1E1B4B]",
+    coverBg:
+      "bg-gradient-to-br from-[#312E81] via-[#4F46E5] to-[#BE185D]",
+    coverFallbackBg: "#312E81",
+    coverText: "text-white",
+    coverSubText: "text-[#E0E7FF]",
+    coverBtn:
+      "bg-white/95 text-[#312E81] hover:bg-white shadow-lg backdrop-blur-md",
+    cardBg: "bg-white/70 border-white/80 backdrop-blur-xl",
+    headingText: "text-[#1E1B4B]",
+    bodyText: "text-[#312E81]",
+    mutedText: "text-[#6366F1]",
+    accentText: "text-[#DB2777]",
+    badgeClass: "bg-white/80 text-[#4338CA] border-[#C7D2FE]",
+    primaryBtn:
+      "bg-gradient-to-r from-[#4F46E5] to-[#EC4899] text-white hover:opacity-95",
+    outlineBtn: "border-[#818CF8]/40 text-[#312E81] hover:bg-white/80",
+    dividerColor: "border-[#C7D2FE]/60",
+    isDark: false,
+  },
+  CINEMA_TICKET: {
+    id: "CINEMA_TICKET",
+    name: "Cinema Premiere",
+    styleLabel: "Tiket Film & Konser",
+    tagline: "Tema gelap modern bergaya tiket premiere bioskop dengan aksen biru & merah velvet",
+    swatches: ["#0F111A", "#4F6BF6", "#F43F5E"],
+    layoutStyle: "cinema",
+    isNew: true,
+    coverEyebrow: "NOW SHOWING · ADMIT ONE",
+    coupleGreeting: "STARRING THE COUPLE",
+    pageBg: "bg-[#0E1019] text-[#F8FAFC]",
+    coverBg: "bg-gradient-to-b from-[#090B12] via-[#151A2E] to-[#0B0D14]",
+    coverFallbackBg: "#0E1019",
+    coverText: "text-white",
+    coverSubText: "text-[#CBD5E1]",
+    coverBtn: "bg-[#4F6BF6] text-white hover:bg-[#3F5AE6]",
+    cardBg: "bg-[#171C2E]/95 border-white/15 backdrop-blur-md",
+    headingText: "text-white",
+    bodyText: "text-[#E2E8F0]",
+    mutedText: "text-[#94A3B8]",
+    accentText: "text-[#FB7185]",
+    badgeClass:
+      "bg-[#F43F5E]/15 text-[#FDA4AF] border-[#F43F5E]/35 uppercase tracking-[0.14em]",
+    primaryBtn: "bg-[#4F6BF6] text-white hover:bg-[#3F5AE6]",
+    outlineBtn: "border-white/25 text-white hover:bg-white/10",
+    dividerColor: "border-white/15",
+    isDark: true,
+  },
+  MATCHA_MINIMAL: {
+    id: "MATCHA_MINIMAL",
+    name: "Matcha Latte",
+    styleLabel: "Clean Cafe Aesthetic",
+    tagline: "Palet susu oat & matcha hijau lembut, lega, modern & rapi ala kafe estetik",
+    swatches: ["#F8F7F2", "#5F7A61", "#222B24"],
+    layoutStyle: "matcha",
+    isNew: true,
+    coverEyebrow: "Warmly Inviting You",
+    coupleGreeting: "You're Invited to Celebrate",
+    pageBg: "bg-[#F8F7F2] text-[#222B24]",
+    coverBg: "bg-gradient-to-b from-[#2B3A2E] via-[#3E5242] to-[#1F2A21]",
+    coverFallbackBg: "#2B3A2E",
+    coverText: "text-[#F8F7F2]",
+    coverSubText: "text-[#DCE5DC]",
+    coverBtn: "bg-[#F8F7F2] text-[#222B24] hover:bg-[#EAECE4]",
+    cardBg: "bg-white border-[#5F7A61]/15",
+    headingText: "text-[#222B24]",
+    bodyText: "text-[#38463B]",
+    mutedText: "text-[#637866]",
+    accentText: "text-[#5F7A61]",
+    badgeClass: "bg-[#EAF0EA] text-[#2B3A2E] border-[#5F7A61]/20",
+    primaryBtn: "bg-[#2B3A2E] text-[#F8F7F2] hover:bg-[#1F2A21]",
+    outlineBtn: "border-[#5F7A61]/30 text-[#222B24] hover:bg-[#EAF0EA]",
+    dividerColor: "border-[#5F7A61]/15",
+    isDark: false,
+  },
   BOTANICAL_SAGE: {
     id: "BOTANICAL_SAGE",
     name: "Botanical Sage",

@@ -3,6 +3,7 @@
 import { useEffect } from "react";
 import { useQueryClient } from "@tanstack/react-query";
 import { createClient } from "@/lib/supabase/client";
+import { isDemoWorkspace } from "@/lib/demo-workspace";
 
 /**
  * Berlangganan pembaruan real-time Supabase pada workspace aktif
@@ -12,7 +13,7 @@ export function useWorkspaceRealtime(workspaceId: string | null | undefined) {
   const queryClient = useQueryClient();
 
   useEffect(() => {
-    if (!workspaceId) return;
+    if (!workspaceId || isDemoWorkspace(workspaceId)) return;
 
     const supabase = createClient();
     const invalidate = () => {

@@ -53,6 +53,38 @@ export function InvitationAmbientParticles({
     >
       {seeds.map((p) => {
         const shape = (() => {
+          if (layout === "aura") {
+            return (
+              <span
+                style={{ width: p.size * 1.15, height: p.size * 1.15 }}
+                className="block rounded-full bg-gradient-to-br from-[#A5B4FC]/50 to-[#F472B6]/45 blur-[1px]"
+              />
+            );
+          }
+          if (layout === "cinema") {
+            return (
+              <span
+                style={{ width: p.size * 0.55, height: p.size * 0.55 }}
+                className="block rounded-full bg-[#60A5FA]/50 shadow-[0_0_10px_rgba(96,165,250,0.5)]"
+              />
+            );
+          }
+          if (layout === "matcha") {
+            return (
+              <span
+                style={{ width: p.size * 0.9, height: p.size * 0.6 }}
+                className="block rounded-tl-full rounded-br-full bg-[#6B8E6E]/30"
+              />
+            );
+          }
+          if (layout === "newspaper") {
+            return (
+              <span
+                style={{ width: p.size * 0.45, height: p.size * 0.45 }}
+                className="block bg-[#18181B]/15"
+              />
+            );
+          }
           if (layout === "floral") {
             return (
               <span
