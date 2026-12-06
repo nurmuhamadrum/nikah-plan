@@ -23,6 +23,7 @@ import { useToast } from "@/components/providers/toast-provider";
 import { useWorkspaceRealtime } from "@/hooks/use-workspace-realtime";
 import { useAppStore } from "@/store/use-app-store";
 import { formatIDR } from "@/lib/utils";
+import { isDemoWorkspace } from "@/lib/demo-workspace";
 import {
   CategoryIconBadge,
   FUNDING_SOURCE_META,
@@ -68,6 +69,9 @@ export function DashboardClient({
   const [markingId, setMarkingId] = useState<string | null>(null);
 
   const workspaceId = initialBundle.workspace.id;
+  const isDemo = isDemoWorkspace(workspaceId);
+  const vendorsHref = isDemo ? "/demo/vendors" : "/vendors";
+  const panduanHref = isDemo ? "/demo/panduan" : "/panduan";
   useWorkspaceRealtime(workspaceId);
 
   useEffect(() => {
@@ -264,7 +268,10 @@ export function DashboardClient({
       {/* Mobile Top Bar (Logo + Avatar) */}
       <div className="relative z-10 flex items-center justify-between md:hidden">
         <NikahPlanLogo size="sm" />
-        <Link href="/settings" aria-label="Profil & Pengaturan">
+        <Link
+          href={isDemo ? "/checkout" : "/settings"}
+          aria-label={isDemo ? "Aktifkan Couple Pass" : "Profil & Pengaturan"}
+        >
           {profile.avatar_url ? (
             // eslint-disable-next-line @next/next/no-img-element
             <img
@@ -466,7 +473,10 @@ export function DashboardClient({
           </Card>
 
           {/* Status Kesehatan 3 Warna, Insight & Grafik Kategori */}
-          <BudgetInsightsCard insights={weddingInsights} />
+          <BudgetInsightsCard
+            insights={weddingInsights}
+            panduanHref={panduanHref}
+          />
 
           {/* Tagihan Mendesak / Pengingat Jatuh Tempo */}
           {urgentPayments.length > 0 && (
@@ -573,7 +583,7 @@ export function DashboardClient({
                   PDF Rapat Keluarga
                 </Button>
                 <Button asChild size="sm" variant="default" className="flex-1 lg:flex-none">
-                  <Link href="/vendors?new=1">
+                  <Link href={`${vendorsHref}?new=1`}>
                     <Plus className="h-3.5 w-3.5" />
                     Tambah Vendor
                   </Link>
@@ -590,10 +600,10 @@ export function DashboardClient({
                 action={
                   <>
                     <Button asChild size="sm" variant="sage">
-                      <Link href="/vendors">Buat Kategori Pertama</Link>
+                      <Link href={vendorsHref}>Buat Kategori Pertama</Link>
                     </Button>
                     <Button asChild size="sm" variant="outline">
-                      <Link href="/panduan">Pilih Skenario</Link>
+                      <Link href={panduanHref}>Pilih Skenario</Link>
                     </Button>
                   </>
                 }
@@ -611,7 +621,7 @@ export function DashboardClient({
                     return (
                       <RevealItem key={category.id}>
                       <Link
-                        href={`/vendors?category=${category.id}`}
+                        href={`${vendorsHref}?category=${category.id}`}
                         className="group flex items-center justify-between gap-3 rounded-2xl border border-white/70 bg-white/85 backdrop-blur-sm p-4 shadow-sm transition-all duration-200 hover:-translate-y-0.5 hover:border-sage/30 hover:shadow-card"
                       >
                         <div className="flex items-center gap-3.5 min-w-0 flex-1">

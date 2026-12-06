@@ -211,7 +211,7 @@ export default function KalkulatorNikahPage() {
           </h2>
           <p className="mx-auto max-w-lg text-xs sm:text-sm text-white/75 leading-relaxed">
             Catat termin DP vendor, bagi porsi dana dua keluarga, buat undangan
-            digital 8 tema, hingga atur sisa angpao untuk honeymoon — cukup 1×
+            digital 12 tema, hingga atur sisa angpao untuk honeymoon — cukup 1×
             bayar untuk selamanya.
           </p>
           <div className="flex flex-col sm:flex-row items-center justify-center gap-3 pt-2">

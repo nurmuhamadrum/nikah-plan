@@ -7,9 +7,19 @@ export default function robots(): MetadataRoute.Robots {
     rules: [
       {
         userAgent: "*",
-        allow: ["/", "/kalkulator-nikah", "/blog", "/blog/", "/user-guide", "/u/"],
+        allow: [
+          "/",
+          "/demo",
+          "/demo/undangan",
+          "/kalkulator-nikah",
+          "/blog",
+          "/blog/",
+          "/user-guide",
+          "/u/",
+        ],
         disallow: [
           "/admin",
+          "/admin/login",
           "/api/",
           "/dashboard",
           "/vendors",
@@ -18,6 +28,7 @@ export default function robots(): MetadataRoute.Robots {
           "/panduan",
           "/settings",
           "/checkout",
+          "/claim-account",
           "/onboarding",
           "/join/",
         ],

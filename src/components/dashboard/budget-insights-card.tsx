@@ -31,6 +31,7 @@ import { Button } from "@/components/ui/button";
 
 interface BudgetInsightsCardProps {
   insights: WeddingInsightsSummary;
+  panduanHref?: string;
 }
 
 function formatCompactJuta(value: number): string {
@@ -44,7 +45,10 @@ function formatCompactJuta(value: number): string {
   return `${value}`;
 }
 
-export function BudgetInsightsCard({ insights }: BudgetInsightsCardProps) {
+export function BudgetInsightsCard({
+  insights,
+  panduanHref = "/panduan",
+}: BudgetInsightsCardProps) {
   const [showChart, setShowChart] = useState(true);
 
   const { overallHealth } = insights;
@@ -100,7 +104,7 @@ export function BudgetInsightsCard({ insights }: BudgetInsightsCardProps) {
           variant="outline"
           className="h-8 px-3 text-[11px] shrink-0 bg-white/85"
         >
-          <Link href="/panduan">
+          <Link href={panduanHref}>
             <BookOpen className="h-3.5 w-3.5 text-terracotta" />
             Panduan &amp; Skenario
           </Link>

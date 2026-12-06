@@ -25,6 +25,7 @@ import {
   getCurrencyOption,
 } from "@/lib/budget-allocator";
 import { formatIDR } from "@/lib/utils";
+import { isDemoWorkspace } from "@/lib/demo-workspace";
 import { CategoryIconBadge } from "@/lib/category-icons";
 import { HoneymoonExpenseDialog } from "@/components/honeymoon/honeymoon-expense-dialog";
 import { HoneymoonSettingsDialog } from "@/components/honeymoon/honeymoon-settings-dialog";
@@ -442,7 +443,7 @@ export function HoneymoonPanel({ bundle, onRefresh }: HoneymoonPanelProps) {
             </div>
 
             <Link
-              href="/angpao"
+              href={isDemoWorkspace(workspace.id) ? "/demo/angpao" : "/angpao"}
               className="text-xs font-semibold text-terracotta hover:underline shrink-0"
             >
               + Dana Angpao

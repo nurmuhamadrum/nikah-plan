@@ -28,6 +28,7 @@ import { useConfirm } from "@/components/providers/confirm-provider";
 import { useWorkspaceRealtime } from "@/hooks/use-workspace-realtime";
 import { useAppStore } from "@/store/use-app-store";
 import { formatIDR } from "@/lib/utils";
+import { isDemoWorkspace } from "@/lib/demo-workspace";
 import type { GiftAllocation, GiftType, WeddingGift } from "@/types/database";
 import { SyncStatusBadge } from "@/components/dashboard/sync-status-badge";
 import { GiftDialog } from "@/components/angpao/gift-dialog";
@@ -268,7 +269,7 @@ export function AngpaoClient({ initialBundle }: AngpaoClientProps) {
 
   const goToHoneymoonDashboard = () => {
     setMode("HONEYMOON");
-    router.push("/dashboard");
+    router.push(isDemoWorkspace(workspaceId) ? "/demo" : "/dashboard");
   };
 
   return (
