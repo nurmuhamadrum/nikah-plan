@@ -24,7 +24,7 @@
 | :---: | :---: |
 | ![Landing Page](docs/screenshots/landing.jpg) | ![Dashboard](docs/screenshots/dashboard.jpg) |
 
-| Vendor, Multi-Termin & Status Pembayaran | Studio Undangan Digital (8 Tema + Live Preview) |
+| Vendor, Multi-Termin & Status Pembayaran | Studio Undangan Digital (12 Tema + Live Preview) |
 | :---: | :---: |
 | ![Vendor & Termin](docs/screenshots/vendors.jpg) | ![Studio Undangan Digital](docs/screenshots/undangan.jpg) |
 
@@ -50,7 +50,7 @@
 - **Ekspor Laporan Siap Rapat Keluarga**: Unduh ringkasan eksekutif **PDF 1–2 Halaman** bergaya Midnight Velvet maupun **Excel (`.xlsx`) 4-Sheet** meski sedang offline.
 
 ### 3. Studio Undangan Digital & RSVP
-- **8 Tema Desain Responsif + Musik Ambient**: Pratinjau live interaktif bergaya ponsel sebelum dipublikasikan ke `/u/[slug]`.
+- **12 Tema Desain Responsif + Musik Ambient**: Pratinjau live interaktif bergaya ponsel sebelum dipublikasikan ke `/u/[slug]`.
 - **Guest Share Manager (3 Mode Input)**: Tambah tamu satuan (dengan chip sapaan & akhiran cepat), import Excel/CSV, atau tempel massal — lengkap dengan 3 gaya pesan WhatsApp, progres pengiriman, dan pagination.
 - **Rekap & Ekspor RSVP**: Filter kehadiran, pencarian tamu, statistik pax, dan ekspor Excel RSVP.
 

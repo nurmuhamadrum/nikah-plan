@@ -97,7 +97,7 @@ export default async function TermsPage() {
               <li>
                 <strong>Complete Couple Pass:</strong> Mencakup seluruh fitur Wedding Only
                 Pass ditambah modul Dompet Honeymoon multi-mata uang, Checklist Bulan Madu,
-                dan Pembuat Undangan Pernikahan Online (8 tema, musik ambient, RSVP, serta
+                dan Pembuat Undangan Pernikahan Online (12 tema, musik ambient, RSVP, serta
                 buku tamu).
               </li>
               <li>

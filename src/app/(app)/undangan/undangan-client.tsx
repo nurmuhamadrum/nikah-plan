@@ -451,7 +451,7 @@ export function UndanganClient({
               Paket aktif Anda adalah <strong>Wedding Only Pass</strong>.
               Upgrade ke <strong>Complete Couple Pass</strong> untuk membuka
               Pembuat Undangan Digital (hemat Rp 500rb–1,5 Jt biaya cetak!),
-              lengkap dengan 8 tema beragam layout &amp; ornamen, tautan
+              lengkap dengan 12 tema beragam layout &amp; ornamen, tautan
               personalisasi WhatsApp, Amplop Digital, RSVP tamu, serta Honeymoon
               Planner.
             </p>
@@ -471,7 +471,7 @@ export function UndanganClient({
           <CardContent className="p-5 sm:p-6 space-y-4">
             <div className="text-center space-y-1">
               <p className="font-script text-3xl text-terracotta leading-none">
-                8 Tema Beragam Layout
+                12 Tema Beragam Layout
               </p>
               <h2 className="font-display text-lg font-semibold text-sage-900">
                 Siap Dipublikasikan di Tautan Kalian Sendiri
@@ -912,22 +912,35 @@ export function UndanganClient({
                   </>
                 )}
               </Button>
-              {savedInvitation && (
+              {demoMode ? (
                 <Button
-                  asChild
+                  type="button"
                   size="sm"
                   variant="outline"
+                  onClick={() => setShowMobilePreview(true)}
                   className="h-8 px-3 text-xs border-white/25 bg-white/10 text-cream-50 hover:bg-white/20"
                 >
-                  <Link
-                    href={`/u/${savedInvitation.slug}`}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                  >
-                    <ExternalLink className="h-3.5 w-3.5" />
-                    Buka Link
-                  </Link>
+                  <Eye className="h-3.5 w-3.5" />
+                  Pratinjau Penuh
                 </Button>
+              ) : (
+                savedInvitation && (
+                  <Button
+                    asChild
+                    size="sm"
+                    variant="outline"
+                    className="h-8 px-3 text-xs border-white/25 bg-white/10 text-cream-50 hover:bg-white/20"
+                  >
+                    <Link
+                      href={`/u/${savedInvitation.slug}`}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                    >
+                      <ExternalLink className="h-3.5 w-3.5" />
+                      Buka Link
+                    </Link>
+                  </Button>
+                )
               )}
             </div>
           </div>

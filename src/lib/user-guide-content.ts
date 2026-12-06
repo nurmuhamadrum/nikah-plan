@@ -72,7 +72,7 @@ export const QUICK_START_JOURNEY = [
   {
     step: "03",
     title: "Buat Undangan Online",
-    desc: "Pilih 8 tema beragam layout, lihat live preview, bagikan link personal tamu & pantau RSVP.",
+    desc: "Pilih 12 tema beragam layout, lihat live preview, bagikan link personal tamu & pantau RSVP.",
     targetId: "undangan-online",
   },
   {
@@ -100,7 +100,7 @@ export const USER_GUIDE_SECTIONS: UserGuideSection[] = [
       {
         title: "Masuk & Pilih Paket Couple Pass",
         detail:
-          "Daftar atau masuk menggunakan email/Google di halaman /login, lalu pilih Wedding Only Pass (fokus anggaran, vendor, & angpao) atau Complete Couple Pass (termasuk Undangan Online 8 Tema & Honeymoon Planner) di /checkout.",
+          "Daftar atau masuk menggunakan email/Google di halaman /login, lalu pilih Wedding Only Pass (fokus anggaran, vendor, & angpao) atau Complete Couple Pass (termasuk Undangan Online 12 Tema & Honeymoon Planner) di /checkout.",
       },
       {
         title: "Selesaikan Pembayaran 1x Seumur Hidup",
@@ -367,7 +367,7 @@ export const USER_GUIDE_SECTIONS: UserGuideSection[] = [
   {
     id: "undangan-online",
     number: "06",
-    title: "Buat Undangan Online Sendiri (8 Tema + Live Preview)",
+    title: "Buat Undangan Online Sendiri (12 Tema + Live Preview)",
     subtitle: "Desain website undangan nikah di /u/[slug], 8 gaya layout unik, WA personal & RSVP",
     category: "COMPLETE_PASS",
     planBadge: "Eksklusif Complete Pass",
@@ -375,12 +375,12 @@ export const USER_GUIDE_SECTIONS: UserGuideSection[] = [
     routeHref: "/undangan",
     routeLabel: "Buka Builder Undangan",
     overview:
-      "Hemat Rp 500rb–1,5 Jt biaya jasa undangan digital! Di menu Undangan (/undangan), pemegang Complete Couple Pass dapat merancang website undangan pribadi lengkap dengan 8 tema berarsitektur layout berbeda, pratinjau langsung di mockup ponsel, dan buku tamu RSVP.",
+      "Hemat Rp 500rb–1,5 Jt biaya jasa undangan digital! Di menu Undangan (/undangan), pemegang Complete Couple Pass dapat merancang website undangan pribadi lengkap dengan 12 tema berarsitektur layout berbeda, pratinjau langsung di mockup ponsel, dan buku tamu RSVP.",
     steps: [
       {
-        title: "Pilih Alamat Tautan (/u/slug) & 1 dari 8 Tema Unik",
+        title: "Pilih Alamat Tautan (/u/slug) & 1 dari 12 Tema Unik",
         detail:
-          "Di Tab Tema & Mempelai, tentukan slug tautan pribadi Anda lalu pilih dari 8 tema yang berbeda struktur layout & ornamennya: Botanical Sage, Editorial Magazine (gaya majalah Vogue), Javanese Heritage (Gunungan & Batik Kawung), Polaroid Scrapbook (bingkai polaroid & washi tape), Sakura Blush, Classic Ivory Gold, Warm Terracotta, dan Midnight Garden.",
+          "Di Tab Tema & Mempelai, tentukan slug tautan pribadi Anda lalu pilih dari 12 tema yang berbeda struktur layout & ornamennya: Botanical Sage, Editorial Magazine (gaya majalah Vogue), Javanese Heritage (Gunungan & Batik Kawung), Polaroid Scrapbook (bingkai polaroid & washi tape), Sakura Blush, Classic Ivory Gold, Warm Terracotta, dan Midnight Garden.",
       },
       {
         title: "Pantau Perubahan Real-Time di Live Preview",
@@ -399,7 +399,7 @@ export const USER_GUIDE_SECTIONS: UserGuideSection[] = [
       },
     ],
     highlights: [
-      "8 tema dengan perbedaan nyata pada ornamen SVG, bingkai foto, tipografi, countdown, & struktur kartu — bukan sekadar ganti warna.",
+      "12 tema dengan perbedaan nyata pada ornamen SVG, bingkai foto, tipografi, countdown, & struktur kartu — bukan sekadar ganti warna.",
       "Tamu bisa langsung klik Simpan ke Google Calendar, Buka Google Maps, Salin Nomor Rekening, & kirim RSVP tanpa perlu login.",
       "Mode Draft memungkinkan Anda merancang & melihat pratinjau privat terlebih dahulu sebelum dipublikasikan ke umum.",
     ],
@@ -623,7 +623,7 @@ export const USER_GUIDE_FAQS: UserGuideFaq[] = [
     id: "faq-tema-undangan",
     question: "Apakah tema undangan bisa diganti-ganti setelah dipublikasikan?",
     answer:
-      "Ya, Anda bebas berganti antara ke-8 tema (Botanical Sage, Editorial Magazine, Javanese Heritage, Polaroid Scrapbook, Sakura Blush, Classic Ivory Gold, Warm Terracotta, dan Midnight Garden) kapan saja. Cek hasilnya di Live Preview lalu klik Simpan & Publikasikan — tautan /u/[slug] tetap sama.",
+      "Ya, Anda bebas berganti antara ke-12 tema (Botanical Sage, Editorial Magazine, Javanese Heritage, Polaroid Scrapbook, Sakura Blush, Classic Ivory Gold, Warm Terracotta, dan Midnight Garden) kapan saja. Cek hasilnya di Live Preview lalu klik Simpan & Publikasikan — tautan /u/[slug] tetap sama.",
     keywords: ["tema", "ganti", "undangan", "layout", "preview"],
   },
   {

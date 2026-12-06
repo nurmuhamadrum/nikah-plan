@@ -40,7 +40,7 @@ export const metadata: Metadata = {
     siteName: "NikahPlan",
     title: "NikahPlan — Wedding & Honeymoon Budget Planner",
     description:
-      "Atur anggaran pernikahan, termin DP vendor, undangan online 8 tema + musik ambient, angpao, hingga dompet bulan madu bersama pasangan.",
+      "Atur anggaran pernikahan, termin DP vendor, undangan online 12 tema + musik ambient, angpao, hingga dompet bulan madu bersama pasangan.",
   },
   twitter: {
     card: "summary_large_image",

@@ -208,7 +208,7 @@ export function UserGuideClient({ isLoggedIn }: { isLoggedIn: boolean }) {
                 Pelajari cara memaksimalkan seluruh 9 modul fitur — mulai dari
                 aktivasi 1x bayar berdua, pelacakan termin DP &amp; bukti bayar,
                 Angpao Bridge, Dompet Honeymoon, hingga membuat Undangan Online
-                8 tema sendiri.
+                12 tema sendiri.
               </p>
 
               {/* Live Search Bar */}

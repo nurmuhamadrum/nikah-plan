@@ -148,7 +148,7 @@ export default function OpenGraphImage() {
               maxWidth: "860px",
             }}
           >
-            Catat vendor, jadwal DP, dana dua keluarga, undangan online 8 tema,
+            Catat vendor, jadwal DP, dana dua keluarga, undangan online 12 tema,
             rekap angpao, hingga dompet honeymoon multi-mata uang dalam satu
             aplikasi offline-ready.
           </div>

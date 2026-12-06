@@ -5,6 +5,7 @@ import { MIDTRANS_SNAP_JS_URL } from "@/lib/midtrans";
 import {
   calculateUpgradePrice,
   getDynamicPricingPlans,
+  getDynamicSiteContents,
 } from "@/lib/dynamic-config";
 import type { PlanType } from "@/types/database";
 import { CheckoutClient } from "./checkout-client";
@@ -24,6 +25,7 @@ export default async function CheckoutPage({
     claim_token?: string;
     upgrade?: string;
     ref?: string;
+    promo?: string;
   }>;
 }) {
   const params = await searchParams;
@@ -71,12 +73,19 @@ export default async function CheckoutPage({
     }
   }
 
-  const plans = await getDynamicPricingPlans();
+  const [plans, siteContents] = await Promise.all([
+    getDynamicPricingPlans(),
+    getDynamicSiteContents(),
+  ]);
   const upgradePrice = calculateUpgradePrice(plans);
   const initialPlan: PlanType =
     !isUpgradeRequested && params.plan === "WEDDING_ONLY"
       ? "WEDDING_ONLY"
       : "COMPLETE_PASS";
+
+  const rawWa = (siteContents.supportContact.whatsappNumber || "").replace(/\D/g, "");
+  const supportWhatsapp =
+    rawWa.length >= 10 && rawWa !== "6281234567890" ? rawWa : null;
 
   return (
     <CheckoutClient
@@ -91,7 +100,8 @@ export default async function CheckoutPage({
       midtransClientKey={process.env.MIDTRANS_PUBLIC_MIDTRANS_CLIENT_KEY || ""}
       callbackOrderId={params.order_id}
       callbackClaimToken={params.claim_token}
-      initialReferralCode={params.ref}
+      initialReferralCode={params.promo || params.ref}
+      supportWhatsapp={supportWhatsapp}
     />
   );
 }

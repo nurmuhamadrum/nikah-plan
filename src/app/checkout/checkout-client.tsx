@@ -66,6 +66,7 @@ interface CheckoutClientProps {
   callbackOrderId?: string;
   callbackClaimToken?: string;
   initialReferralCode?: string;
+  supportWhatsapp?: string | null;
 }
 
 export function CheckoutClient({
@@ -81,6 +82,7 @@ export function CheckoutClient({
   callbackOrderId,
   callbackClaimToken,
   initialReferralCode,
+  supportWhatsapp = null,
 }: CheckoutClientProps) {
   const router = useRouter();
   const toast = useToast();
@@ -932,6 +934,23 @@ export function CheckoutClient({
                     {snapLoaded ? " • Snap Siap" : ""}
                   </span>
                 </div>
+
+                {supportWhatsapp && (
+                  <div className="pt-1 text-center">
+                    <a
+                      href={`https://wa.me/${supportWhatsapp}?text=${encodeURIComponent(
+                        "Halo Admin NikahPlan, saya ingin bertanya tentang paket NikahPlan sebelum pembayaran."
+                      )}`}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      data-track-btn="cta_checkout_wa_cs"
+                      data-track-section="checkout"
+                      className="inline-flex items-center gap-1.5 text-[11.5px] font-semibold text-[#4F6BF6] hover:underline"
+                    >
+                      Ada pertanyaan sebelum bayar? Chat Admin via WhatsApp
+                    </a>
+                  </div>
+                )}
               </CardContent>
             </Card>
           </div>

@@ -186,7 +186,7 @@ export default async function BlogDetailPage({
             </h2>
             <p className="text-xs sm:text-sm text-white/75 leading-relaxed">
               Hitung estimasi otomatis, catat termin DP vendor, buat undangan
-              online 8 tema, hingga kelola sisa angpao untuk honeymoon.
+              online 12 tema, hingga kelola sisa angpao untuk honeymoon.
             </p>
           </div>
           <div className="flex flex-col sm:flex-row gap-2.5">

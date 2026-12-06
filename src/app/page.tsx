@@ -34,7 +34,7 @@ export default async function LandingPage() {
     operatingSystem: "Web, iOS, Android (PWA)",
     url: appUrl,
     description:
-      "Aplikasi perencana anggaran pernikahan, termin DP vendor, undangan digital 8 tema, angpao tracker, hingga dompet bulan madu untuk pasangan Indonesia.",
+      "Aplikasi perencana anggaran pernikahan, termin DP vendor, undangan digital 12 tema, angpao tracker, hingga dompet bulan madu untuk pasangan Indonesia.",
     offers: {
       "@type": "AggregateOffer",
       lowPrice: lowestPrice,
@@ -56,9 +56,16 @@ export default async function LandingPage() {
             <Tag className="h-3.5 w-3.5 shrink-0 text-amberwarm" />
             <span>{announcement.text}</span>
             {announcement.promoCode && (
-              <span className="rounded-full border border-white/20 bg-white/10 px-2.5 py-0.5 font-mono text-[11px] font-bold tracking-wider">
+              <Link
+                href={`/checkout?promo=${encodeURIComponent(announcement.promoCode)}`}
+                data-track-btn="cta_announcement_promo"
+                data-track-section="announcement"
+                data-track-label={`Promo Bar: ${announcement.promoCode}`}
+                className="inline-flex items-center gap-1 rounded-full border border-white/25 bg-white/15 px-2.5 py-0.5 font-mono text-[11px] font-bold tracking-wider hover:bg-white/25 transition-colors"
+              >
                 {announcement.promoCode}
-              </span>
+                <ArrowUpRight className="h-3 w-3" />
+              </Link>
             )}
           </div>
         </div>

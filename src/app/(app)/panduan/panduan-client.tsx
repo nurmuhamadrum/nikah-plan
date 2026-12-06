@@ -1186,14 +1186,16 @@ export function PanduanClient({
 
               <div className="pt-2 flex flex-col sm:flex-row flex-wrap gap-2">
                 <Button asChild size="sm" variant="sage" className="w-full sm:w-auto">
-                  <Link href="/vendors">
+                  <Link href={isDemoWorkspace(workspace.id) ? "/demo/vendors" : "/vendors"}>
                     Buka Daftar Vendor ({formatNumberID(initialBundle.items.length)}{" "}
                     item)
                     <ArrowRight className="h-3.5 w-3.5" />
                   </Link>
                 </Button>
                 <Button asChild size="sm" variant="outline" className="w-full sm:w-auto">
-                  <Link href="/dashboard">Kembali ke Dashboard</Link>
+                  <Link href={isDemoWorkspace(workspace.id) ? "/demo" : "/dashboard"}>
+                    Kembali ke Dashboard
+                  </Link>
                 </Button>
               </div>
             </CardContent>
