@@ -63,7 +63,11 @@ export function LandingShowcase({
           </Link>
         </div>
 
-        <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-3">
+        <p className="sm:hidden text-[11px] font-medium text-[#727B88]">
+          Geser ke samping untuk lihat semua 12 tema &rarr;
+        </p>
+
+        <div className="flex overflow-x-auto snap-x snap-mandatory no-scrollbar gap-3 -mx-4 px-4 pb-2 sm:mx-0 sm:px-0 sm:pb-0 sm:grid sm:grid-cols-3 lg:grid-cols-4">
           {INVITATION_THEME_LIST.map((theme) => (
             <Link
               key={theme.id}
@@ -71,7 +75,7 @@ export function LandingShowcase({
               data-track-btn={`cta_theme_${theme.id.toLowerCase()}`}
               data-track-section="tema_undangan"
               data-track-label={`Tema: ${theme.name}`}
-              className="group relative flex flex-col justify-between rounded-2xl border border-black/[0.06] bg-white p-3.5 shadow-sm transition-all hover:border-[#4F6BF6]/40 hover:-translate-y-0.5 hover:shadow-card"
+              className="group relative flex w-[168px] shrink-0 snap-start sm:w-auto flex-col justify-between rounded-2xl border border-black/[0.06] bg-white p-3.5 shadow-sm transition-all hover:border-[#4F6BF6]/40 hover:-translate-y-0.5 hover:shadow-card"
             >
               <div>
                 {/* Mini Theme Preview Swatch Bar */}
@@ -153,61 +157,71 @@ export function LandingShowcase({
         </div>
 
         {/* Perbandingan Hemat */}
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-4 rounded-[2rem] border border-black/[0.06] bg-white p-5 sm:p-7 shadow-card">
-          <div className="space-y-3 rounded-2xl bg-[#F8F9FA] p-5 border border-black/[0.05]">
-            <p className="text-xs font-bold uppercase tracking-wider text-[#727B88]">
-              Jika Beli Terpisah di Luar
-            </p>
-            <ul className="space-y-2 text-xs text-[#5F6978]">
-              <li className="flex items-center justify-between gap-2">
-                <span className="inline-flex items-center gap-2">
-                  <X className="h-3.5 w-3.5 text-red-500 shrink-0" />
-                  Jasa Undangan Digital (1 tema saja)
-                </span>
-                <span className="font-semibold tabular-nums">Rp 100.000+</span>
-              </li>
-              <li className="flex items-center justify-between gap-2">
-                <span className="inline-flex items-center gap-2">
-                  <X className="h-3.5 w-3.5 text-red-500 shrink-0" />
-                  Template Excel Budget (ribet di HP)
-                </span>
-                <span className="font-semibold tabular-nums">Rp 39.000</span>
-              </li>
-              <li className="flex items-center justify-between gap-2">
-                <span className="inline-flex items-center gap-2">
-                  <X className="h-3.5 w-3.5 text-red-500 shrink-0" />
-                  Catatan Angpao &amp; Pengingat Termin Manual
-                </span>
-                <span className="font-semibold tabular-nums">Rp 50.000</span>
-              </li>
-            </ul>
-            <div className="border-t border-black/[0.06] pt-3 flex items-center justify-between text-sm">
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-3.5 sm:gap-4 rounded-[1.75rem] sm:rounded-[2rem] border border-black/[0.06] bg-white p-3 sm:p-6 shadow-card">
+          <div className="flex flex-col justify-between space-y-3 rounded-2xl bg-[#F8F9FA] p-4 sm:p-5 border border-black/[0.05]">
+            <div className="space-y-3">
+              <p className="text-[11px] sm:text-xs font-bold uppercase tracking-wider text-[#727B88]">
+                Jika Beli Terpisah di Luar
+              </p>
+              <ul className="space-y-2.5 text-xs text-[#5F6978]">
+                <li className="flex items-start justify-between gap-3">
+                  <span className="inline-flex items-start gap-2 min-w-0 leading-snug">
+                    <X className="h-3.5 w-3.5 text-red-500 shrink-0 mt-0.5" />
+                    <span>Jasa Undangan Digital (1 tema saja)</span>
+                  </span>
+                  <span className="font-semibold tabular-nums whitespace-nowrap shrink-0 text-[#141618]">
+                    Rp 100.000+
+                  </span>
+                </li>
+                <li className="flex items-start justify-between gap-3">
+                  <span className="inline-flex items-start gap-2 min-w-0 leading-snug">
+                    <X className="h-3.5 w-3.5 text-red-500 shrink-0 mt-0.5" />
+                    <span>Template Excel Budget (ribet di HP)</span>
+                  </span>
+                  <span className="font-semibold tabular-nums whitespace-nowrap shrink-0 text-[#141618]">
+                    Rp 39.000
+                  </span>
+                </li>
+                <li className="flex items-start justify-between gap-3">
+                  <span className="inline-flex items-start gap-2 min-w-0 leading-snug">
+                    <X className="h-3.5 w-3.5 text-red-500 shrink-0 mt-0.5" />
+                    <span>Catatan Angpao &amp; Pengingat Termin Manual</span>
+                  </span>
+                  <span className="font-semibold tabular-nums whitespace-nowrap shrink-0 text-[#141618]">
+                    Rp 50.000
+                  </span>
+                </li>
+              </ul>
+            </div>
+            <div className="border-t border-black/[0.06] pt-3 flex items-center justify-between gap-2 text-sm">
               <span className="font-semibold text-[#5F6978]">Total Terpisah</span>
-              <span className="font-display font-bold text-red-600 line-through tabular-nums">
+              <span className="font-display font-bold text-red-600 line-through tabular-nums whitespace-nowrap">
                 Rp 189.000+
               </span>
             </div>
           </div>
 
-          <div className="space-y-3 rounded-2xl bg-midnight-luxury p-5 text-white">
-            <p className="text-xs font-bold uppercase tracking-wider text-[#8BA2FF]">
-              Dengan NikahPlan All-in-One
-            </p>
-            <ul className="space-y-2 text-xs text-white/85">
-              <li className="flex items-center gap-2">
-                <Check className="h-3.5 w-3.5 text-emerald-400 shrink-0" />
-                Undangan Digital 12 Tema + Musik + Kirim WA Massal + RSVP
-              </li>
-              <li className="flex items-center gap-2">
-                <Check className="h-3.5 w-3.5 text-emerald-400 shrink-0" />
-                Aplikasi Budget, Vendor, Termin &amp; Split Dana Keluarga
-              </li>
-              <li className="flex items-center gap-2">
-                <Check className="h-3.5 w-3.5 text-emerald-400 shrink-0" />
-                Angpao Tracker, Dompet Honeymoon &amp; 2 Akun Pasangan
-              </li>
-            </ul>
-            <div className="border-t border-white/15 pt-3 flex flex-wrap items-center justify-between gap-2">
+          <div className="flex flex-col justify-between space-y-3 rounded-2xl bg-midnight-luxury p-4 sm:p-5 text-white">
+            <div className="space-y-3">
+              <p className="text-[11px] sm:text-xs font-bold uppercase tracking-wider text-[#8BA2FF]">
+                Dengan NikahPlan All-in-One
+              </p>
+              <ul className="space-y-2.5 text-xs text-white/90">
+                <li className="flex items-start gap-2 leading-snug">
+                  <Check className="h-3.5 w-3.5 text-emerald-400 shrink-0 mt-0.5" />
+                  <span>Undangan Digital 12 Tema + Musik + Kirim WA Massal + RSVP</span>
+                </li>
+                <li className="flex items-start gap-2 leading-snug">
+                  <Check className="h-3.5 w-3.5 text-emerald-400 shrink-0 mt-0.5" />
+                  <span>Aplikasi Budget, Vendor, Termin &amp; Split Dana Keluarga</span>
+                </li>
+                <li className="flex items-start gap-2 leading-snug">
+                  <Check className="h-3.5 w-3.5 text-emerald-400 shrink-0 mt-0.5" />
+                  <span>Angpao Tracker, Dompet Honeymoon &amp; 2 Akun Pasangan</span>
+                </li>
+              </ul>
+            </div>
+            <div className="border-t border-white/15 pt-3.5 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
               <div>
                 <p className="text-[11px] text-white/65">Cukup 1× bayar seumur hidup</p>
                 <p className="font-display text-xl font-bold tabular-nums text-white">
@@ -216,7 +230,9 @@ export function LandingShowcase({
               </div>
               <Link
                 href="/checkout?plan=COMPLETE_PASS"
-                className="inline-flex items-center gap-1.5 rounded-full bg-white px-4 py-2 text-xs font-bold text-[#141618] hover:bg-[#F4F5F7] transition-colors"
+                data-track-btn="cta_compare_complete"
+                data-track-section="comparison"
+                className="inline-flex w-full sm:w-auto items-center justify-center gap-1.5 rounded-full bg-white px-4 py-2.5 sm:py-2 text-xs font-bold text-[#141618] hover:bg-[#F4F5F7] transition-colors shrink-0"
               >
                 Ambil Paket Lengkap
                 <ArrowUpRight className="h-3.5 w-3.5" />
