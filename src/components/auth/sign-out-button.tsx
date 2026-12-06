@@ -12,6 +12,7 @@ interface SignOutButtonProps {
   className?: string;
   formClassName?: string;
   showIcon?: boolean;
+  redirectTo?: string;
 }
 
 export function SignOutButton({
@@ -21,6 +22,7 @@ export function SignOutButton({
   className = "w-full sm:w-auto text-red-600 hover:text-red-700 hover:bg-red-50",
   formClassName = "w-full sm:w-auto",
   showIcon = true,
+  redirectTo,
 }: SignOutButtonProps) {
   const confirm = useConfirm();
   const formRef = useRef<HTMLFormElement | null>(null);
@@ -46,7 +48,11 @@ export function SignOutButton({
   return (
     <form
       ref={formRef}
-      action="/auth/signout"
+      action={
+        redirectTo
+          ? `/auth/signout?next=${encodeURIComponent(redirectTo)}`
+          : "/auth/signout"
+      }
       method="post"
       className={formClassName}
     >

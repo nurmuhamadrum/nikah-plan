@@ -55,6 +55,7 @@ import {
   inspectDirectAudioUrl,
 } from "@/lib/ambient-music";
 import { createClient } from "@/lib/supabase/client";
+import { setDemoInvitation } from "@/lib/demo-workspace";
 import {
   compressImage,
   formatFileSize,
@@ -98,6 +99,7 @@ interface UndanganClientProps {
   initialRsvps: InvitationRsvp[];
   appUrl: string;
   migrationMissing?: boolean;
+  demoMode?: boolean;
 }
 
 export function UndanganClient({
@@ -106,6 +108,7 @@ export function UndanganClient({
   initialRsvps,
   appUrl,
   migrationMissing = false,
+  demoMode = false,
 }: UndanganClientProps) {
   const [defaultGroom, defaultBride] = useMemo(
     () => splitCoupleNames(workspace.couple_title),
@@ -517,6 +520,59 @@ export function UndanganClient({
     const nextPublish =
       typeof overridePublish === "boolean" ? overridePublish : isPublished;
 
+    if (demoMode) {
+      const nowIso = new Date().toISOString();
+      const localDraft: WeddingInvitation = {
+        id: savedInvitation?.id || "demo-inv-local",
+        workspace_id: workspace.id,
+        slug: normalizedSlug,
+        is_published: false,
+        theme,
+        groom_name: groomName,
+        groom_full_name: groomFullName,
+        groom_parents: groomParents,
+        groom_instagram: groomInstagram || null,
+        bride_name: brideName,
+        bride_full_name: brideFullName,
+        bride_parents: brideParents,
+        bride_instagram: brideInstagram || null,
+        opening_quote: openingQuote,
+        quote_source: quoteSource,
+        cover_photo_url: coverPhotoUrl || null,
+        akad_date: akadDate || null,
+        akad_time: akadTime,
+        akad_venue: akadVenue,
+        akad_address: akadAddress,
+        akad_maps_url: akadMapsUrl || null,
+        resepsi_date: resepsiDate || null,
+        resepsi_time: resepsiTime,
+        resepsi_venue: resepsiVenue,
+        resepsi_address: resepsiAddress,
+        resepsi_maps_url: resepsiMapsUrl || null,
+        love_stories: loveStories.filter((s) => s.title.trim()),
+        gift_accounts: giftAccounts.filter(
+          (g) => g.bank.trim() && g.accountNumber.trim()
+        ),
+        gift_address: giftAddress || null,
+        gallery_urls: galleryUrls.filter(Boolean),
+        show_rsvp: showRsvp,
+        show_gift: showGift,
+        closing_message: closingMessage,
+        music_preset: musicPreset,
+        music_url: musicUrl.trim() || null,
+        created_at: savedInvitation?.created_at || nowIso,
+        updated_at: nowIso,
+      };
+      setDemoInvitation(localDraft);
+      setSavedInvitation(localDraft);
+      const demoMsg = nextPublish
+        ? "Pratinjau diperbarui di Mode Demo (tidak disimpan ke server). Aktifkan Complete Couple Pass untuk mempublikasikan tautan undangan asli Anda."
+        : "Perubahan tersimpan sementara di Mode Demo (tidak disimpan ke database).";
+      setToast({ type: "success", text: demoMsg });
+      globalToast.success("Tersimpan di Mode Demo", demoMsg);
+      return;
+    }
+
     const ok = await confirm({
       title: nextPublish
         ? "Simpan & Publikasikan Undangan?"
@@ -656,6 +712,11 @@ export function UndanganClient({
         totalOriginal += compressed.originalSize;
         totalCompressed += compressed.compressedSize;
 
+        if (demoMode) {
+          uploadedUrls.push(URL.createObjectURL(compressed.blob));
+          continue;
+        }
+
         if (kind === "cover") {
           setCoverUploadStatus(`Mengunggah${stepLabel}...`);
         } else {
@@ -732,6 +793,15 @@ export function UndanganClient({
       variant: "destructive",
     });
     if (!ok) return;
+
+    if (demoMode) {
+      setRsvps((prev) => prev.filter((r) => r.id !== id));
+      globalToast.success(
+        "Ucapan dihapus (Mode Demo)",
+        target ? `Ucapan dari "${target.guest_name}" dihapus sementara.` : undefined
+      );
+      return;
+    }
 
     setDeletingRsvpId(id);
     try {
@@ -972,7 +1042,7 @@ export function UndanganClient({
                       </div>
                       <div className="min-w-0">
                         <p className="text-xs sm:text-sm font-bold text-sage-900 leading-tight">
-                          Pilih Tema Undangan (8 Desain)
+                          Pilih Tema Undangan ({INVITATION_THEME_LIST.length} Desain)
                         </p>
                         <p className="text-[11px] text-sage-600 truncate mt-0.5">
                           Aktif:{" "}
@@ -1032,9 +1102,16 @@ export function UndanganClient({
                                   </div>
                                   <div className="min-w-0 flex-1">
                                     <div className="flex items-center justify-between gap-1.5">
-                                      <p className="text-sm font-bold text-sage-900 truncate">
-                                        {item.name}
-                                      </p>
+                                      <div className="flex items-center gap-1.5 min-w-0">
+                                        <p className="text-sm font-bold text-sage-900 truncate">
+                                          {item.name}
+                                        </p>
+                                        {item.isNew && (
+                                          <span className="shrink-0 rounded-full bg-[#4F6BF6] px-1.5 py-0.5 text-[9px] font-bold uppercase tracking-wider text-white">
+                                            Baru
+                                          </span>
+                                        )}
+                                      </div>
                                       {selected && (
                                         <CheckCircle2 className="h-4 w-4 text-sage shrink-0" />
                                       )}

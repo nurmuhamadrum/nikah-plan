@@ -1479,3 +1479,67 @@ CREATE INDEX IF NOT EXISTS idx_subscriptions_guest_email_unclaimed
 
 ALTER TABLE public.referral_redemptions
   ALTER COLUMN referred_user_id DROP NOT NULL;
+
+
+-- ============================================================================
+-- Migration 012: 4 Tema Undangan Digital Anak Muda / Gen-Z (Total 12 Tema)
+-- ============================================================================
+ALTER TABLE public.wedding_invitations
+  ALTER COLUMN theme TYPE VARCHAR(32);
+
+ALTER TABLE public.wedding_invitations
+  DROP CONSTRAINT IF EXISTS wedding_invitations_theme_check;
+
+ALTER TABLE public.wedding_invitations
+  ADD CONSTRAINT wedding_invitations_theme_check CHECK (
+    theme IN (
+      'NEWSPAPER_ZINE',
+      'AURA_GLASS',
+      'CINEMA_TICKET',
+      'MATCHA_MINIMAL',
+      'BOTANICAL_SAGE',
+      'MINIMAL_EDITORIAL',
+      'JAVANESE_HERITAGE',
+      'POLAROID_SCRAPBOOK',
+      'SAKURA_BLUSH',
+      'WARM_TERRACOTTA',
+      'CLASSIC_GOLD',
+      'MIDNIGHT_GARDEN'
+    )
+  );
+
+
+-- ============================================================================
+-- Migration 011: First-Party User & Button Click Analytics
+-- ============================================================================
+CREATE TABLE IF NOT EXISTS public.analytics_events (
+  id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
+  session_id TEXT NOT NULL,
+  user_id UUID REFERENCES public.profiles(id) ON DELETE SET NULL,
+  event_type TEXT NOT NULL CHECK (event_type IN ('page_view', 'button_click', 'funnel_event')),
+  event_name TEXT NOT NULL,
+  button_label TEXT,
+  page_path TEXT NOT NULL,
+  section TEXT,
+  referrer TEXT,
+  utm_source TEXT,
+  utm_medium TEXT,
+  utm_campaign TEXT,
+  device_type TEXT DEFAULT 'desktop' NOT NULL,
+  metadata JSONB DEFAULT '{}'::jsonb NOT NULL,
+  created_at TIMESTAMPTZ DEFAULT NOW() NOT NULL
+);
+
+CREATE INDEX IF NOT EXISTS idx_analytics_events_created_at
+  ON public.analytics_events (created_at DESC);
+
+CREATE INDEX IF NOT EXISTS idx_analytics_events_type_name_created
+  ON public.analytics_events (event_type, event_name, created_at DESC);
+
+CREATE INDEX IF NOT EXISTS idx_analytics_events_page_created
+  ON public.analytics_events (page_path, created_at DESC);
+
+CREATE INDEX IF NOT EXISTS idx_analytics_events_session_created
+  ON public.analytics_events (session_id, created_at DESC);
+
+ALTER TABLE public.analytics_events ENABLE ROW LEVEL SECURITY;

@@ -1,8 +1,10 @@
 "use client";
 
+import { Suspense } from "react";
 import Script from "next/script";
 import { Analytics } from "@vercel/analytics/next";
 import { SpeedInsights } from "@vercel/speed-insights/next";
+import { AnalyticsTracker } from "@/components/analytics/analytics-tracker";
 
 export function AnalyticsScripts() {
   const gaId = process.env.NEXT_PUBLIC_GA_ID?.trim() || "";
@@ -10,6 +12,9 @@ export function AnalyticsScripts() {
 
   return (
     <>
+      <Suspense fallback={null}>
+        <AnalyticsTracker />
+      </Suspense>
       <Analytics />
       <SpeedInsights />
 

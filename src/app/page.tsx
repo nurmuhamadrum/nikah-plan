@@ -7,8 +7,7 @@ import {
 import { formatIDR, getAppUrl } from "@/lib/utils";
 import { NikahPlanLogo } from "@/components/brand/logo";
 import { HeroSection } from "@/components/landing/hero-section";
-import { BentoShowcase } from "@/components/landing/bento-showcase";
-import { RomanticStorySection } from "@/components/landing/romantic-story-section";
+import { LandingShowcase } from "@/components/landing/landing-showcase";
 import { ScrollHeader } from "@/components/landing/scroll-header";
 import { PricingSection } from "@/components/landing/pricing-section";
 import { FaqSection } from "@/components/landing/faq-section";
@@ -72,18 +71,18 @@ export default async function LandingPage() {
             <NikahPlanLogo size="md" />
           </Link>
 
-          <nav className="hidden items-center gap-8 text-xs font-semibold text-[#4E5752] sm:flex">
+          <nav className="hidden items-center gap-7 text-xs font-semibold text-[#4E5752] sm:flex">
+            <Link
+              href="/demo"
+              className="text-[#4F6BF6] font-bold transition-colors hover:opacity-80"
+            >
+              Demo Gratis
+            </Link>
             <a
-              href="#simulasi"
+              href="#tema"
               className="transition-colors hover:text-[#161917]"
             >
-              Simulasi
-            </a>
-            <a
-              href="#fitur"
-              className="transition-colors hover:text-[#161917]"
-            >
-              Fitur
+              12 Tema Undangan
             </a>
             <a
               href="#harga"
@@ -92,39 +91,44 @@ export default async function LandingPage() {
               Harga
             </a>
             <Link
-              href="/user-guide"
+              href="/login"
               className="transition-colors hover:text-[#161917]"
             >
-              Panduan
+              Masuk
             </Link>
           </nav>
 
-          <Link
-            href="/login"
-            className="inline-flex h-9 items-center justify-center rounded-full bg-midnight-btn px-5 text-xs font-semibold text-white transition-opacity hover:opacity-90"
-          >
-            Masuk
-          </Link>
+          <div className="flex items-center gap-2">
+            <Link
+              href="/login"
+              className="sm:hidden inline-flex h-9 items-center justify-center rounded-full border border-black/10 bg-white px-3.5 text-xs font-semibold text-[#141618]"
+            >
+              Masuk
+            </Link>
+            <Link
+              href="/checkout"
+              className="inline-flex h-9 items-center justify-center rounded-full bg-midnight-btn px-4 sm:px-5 text-xs font-semibold text-white transition-opacity hover:opacity-90"
+            >
+              Aktifkan
+            </Link>
+          </div>
         </div>
       </ScrollHeader>
 
       <main>
-        {/* 1. Centered Hero + Tablet Dashboard Simulator */}
+        {/* 1. Hero Ringkas + 2 CTA (Aktifkan & Coba Demo Gratis) */}
         <HeroSection hero={hero} lowestPriceLabel={formatIDR(lowestPrice)} />
 
-        {/* 2. Bento Showcase 3-Kolom + 3 Metrik */}
-        <BentoShowcase />
+        {/* 2. Etalase 12 Tema Undangan Anak Muda + 3 Fitur Inti + Perbandingan Hemat */}
+        <LandingShowcase completePrice={plans.COMPLETE_PASS.price} />
 
-        {/* 3. 4 Babak Perjalanan Cinta & Kutipan Puitis */}
-        <RomanticStorySection />
-
-        {/* 4. Harga Couple Pass */}
+        {/* 3. Harga Couple Pass */}
         <PricingSection plans={plans} />
 
-        {/* 5. Pertanyaan Umum (FAQ) */}
+        {/* 4. Pertanyaan Umum (FAQ) */}
         <FaqSection />
 
-        {/* 6. Kartu Penutup Romantis (Final CTA Band) */}
+        {/* 5. Penutup Konversi (Final CTA Band) */}
         <section className="px-4 pb-16 sm:pb-24">
           <div className="relative mx-auto max-w-5xl overflow-hidden rounded-[2.25rem] border border-[#E09F3E]/25 bg-midnight-luxury px-6 py-12 text-center text-white shadow-lift sm:px-12 sm:py-16">
             {/* Ornamen Botani Monoline Halus di Kedua Sudut */}
@@ -185,12 +189,18 @@ export default async function LandingPage() {
               <div className="pt-2 flex flex-col sm:flex-row items-center justify-center gap-3">
                 <Link
                   href="/checkout"
-                  className="group inline-flex items-center gap-3 rounded-full bg-white py-2 pl-6 pr-2 text-sm font-semibold text-[#141618] shadow-sm transition-colors hover:bg-[#F4F5F7]"
+                  className="group inline-flex w-full sm:w-auto items-center justify-center gap-3 rounded-full bg-white py-2.5 pl-6 pr-2.5 text-sm font-semibold text-[#141618] shadow-sm transition-colors hover:bg-[#F4F5F7]"
                 >
-                  <span>Mulai Rencana Berdua</span>
+                  <span>Aktifkan Sekarang</span>
                   <span className="flex h-8 w-8 items-center justify-center rounded-full bg-black/10 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5">
                     <ArrowUpRight className="h-4 w-4" />
                   </span>
+                </Link>
+                <Link
+                  href="/demo"
+                  className="inline-flex w-full sm:w-auto items-center justify-center rounded-full border border-white/25 bg-white/10 px-6 py-3 text-sm font-semibold text-white transition-colors hover:bg-white/20"
+                >
+                  Coba Demo Gratis Dulu
                 </Link>
               </div>
             </div>

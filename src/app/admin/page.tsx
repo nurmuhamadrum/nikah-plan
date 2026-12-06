@@ -30,7 +30,7 @@ export default async function AdminPage() {
 
   if (!auth.authorized) {
     if (auth.status === 401) {
-      redirect("/login?next=/admin");
+      redirect("/admin/login");
     }
 
     return (
@@ -44,13 +44,16 @@ export default async function AdminPage() {
               Akses Khusus Admin
             </h1>
             <p className="text-sm text-sage-600 leading-relaxed">
-              Halaman ini hanya dapat diakses oleh Administrator NikahPlan. Jika
-              Anda merasa ini sebuah kekeliruan, silakan hubungi tim dukungan
-              kami.
+              Halaman ini hanya dapat diakses oleh Administrator NikahPlan. Silakan masuk menggunakan akun Administrator di halaman login khusus Admin.
             </p>
-            <Button asChild variant="sage">
-              <Link href="/dashboard">Kembali ke Dashboard</Link>
-            </Button>
+            <div className="flex flex-col sm:flex-row gap-2 justify-center">
+              <Button asChild variant="sage">
+                <Link href="/admin/login">Ke Admin Login</Link>
+              </Button>
+              <Button asChild variant="outline">
+                <Link href="/">Ke Landing Page</Link>
+              </Button>
+            </div>
           </CardContent>
         </Card>
       </div>

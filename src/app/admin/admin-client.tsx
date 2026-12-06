@@ -3,7 +3,7 @@
 import { useState } from "react";
 import Link from "next/link";
 import {
-  ArrowLeft,
+  BarChart3,
   Bell,
   Check,
   CreditCard,
@@ -40,6 +40,8 @@ import type {
 } from "@/types/database";
 import { formatIDR } from "@/lib/utils";
 import { NikahPlanLogo } from "@/components/brand/logo";
+import { SignOutButton } from "@/components/auth/sign-out-button";
+import { AdminAnalyticsTab } from "@/components/admin/admin-analytics-tab";
 import { useToast } from "@/components/providers/toast-provider";
 import { useConfirm } from "@/components/providers/confirm-provider";
 import { Button } from "@/components/ui/button";
@@ -92,6 +94,7 @@ interface AdminClientProps {
 
 type AdminTab =
   | "overview"
+  | "analytics"
   | "pricing"
   | "promos"
   | "content"
@@ -666,12 +669,14 @@ export function AdminClient({
             <Button asChild variant="outline" size="sm">
               <Link href="/">Lihat Landing</Link>
             </Button>
-            <Button asChild variant="ghost" size="sm">
-              <Link href="/dashboard">
-                <ArrowLeft className="h-3.5 w-3.5" />
-                App
-              </Link>
-            </Button>
+            <SignOutButton
+              label="Keluar"
+              variant="ghost"
+              size="sm"
+              redirectTo="/admin/login"
+              className="text-red-600 hover:text-red-700 hover:bg-red-50"
+              formClassName=""
+            />
           </div>
         </div>
       </header>
@@ -698,6 +703,12 @@ export function AdminClient({
                 id: "overview",
                 label: "Ringkasan & Transaksi",
                 icon: LayoutDashboard,
+                badge: 0,
+              },
+              {
+                id: "analytics",
+                label: "Analitik User",
+                icon: BarChart3,
                 badge: 0,
               },
               {
@@ -763,6 +774,9 @@ export function AdminClient({
             );
           })}
         </div>
+
+        {/* TAB: ANALITIK USER & KLIK TOMBOL */}
+        {activeTab === "analytics" && <AdminAnalyticsTab />}
 
         {/* =============================================================== */}
         {/* TAB 1: OVERVIEW & TRANSACTIONS                                  */}

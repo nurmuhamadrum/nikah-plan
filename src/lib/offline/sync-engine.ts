@@ -4,6 +4,11 @@ import type { QueryClient } from "@tanstack/react-query";
 import { createClient } from "@/lib/supabase/client";
 import type { WorkspaceBundle } from "@/lib/workspace-data";
 import {
+  getDemoBundle,
+  isDemoWorkspace,
+  setDemoBundle,
+} from "@/lib/demo-workspace";
+import {
   getOfflineDB,
   type OfflineSyncOperation,
   type OfflineSyncTable,
@@ -26,6 +31,10 @@ function isNetworkFailure(error: unknown): boolean {
 }
 
 export async function saveWorkspaceSnapshot(bundle: WorkspaceBundle) {
+  if (isDemoWorkspace(bundle.workspace.id)) {
+    setDemoBundle(bundle);
+    return;
+  }
   const db = getOfflineDB();
   if (!db) return;
   try {
@@ -195,6 +204,23 @@ export async function executeOfflineFirstMutation(params: {
   const payload = params.payload ?? null;
   const store = useAppStore.getState();
 
+  // Mode Demo Gratis: simpan hanya di memori/sesi lokal (0 write ke Supabase / IndexedDB queue)
+  if (isDemoWorkspace(workspaceId)) {
+    const current =
+      queryClient?.getQueryData<WorkspaceBundle>(["workspace-data", workspaceId]) ??
+      getDemoBundle();
+    const nextBundle = applyMutationToBundle(
+      current,
+      table,
+      operation,
+      recordId,
+      payload
+    );
+    setDemoBundle(nextBundle);
+    queryClient?.setQueryData(["workspace-data", workspaceId], nextBundle);
+    return { id: recordId, queued: false };
+  }
+
   store.startSync();
 
   // 1. Optimistic update pada snapshot lokal + TanStack Query cache
@@ -293,6 +319,7 @@ export async function queueReceiptUploadOffline(params: {
   contentType: string;
   previousPath: string | null;
 }) {
+  if (isDemoWorkspace(params.workspaceId)) return;
   const db = getOfflineDB();
   if (!db) return;
   await db.receiptOutbox.add({

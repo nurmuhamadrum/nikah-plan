@@ -2,6 +2,7 @@
 
 import type { QueryClient } from "@tanstack/react-query";
 import { createClient } from "@/lib/supabase/client";
+import { isDemoWorkspace, setDemoBundle } from "@/lib/demo-workspace";
 import type { WorkspaceBundle } from "@/lib/workspace-data";
 import type { WorkspaceActivity } from "@/types/database";
 
@@ -31,6 +32,38 @@ export async function logWorkspaceActivity(
   params: LogActivityParams
 ): Promise<void> {
   try {
+    // Mode Demo: catat aktivitas lokal saja tanpa menyentuh Supabase
+    if (isDemoWorkspace(params.workspaceId)) {
+      const optimisticDemo: WorkspaceActivity = {
+        id:
+          typeof crypto !== "undefined" && crypto.randomUUID
+            ? crypto.randomUUID()
+            : `act-demo-${Date.now()}`,
+        workspace_id: params.workspaceId,
+        actor_id: null,
+        actor_name: params.actorName?.trim() || "Anda (Demo)",
+        action_type: params.actionType,
+        summary: params.summary,
+        entity_path: params.entityPath ?? null,
+        created_at: new Date().toISOString(),
+      };
+      if (params.queryClient) {
+        params.queryClient.setQueryData<WorkspaceBundle | undefined>(
+          ["workspace-data", params.workspaceId],
+          (prev) => {
+            if (!prev) return prev;
+            const next = {
+              ...prev,
+              activities: [optimisticDemo, ...(prev.activities ?? [])].slice(0, 40),
+            };
+            setDemoBundle(next);
+            return next;
+          }
+        );
+      }
+      return;
+    }
+
     const supabase = createClient();
     const {
       data: { user },

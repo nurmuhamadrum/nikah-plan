@@ -41,10 +41,13 @@ import {
 import { BotanicalCorner } from "@/components/brand/botanical-accent";
 import { InvitationAmbientParticles } from "@/components/invitations/ambient-particles";
 import {
+  AuraMeshBackdrop,
   BohoSunDivider,
+  CinemaTicketAccent,
   DotPaperBackdrop,
   JavaneseGunungan,
   KawungPatternBackdrop,
+  NewspaperRuleBanner,
   PolaroidWashiTape,
   RoyalCornerOrnaments,
   SakuraBranch,
@@ -373,34 +376,59 @@ export function InvitationRenderer({
   const isFloral = layout === "floral";
   const isStarlight = layout === "starlight";
   const isBoho = layout === "boho";
+  const isNewspaper = layout === "newspaper";
+  const isAura = layout === "aura";
+  const isCinema = layout === "cinema";
+  const isMatcha = layout === "matcha";
 
-  const sectionCardClass = isEditorial
-    ? `relative border-y border-[#171717]/20 py-7 px-2 bg-transparent`
-    : isJavanese
-      ? `relative overflow-hidden rounded-2xl border-double border-4 border-[#C69C4D]/45 bg-[#FBF6EC]/95 p-6 shadow-card`
-      : isRoyal
-        ? `relative overflow-hidden rounded-lg border border-[#D4A359]/40 ring-1 ring-inset ring-[#D4A359]/20 bg-white/95 p-6 shadow-card`
-        : isPolaroid
-          ? `relative overflow-hidden rounded-2xl border border-[#8B7765]/25 bg-[#FFFDF9] p-6 shadow-md`
-          : isBoho
-            ? `relative overflow-hidden rounded-[2rem] border border-[#C87D55]/20 border-t-4 border-t-[#C87D55] bg-white/90 p-6 shadow-card`
-            : isFloral
-              ? `relative overflow-hidden rounded-[2.25rem] border border-[#D98DA2]/25 bg-white/90 p-6 shadow-soft`
-              : `relative overflow-hidden rounded-[2rem] border p-6 shadow-card ${theme.cardBg}`;
+  const sectionCardClass = isNewspaper
+    ? `relative border-y-2 border-[#18181B] bg-[#FAF8F3] py-6 px-5`
+    : isAura
+      ? `relative overflow-hidden rounded-[2.25rem] border border-white/80 bg-white/70 p-6 shadow-[0_12px_40px_rgba(99,102,241,0.12)] backdrop-blur-xl`
+      : isCinema
+        ? `relative overflow-hidden rounded-2xl border border-dashed border-white/25 bg-[#171C2E]/95 p-6 shadow-lift`
+        : isMatcha
+          ? `relative overflow-hidden rounded-[2rem] border border-[#5F7A61]/15 bg-white p-6 shadow-sm`
+          : isEditorial
+            ? `relative border-y border-[#171717]/20 py-7 px-2 bg-transparent`
+            : isJavanese
+              ? `relative overflow-hidden rounded-2xl border-double border-4 border-[#C69C4D]/45 bg-[#FBF6EC]/95 p-6 shadow-card`
+              : isRoyal
+                ? `relative overflow-hidden rounded-lg border border-[#D4A359]/40 ring-1 ring-inset ring-[#D4A359]/20 bg-white/95 p-6 shadow-card`
+                : isPolaroid
+                  ? `relative overflow-hidden rounded-2xl border border-[#8B7765]/25 bg-[#FFFDF9] p-6 shadow-md`
+                  : isBoho
+                    ? `relative overflow-hidden rounded-[2rem] border border-[#C87D55]/20 border-t-4 border-t-[#C87D55] bg-white/90 p-6 shadow-card`
+                    : isFloral
+                      ? `relative overflow-hidden rounded-[2.25rem] border border-[#D98DA2]/25 bg-white/90 p-6 shadow-soft`
+                      : `relative overflow-hidden rounded-[2rem] border p-6 shadow-card ${theme.cardBg}`;
 
-  const buttonRadiusClass = isEditorial
-    ? "rounded-none uppercase tracking-[0.14em]"
-    : isRoyal || isJavanese
-      ? "rounded-lg"
-      : "rounded-full";
+  const buttonRadiusClass =
+    isEditorial || isNewspaper
+      ? "rounded-none uppercase tracking-[0.14em]"
+      : isRoyal || isJavanese || isCinema
+        ? "rounded-xl"
+        : "rounded-full";
 
-  const coupleTitleClass = isEditorial
-    ? `font-display font-medium tracking-tight leading-[1.12] ${isEmbedded ? "text-3xl" : "text-4xl sm:text-5xl"}`
-    : isRoyal
-      ? `font-display font-semibold tracking-wide leading-[1.18] ${isEmbedded ? "text-3xl" : "text-4xl sm:text-5xl"}`
-      : `font-script leading-[1.22] ${isEmbedded ? "text-4xl" : "text-5xl sm:text-6xl"}`;
+  const coupleTitleClass =
+    isNewspaper
+      ? `font-display font-black uppercase tracking-tight leading-[1.06] ${isEmbedded ? "text-3xl" : "text-4xl sm:text-5xl"}`
+      : isEditorial || isCinema || isMatcha
+        ? `font-display font-bold tracking-tight leading-[1.12] ${isEmbedded ? "text-3xl" : "text-4xl sm:text-5xl"}`
+        : isRoyal
+          ? `font-display font-semibold tracking-wide leading-[1.18] ${isEmbedded ? "text-3xl" : "text-4xl sm:text-5xl"}`
+          : `font-script leading-[1.22] ${isEmbedded ? "text-4xl" : "text-5xl sm:text-6xl"}`;
 
   const renderSectionOrnaments = () => {
+    if (isAura) return <AuraMeshBackdrop className="opacity-55" />;
+    if (isCinema) {
+      return (
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute top-0 inset-x-0 h-1 bg-gradient-to-r from-[#4F6BF6] via-[#F43F5E] to-[#4F6BF6] opacity-75"
+        />
+      );
+    }
     if (isRoyal) return <RoyalCornerOrnaments />;
     if (isFloral) {
       return (
@@ -692,6 +720,7 @@ export function InvitationRenderer({
               )}
 
               {/* Ornamen Cover Khusus Per Tema */}
+              {isAura && <AuraMeshBackdrop className="opacity-65" />}
               {isJavanese && <KawungPatternBackdrop className="opacity-40" />}
               {isRoyal && (
                 <RoyalCornerOrnaments
@@ -727,15 +756,32 @@ export function InvitationRenderer({
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.45 }}
               className={`relative z-10 my-auto w-full max-w-sm ${
-                isEditorial
-                  ? `${isEmbedded ? "space-y-3.5 p-4" : "space-y-5 p-5"} border border-white/25`
-                  : isJavanese
-                    ? `${isEmbedded ? "space-y-3 px-4 py-5" : "space-y-4 px-5 py-7"} rounded-t-[6rem] rounded-b-2xl border-2 border-[#C69C4D]/45 bg-black/20 backdrop-blur-[2px]`
-                    : isEmbedded
-                      ? "space-y-3.5"
-                      : "space-y-5"
+                isNewspaper
+                  ? `${isEmbedded ? "space-y-3.5 p-4" : "space-y-5 p-5"} border-2 border-[#F4F1EA]/40 bg-black/25`
+                  : isCinema
+                    ? `${isEmbedded ? "space-y-3.5 p-4" : "space-y-5 p-5"} rounded-2xl border border-dashed border-white/30 bg-black/30 backdrop-blur-sm`
+                    : isEditorial
+                      ? `${isEmbedded ? "space-y-3.5 p-4" : "space-y-5 p-5"} border border-white/25`
+                      : isJavanese
+                        ? `${isEmbedded ? "space-y-3 px-4 py-5" : "space-y-4 px-5 py-7"} rounded-t-[6rem] rounded-b-2xl border-2 border-[#C69C4D]/45 bg-black/20 backdrop-blur-[2px]`
+                        : isEmbedded
+                          ? "space-y-3.5"
+                          : "space-y-5"
               }`}
             >
+              {/* Masthead Koran Indie */}
+              {isNewspaper && (
+                <NewspaperRuleBanner
+                  edition={`ED. ${eventYear}`}
+                  className="text-[#F4F1EA]/85"
+                />
+              )}
+
+              {/* Barcode Dekoratif Tiket Bioskop */}
+              {isCinema && (
+                <CinemaTicketAccent className="text-white/75 pb-1" />
+              )}
+
               {/* Masthead Editorial */}
               {isEditorial && (
                 <div className="flex items-center justify-between border-b border-white/25 pb-2 text-[9px] font-semibold uppercase tracking-[0.2em] text-[#D4CFC7]">

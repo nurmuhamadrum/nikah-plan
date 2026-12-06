@@ -19,6 +19,10 @@ const saveInvitationSchema = z.object({
   slug: z.string().trim().min(3, "Slug minimal 3 karakter").max(60),
   is_published: z.boolean(),
   theme: z.enum([
+    "NEWSPAPER_ZINE",
+    "AURA_GLASS",
+    "CINEMA_TICKET",
+    "MATCHA_MINIMAL",
     "BOTANICAL_SAGE",
     "WARM_TERRACOTTA",
     "CLASSIC_GOLD",

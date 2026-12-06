@@ -5,6 +5,7 @@ import { useQueryClient } from "@tanstack/react-query";
 import { Loader2, Trash2, Upload, FileCheck2, X } from "lucide-react";
 import type { BudgetItem, FundingSource, ItemPayment } from "@/types/database";
 import { formatIDR } from "@/lib/utils";
+import { isDemoWorkspace } from "@/lib/demo-workspace";
 import { createClient } from "@/lib/supabase/client";
 import {
   compressReceiptFile,
@@ -307,6 +308,7 @@ export function PaymentDialog({
 
     try {
       if (
+        !isDemoWorkspace(workspaceId) &&
         payment.receipt_url &&
         (typeof navigator === "undefined" || navigator.onLine)
       ) {

@@ -277,3 +277,69 @@ export function BohoSunDivider({ className }: { className?: string }) {
     </svg>
   );
 }
+
+/**
+ * Gradien aura mesh pastel untuk tema anak muda AURA_GLASS.
+ */
+export function AuraMeshBackdrop({ className }: { className?: string }) {
+  return (
+    <div
+      aria-hidden="true"
+      className={cn(
+        "pointer-events-none absolute inset-0 overflow-hidden",
+        className
+      )}
+    >
+      <div className="absolute -top-16 -left-12 h-48 w-48 rounded-full bg-[#A5B4FC]/45 blur-3xl" />
+      <div className="absolute top-1/3 -right-12 h-48 w-48 rounded-full bg-[#F9A8D4]/40 blur-3xl" />
+      <div className="absolute -bottom-16 left-1/4 h-44 w-44 rounded-full bg-[#93C5FD]/35 blur-3xl" />
+    </div>
+  );
+}
+
+/**
+ * Garis perforasi tiket + barcode dekoratif untuk tema CINEMA_TICKET.
+ */
+export function CinemaTicketAccent({ className }: { className?: string }) {
+  return (
+    <div
+      aria-hidden="true"
+      className={cn(
+        "pointer-events-none flex items-center justify-center gap-1 opacity-45",
+        className
+      )}
+    >
+      {[3, 1, 2, 1, 4, 2, 1, 3, 2, 1, 2, 4, 1, 2, 3, 1, 2].map((w, idx) => (
+        <span
+          key={idx}
+          style={{ width: `${w * 2}px` }}
+          className="h-6 bg-current rounded-[1px]"
+        />
+      ))}
+    </div>
+  );
+}
+
+/**
+ * Tekstur titik kertas newsprint halus untuk tema NEWSPAPER_ZINE.
+ */
+export function NewspaperRuleBanner({
+  edition,
+  className,
+}: {
+  edition: string;
+  className?: string;
+}) {
+  return (
+    <div
+      className={cn(
+        "border-y-2 border-current py-1.5 text-[9px] font-bold uppercase tracking-[0.22em] flex items-center justify-between gap-2",
+        className
+      )}
+    >
+      <span>SPECIAL ISSUE</span>
+      <span>•</span>
+      <span>{edition}</span>
+    </div>
+  );
+}

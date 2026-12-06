@@ -54,13 +54,15 @@ export async function updateSessionAndGuard(request: NextRequest) {
 
   const { pathname, search } = request.nextUrl;
 
-  // 1. Webhook, cron, callback auth, reset password, claim-account, dan halaman legal tidak perlu dialihkan middleware
+  // 1. Webhook, cron, callback auth, reset password, claim-account, demo gratis, dan halaman legal tidak perlu dialihkan middleware
   if (
     pathname.startsWith("/api/webhooks") ||
     pathname.startsWith("/api/cron") ||
     pathname.startsWith("/auth/") ||
     pathname === "/claim-account" ||
     pathname.startsWith("/claim-account/") ||
+    pathname === "/demo" ||
+    pathname.startsWith("/demo/") ||
     pathname === "/reset-password" ||
     pathname === "/terms" ||
     pathname === "/privacy"
@@ -68,13 +70,17 @@ export async function updateSessionAndGuard(request: NextRequest) {
     return supabaseResponse;
   }
 
-  // 1b. Halaman Admin memerlukan autentikasi (verifikasi role is_admin dilakukan di server /admin)
+  // 1b. Halaman Admin memerlukan autentikasi via /admin/login (verifikasi role is_admin dilakukan di server /admin)
+  if (pathname === "/admin/login") {
+    return supabaseResponse;
+  }
+
   if (pathname === "/admin" || pathname.startsWith("/admin/")) {
     if (!user) {
-      const loginUrl = request.nextUrl.clone();
-      loginUrl.pathname = "/login";
-      loginUrl.searchParams.set("next", `${pathname}${search}`);
-      return NextResponse.redirect(loginUrl);
+      const adminLoginUrl = request.nextUrl.clone();
+      adminLoginUrl.pathname = "/admin/login";
+      adminLoginUrl.search = "";
+      return NextResponse.redirect(adminLoginUrl);
     }
     return supabaseResponse;
   }
