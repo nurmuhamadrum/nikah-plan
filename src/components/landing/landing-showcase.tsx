@@ -4,12 +4,11 @@ import {
   Check,
   Gift,
   Mail,
-  Sparkles,
   Wallet,
   X,
 } from "lucide-react";
-import { INVITATION_THEME_LIST } from "@/lib/invitation-themes";
 import { formatIDR } from "@/lib/utils";
+import { InvitationThemeShowcase } from "@/components/landing/invitation-theme-showcase";
 
 const CORE_PILLARS = [
   {
@@ -39,84 +38,8 @@ export function LandingShowcase({
 }) {
   return (
     <div className="space-y-14 sm:space-y-20 px-4 py-10 sm:py-14">
-      {/* 1. Etalase 12 Tema Undangan Anak Muda (Klik langsung coba di Demo) */}
-      <section id="tema" className="scroll-mt-20 mx-auto max-w-5xl space-y-6">
-        <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
-          <div className="space-y-1.5">
-            <span className="inline-flex items-center gap-1.5 rounded-full bg-[#4F6BF6]/10 px-3 py-1 text-[11px] font-bold text-[#4F6BF6]">
-              <Sparkles className="h-3.5 w-3.5" />
-              12 Desain Siap Pakai (Termasuk 4 Tema Anak Muda Baru)
-            </span>
-            <h2 className="font-display text-2xl sm:text-3xl font-bold tracking-tight text-[#141618]">
-              Pilih Tema Undangan Digital Favorit Kalian
-            </h2>
-            <p className="text-xs sm:text-sm text-[#5F6978]">
-              Klik tema mana saja di bawah ini untuk langsung mencobanya gratis di Studio Undangan.
-            </p>
-          </div>
-          <Link
-            href="/demo/undangan"
-            className="inline-flex items-center gap-1.5 text-xs font-bold text-[#4F6BF6] hover:underline shrink-0"
-          >
-            Buka Studio Undangan Demo
-            <ArrowUpRight className="h-3.5 w-3.5" />
-          </Link>
-        </div>
-
-        <p className="sm:hidden text-[11px] font-medium text-[#727B88]">
-          Geser ke samping untuk lihat semua 12 tema &rarr;
-        </p>
-
-        <div className="flex overflow-x-auto snap-x snap-mandatory no-scrollbar gap-3 -mx-4 px-4 pb-2 sm:mx-0 sm:px-0 sm:pb-0 sm:grid sm:grid-cols-3 lg:grid-cols-4">
-          {INVITATION_THEME_LIST.map((theme) => (
-            <Link
-              key={theme.id}
-              href={`/demo/undangan?theme=${theme.id}`}
-              data-track-btn={`cta_theme_${theme.id.toLowerCase()}`}
-              data-track-section="tema_undangan"
-              data-track-label={`Tema: ${theme.name}`}
-              className="group relative flex w-[168px] shrink-0 snap-start sm:w-auto flex-col justify-between rounded-2xl border border-black/[0.06] bg-white p-3.5 shadow-sm transition-all hover:border-[#4F6BF6]/40 hover:-translate-y-0.5 hover:shadow-card"
-            >
-              <div>
-                {/* Mini Theme Preview Swatch Bar */}
-                <div
-                  className="relative mb-3 h-16 w-full overflow-hidden rounded-xl border border-black/[0.06] flex items-end justify-between p-2.5"
-                  style={{
-                    background: `linear-gradient(135deg, ${theme.swatches[0]} 0%, ${theme.swatches[1]} 75%, ${theme.swatches[2]} 100%)`,
-                  }}
-                >
-                  {theme.isNew && (
-                    <span className="rounded-full bg-[#4F6BF6] px-2 py-0.5 text-[9px] font-bold uppercase tracking-wider text-white shadow-sm">
-                      Baru
-                    </span>
-                  )}
-                  <div className="ml-auto flex -space-x-1">
-                    {theme.swatches.map((hex) => (
-                      <span
-                        key={hex}
-                        className="h-4 w-4 rounded-full border border-white shadow-sm"
-                        style={{ backgroundColor: hex }}
-                      />
-                    ))}
-                  </div>
-                </div>
-
-                <p className="font-display text-sm font-bold text-[#141618] group-hover:text-[#4F6BF6] transition-colors truncate">
-                  {theme.name}
-                </p>
-                <p className="text-[11px] font-medium text-[#5F6978] mt-0.5">
-                  {theme.styleLabel}
-                </p>
-              </div>
-
-              <span className="mt-3 inline-flex items-center gap-1 text-[11px] font-semibold text-[#4F6BF6]">
-                Coba tema ini
-                <ArrowUpRight className="h-3 w-3 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
-              </span>
-            </Link>
-          ))}
-        </div>
-      </section>
+      {/* 1. Etalase 12 Tema Undangan Anak Muda (Interactive Showcase Desktop & Mini-Cover Carousel Mobile) */}
+      <InvitationThemeShowcase />
 
       {/* 2. 3 Fitur Inti + Perbandingan Hemat (Beli Terpisah vs NikahPlan) */}
       <section id="fitur" className="scroll-mt-20 mx-auto max-w-5xl space-y-8">
