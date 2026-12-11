@@ -223,6 +223,55 @@
   }
 }
 
+@keyframes hero-glow-breathe {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0) scale(1);
+    opacity: 0.72;
+  }
+  50% {
+    transform: translate3d(0, -10px, 0) scale(1.06);
+    opacity: 1;
+  }
+}
+
+@keyframes hero-petal-drift {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0) rotate(var(--petal-rot, 0deg));
+    opacity: 0.55;
+  }
+  50% {
+    transform: translate3d(var(--petal-x, 10px), -16px, 0)
+      rotate(calc(var(--petal-rot, 0deg) + 14deg));
+    opacity: 0.92;
+  }
+}
+
+@keyframes hero-sparkle-twinkle {
+  0%,
+  100% {
+    transform: scale(0.8);
+    opacity: 0.25;
+  }
+  50% {
+    transform: scale(1.2);
+    opacity: 0.9;
+  }
+}
+
+.animate-hero-glow {
+  animation: hero-glow-breathe 9s ease-in-out infinite;
+}
+
+.animate-hero-petal {
+  animation: hero-petal-drift 8s ease-in-out infinite;
+}
+
+.animate-hero-sparkle {
+  animation: hero-sparkle-twinkle 4.5s ease-in-out infinite;
+}
+
 @media (prefers-reduced-motion: reduce) {
   *,
   *::before,
