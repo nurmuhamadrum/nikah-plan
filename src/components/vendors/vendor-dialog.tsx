@@ -304,14 +304,14 @@ export function VendorDialog({
         </DialogHeader>
 
         {/* Tab Switcher: Detail Pos vs Kandidat Vendor */}
-        <div className="grid grid-cols-2 gap-1 rounded-full bg-[#F4F5F7] p-1 border border-black/[0.06]">
+        <div className="grid grid-cols-2 gap-1 rounded-full bg-[#f0f3ff] p-1 border border-black/[0.06]">
           <button
             type="button"
             onClick={() => setActiveTab("detail")}
             className={`rounded-full py-1.5 text-xs font-semibold transition-colors ${
               activeTab === "detail"
                 ? "bg-midnight-btn text-white shadow-sm"
-                : "text-[#5F6978] hover:text-[#141618]"
+                : "text-[#535768] hover:text-[#323338]"
             }`}
           >
             Detail Pos &amp; Deal
@@ -322,7 +322,7 @@ export function VendorDialog({
             className={`inline-flex items-center justify-center gap-1.5 rounded-full py-1.5 text-xs font-semibold transition-colors ${
               activeTab === "candidates"
                 ? "bg-midnight-btn text-white shadow-sm"
-                : "text-[#5F6978] hover:text-[#141618]"
+                : "text-[#535768] hover:text-[#323338]"
             }`}
           >
             <Scale className="h-3.5 w-3.5" />
@@ -428,8 +428,8 @@ export function VendorDialog({
           ) : (
             /* TAB KANDIDAT VENDOR PEMBANDING */
             <div className="space-y-4">
-              <div className="rounded-2xl border border-black/[0.06] bg-[#F4F5F7] p-3.5 space-y-2.5">
-                <p className="text-xs font-bold text-[#141618]">
+              <div className="rounded-2xl border border-black/[0.06] bg-[#f0f3ff] p-3.5 space-y-2.5">
+                <p className="text-xs font-bold text-[#323338]">
                   Tambah Kandidat untuk Dibandingkan
                 </p>
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
@@ -475,7 +475,7 @@ export function VendorDialog({
               </div>
 
               {candidates.length === 0 ? (
-                <p className="rounded-2xl border border-dashed border-black/10 py-6 text-center text-xs text-[#5F6978]">
+                <p className="rounded-2xl border border-dashed border-black/10 py-6 text-center text-xs text-[#535768]">
                   Belum ada kandidat pembanding. Tambahkan 2–3 vendor untuk
                   membandingkan harga &amp; bonus sebelum deal!
                 </p>
@@ -495,7 +495,7 @@ export function VendorDialog({
                         <div className="flex items-start justify-between gap-2">
                           <div>
                             <div className="flex flex-wrap items-center gap-1.5">
-                              <p className="text-xs font-bold text-[#141618]">
+                              <p className="text-xs font-bold text-[#323338]">
                                 {cand.name}
                               </p>
                               {isCheapest && (
@@ -505,7 +505,7 @@ export function VendorDialog({
                                 </span>
                               )}
                             </div>
-                            <p className="font-display text-sm font-bold text-[#4F6BF6] tabular-nums mt-0.5">
+                            <p className="font-display text-sm font-bold text-[#6161ff] tabular-nums mt-0.5">
                               {formatIDR(Number(cand.price) || 0)}
                             </p>
                           </div>
@@ -524,7 +524,7 @@ export function VendorDialog({
                         </div>
 
                         {(cand.bonus || cand.contact) && (
-                          <div className="text-[11px] text-[#5F6978] space-y-0.5">
+                          <div className="text-[11px] text-[#535768] space-y-0.5">
                             {cand.bonus && <p>Keunggulan: {cand.bonus}</p>}
                             {cand.contact && <p>Kontak: {cand.contact}</p>}
                           </div>
@@ -544,7 +544,7 @@ export function VendorDialog({
                   })}
                 </div>
               )}
-              <p className="text-[11px] text-[#5F6978]">
+              <p className="text-[11px] text-[#535768]">
                 Catatan: Klik <strong>Simpan Vendor</strong> di bawah untuk
                 menyimpan daftar kandidat Anda ke workspace.
               </p>

@@ -26,7 +26,7 @@ export default async function TermsPage() {
   );
 
   return (
-    <div className="min-h-[100dvh] bg-[#F4F5F7] text-[#141618]">
+    <div className="min-h-[100dvh] bg-[#f0f3ff] text-[#323338]">
       <div className="pointer-events-none fixed inset-x-0 top-0 h-72 bg-gradient-to-b from-[#E5EAF8]/80 to-transparent" />
 
       <header className="sticky top-0 z-30 border-b border-black/[0.06] bg-white/90 backdrop-blur-md pt-[env(safe-area-inset-top)]">
@@ -42,7 +42,7 @@ export default async function TermsPage() {
           <div className="flex items-center gap-2 sm:gap-3 shrink-0">
             <Link
               href="/privacy"
-              className="whitespace-nowrap text-xs font-semibold text-[#5F6978] hover:text-[#141618] transition-colors"
+              className="whitespace-nowrap text-xs font-semibold text-[#535768] hover:text-[#323338] transition-colors"
             >
               <span className="sm:hidden">Privasi</span>
               <span className="hidden sm:inline">Kebijakan Privasi</span>
@@ -61,7 +61,7 @@ export default async function TermsPage() {
       <main className="relative z-10 mx-auto max-w-4xl px-4 py-10 sm:py-14 space-y-8">
         <div className="rounded-3xl bg-midnight-luxury p-7 sm:p-10 text-white shadow-card">
           <div className="inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/10 px-3 py-1 text-[11px] font-semibold tracking-wide text-white/90 mb-4">
-            <FileText className="h-3.5 w-3.5 text-[#E09F3E]" />
+            <FileText className="h-3.5 w-3.5 text-[#dbdbff]" />
             Dokumen Resmi Layanan
           </div>
           <h1 className="font-display text-2xl sm:text-4xl font-bold tracking-tight">
@@ -79,7 +79,7 @@ export default async function TermsPage() {
 
         <article className="rounded-3xl border border-black/[0.06] bg-white p-6 sm:p-9 shadow-card space-y-7 text-sm leading-relaxed text-[#3B4351]">
           <section className="space-y-2">
-            <h2 className="font-display text-lg font-bold text-[#141618]">
+            <h2 className="font-display text-lg font-bold text-[#323338]">
               1. Ruang Lingkup Layanan Couple Pass
             </h2>
             <p>
@@ -109,7 +109,7 @@ export default async function TermsPage() {
           </section>
 
           <section className="space-y-2">
-            <h2 className="font-display text-lg font-bold text-[#141618]">
+            <h2 className="font-display text-lg font-bold text-[#323338]">
               2. Akun, Keamanan &amp; Kolaborasi Pasangan
             </h2>
             <p>
@@ -121,7 +121,7 @@ export default async function TermsPage() {
           </section>
 
           <section className="space-y-2">
-            <h2 className="font-display text-lg font-bold text-[#141618]">
+            <h2 className="font-display text-lg font-bold text-[#323338]">
               3. Pembayaran, Promo &amp; Upgrade Paket
             </h2>
             <ul className="list-disc pl-5 space-y-1.5">
@@ -147,7 +147,7 @@ export default async function TermsPage() {
           </section>
 
           <section className="space-y-2">
-            <h2 className="font-display text-lg font-bold text-[#141618]">
+            <h2 className="font-display text-lg font-bold text-[#323338]">
               4. Kebijakan Pengembalian Dana (Refund Policy)
             </h2>
             <p>
@@ -180,7 +180,7 @@ export default async function TermsPage() {
           </section>
 
           <section className="space-y-2">
-            <h2 className="font-display text-lg font-bold text-[#141618]">
+            <h2 className="font-display text-lg font-bold text-[#323338]">
               5. Konten Pengguna &amp; Undangan Publik
             </h2>
             <p>
@@ -193,7 +193,7 @@ export default async function TermsPage() {
           </section>
 
           <section className="space-y-2">
-            <h2 className="font-display text-lg font-bold text-[#141618]">
+            <h2 className="font-display text-lg font-bold text-[#323338]">
               6. Ketersediaan Layanan &amp; Mode Offline
             </h2>
             <p>
@@ -205,12 +205,12 @@ export default async function TermsPage() {
             </p>
           </section>
 
-          <section className="rounded-2xl border border-[#4F6BF6]/20 bg-[#F4F5F7] p-5 space-y-3">
-            <div className="flex items-center gap-2 text-sm font-bold text-[#141618]">
-              <ShieldCheck className="h-4 w-4 text-[#4F6BF6]" />
+          <section className="rounded-2xl border border-[#6161ff]/20 bg-[#f0f3ff] p-5 space-y-3">
+            <div className="flex items-center gap-2 text-sm font-bold text-[#323338]">
+              <ShieldCheck className="h-4 w-4 text-[#6161ff]" />
               Hubungi Customer Service NikahPlan
             </div>
-            <p className="text-xs text-[#5F6978]">
+            <p className="text-xs text-[#535768]">
               Jam operasional: <strong>{supportContact.operationalHours}</strong> &bull;{" "}
               {supportContact.responseEstimate}
             </p>
@@ -221,7 +221,7 @@ export default async function TermsPage() {
                 rel="noopener noreferrer"
                 className="inline-flex items-center gap-1.5 rounded-full bg-midnight-btn px-4 py-2 text-xs font-semibold text-white hover:opacity-90 transition-opacity"
               >
-                <MessageCircle className="h-3.5 w-3.5 text-[#E09F3E]" />
+                <MessageCircle className="h-3.5 w-3.5 text-[#dbdbff]" />
                 WhatsApp Customer Service
               </a>
             </div>

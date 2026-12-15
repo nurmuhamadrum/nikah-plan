@@ -474,17 +474,17 @@ export function CheckoutClient({
           </div>
 
           <div className="text-center max-w-xl mx-auto mb-8 space-y-2">
-            <p className="font-script text-3xl text-[#4F6BF6] leading-none">
+            <p className="font-script text-3xl text-[#6161ff] leading-none">
               {isUpgrade
                 ? "Lengkapi Perjalanan Berdua"
                 : "Investasi Kecil untuk Hari Terindah"}
             </p>
-            <h1 className="font-display text-3xl sm:text-4xl font-bold tracking-tight text-[#141618]">
+            <h1 className="font-display text-3xl sm:text-4xl font-bold tracking-tight text-[#323338]">
               {isUpgrade
                 ? "Buka Modul Honeymoon & Undangan"
                 : "Aktifkan Workspace Pernikahanmu"}
             </h1>
-            <p className="text-sm text-[#5F6978] leading-relaxed">
+            <p className="text-sm text-[#535768] leading-relaxed">
               {isUpgrade
                 ? "Cukup bayar selisih paket untuk langsung membuka Dompet Honeymoon multi-mata uang, Angpao Bridge, dan Undangan Pernikahan Online."
                 : "Sekali bayar untuk seumur hidup. Setelah pembayaran terverifikasi, workspace bersama langsung aktif dan Anda bisa mengundang pasangan gratis."}
@@ -508,9 +508,9 @@ export function CheckoutClient({
                     type="button"
                     aria-pressed={isSelected}
                     onClick={() => handlePlanChange(key)}
-                    className={`relative overflow-hidden w-full text-left rounded-[2rem] border p-6 sm:p-7 transition-all duration-300 ${isSelected
-                      ? "border-[#E09F3E]/35 bg-midnight-luxury text-white shadow-lift"
-                      : "border-black/[0.07] bg-white text-[#141618] shadow-[0_2px_16px_rgba(0,0,0,0.03)] hover:border-black/20 hover:-translate-y-0.5"
+                    className={`relative overflow-hidden w-full text-left rounded-[24px] border p-6 sm:p-7 transition-all ${isSelected
+                      ? "border-[#6161ff] bg-[#323338] text-white shadow-elevated"
+                      : "border-[#dddfeb] bg-white text-[#323338] hover:border-[#6161ff]/60"
                       }`}
                   >
                     {/* Ornamen botani monoline halus pada kartu terpilih */}
@@ -551,8 +551,8 @@ export function CheckoutClient({
                         <div className="flex items-start gap-3">
                           <span
                             className={`mt-1 flex h-5 w-5 shrink-0 items-center justify-center rounded-full border transition-colors ${isSelected
-                              ? "border-[#E09F3E] bg-[#E09F3E] text-[#141618]"
-                              : "border-black/20 bg-white"
+                              ? "border-[#6161ff] bg-[#6161ff] text-white"
+                              : "border-[#dddfeb] bg-white"
                               }`}
                           >
                             {isSelected && <Check className="h-3 w-3 stroke-[3]" />}
@@ -566,7 +566,7 @@ export function CheckoutClient({
                               </span>
                             </div>
                             <p
-                              className={`mt-1 text-xs leading-relaxed ${isSelected ? "text-white/70" : "text-[#5F6978]"
+                              className={`mt-1 text-xs leading-relaxed ${isSelected ? "text-white/70" : "text-[#535768]"
                                 }`}
                             >
                               {item.tagline}
@@ -577,9 +577,9 @@ export function CheckoutClient({
                         <div className="flex flex-col items-end gap-1.5 shrink-0">
                           {item.badge && (
                             <span
-                              className={`rounded-full px-2.5 py-0.5 text-[10px] font-semibold uppercase tracking-wider ${isSelected
-                                ? "bg-white/15 text-[#E09F3E]"
-                                : "bg-[#F4F5F7] text-[#141618]"
+                              className={`rounded-full px-3 py-0.5 text-[10.5px] font-semibold ${isSelected
+                                ? "bg-[#dbdbff] text-[#323338]"
+                                : "bg-[#edf1fc] text-[#323338]"
                                 }`}
                             >
                               {item.badge}
@@ -613,7 +613,7 @@ export function CheckoutClient({
                           )}
                         </div>
                         <span
-                          className={`text-[11px] font-medium ${isSelected ? "text-white/65" : "text-[#5F6978]"
+                          className={`text-[11px] font-medium ${isSelected ? "text-white/65" : "text-[#535768]"
                             }`}
                         >
                           {isUpgrade
@@ -640,7 +640,7 @@ export function CheckoutClient({
                               <Check
                                 className={`h-3.5 w-3.5 shrink-0 mt-0.5 ${isSelected
                                   ? "text-emerald-400"
-                                  : "text-[#4F6BF6]"
+                                  : "text-[#6161ff]"
                                   }`}
                               />
                             ) : (
@@ -661,14 +661,14 @@ export function CheckoutClient({
               })}
 
               {!isUpgrade && (
-                <div className="rounded-2xl border border-black/[0.06] bg-white p-4 text-xs text-[#5F6978] leading-relaxed shadow-sm">
-                  <p className="font-semibold text-[#141618] mb-1">
+                <div className="rounded-2xl border border-black/[0.06] bg-white p-4 text-xs text-[#535768] leading-relaxed shadow-sm">
+                  <p className="font-semibold text-[#323338] mb-1">
                     Pasanganmu sudah membeli paket NikahPlan?
                   </p>
                   <p>
                     Anda tidak perlu membayar ulang! Minta pasangan Anda
                     mengirimkan tautan undangan (
-                    <span className="font-mono text-[#141618]">/join/KODE</span>
+                    <span className="font-mono text-[#323338]">/join/KODE</span>
                     ) dari halaman Onboarding atau Profil, lalu klik tautan
                     tersebut untuk langsung bergabung gratis.
                   </p>
@@ -679,10 +679,10 @@ export function CheckoutClient({
             {/* Order Summary & Midtrans Pay Button */}
             <Card className="lg:col-span-5 rounded-[2rem] border border-black/[0.06] bg-white shadow-card sticky top-6">
               <CardHeader className="pb-4">
-                <CardTitle className="font-display text-xl text-[#141618]">
+                <CardTitle className="font-display text-xl text-[#323338]">
                   Ringkasan Pembayaran
                 </CardTitle>
-                <CardDescription className="text-[#5F6978]">
+                <CardDescription className="text-[#535768]">
                   Aktivasi otomatis via Midtrans Snap
                 </CardDescription>
               </CardHeader>
@@ -695,9 +695,9 @@ export function CheckoutClient({
                       <div className="space-y-1.5">
                         <label
                           htmlFor="guest-name"
-                          className="text-xs font-semibold text-[#141618] inline-flex items-center gap-1.5"
+                          className="text-xs font-semibold text-[#323338] inline-flex items-center gap-1.5"
                         >
-                          <User className="h-3.5 w-3.5 text-[#4F6BF6]" />
+                          <User className="h-3.5 w-3.5 text-[#6161ff]" />
                           Nama Panggilan
                         </label>
                         <Input
@@ -712,9 +712,9 @@ export function CheckoutClient({
                       <div className="space-y-1.5">
                         <label
                           htmlFor="guest-email"
-                          className="text-xs font-semibold text-[#141618] inline-flex items-center gap-1.5"
+                          className="text-xs font-semibold text-[#323338] inline-flex items-center gap-1.5"
                         >
-                          <Mail className="h-3.5 w-3.5 text-[#4F6BF6]" />
+                          <Mail className="h-3.5 w-3.5 text-[#6161ff]" />
                           Alamat Email Aktif
                         </label>
                         <Input
@@ -726,16 +726,16 @@ export function CheckoutClient({
                           autoComplete="email"
                           className="h-10 text-sm"
                         />
-                        <p className="text-[11px] text-[#5F6978] leading-snug">
+                        <p className="text-[11px] text-[#535768] leading-snug">
                           Akses masuk &amp; bukti bayar akan dikirim ke email ini.
                         </p>
                       </div>
                       <div className="space-y-1.5">
                         <label
                           htmlFor="guest-whatsapp"
-                          className="text-xs font-semibold text-[#141618] inline-flex items-center gap-1.5"
+                          className="text-xs font-semibold text-[#323338] inline-flex items-center gap-1.5"
                         >
-                          <Phone className="h-3.5 w-3.5 text-[#4F6BF6]" />
+                          <Phone className="h-3.5 w-3.5 text-[#6161ff]" />
                           Nomor WhatsApp
                         </label>
                         <Input
@@ -748,7 +748,7 @@ export function CheckoutClient({
                           autoComplete="tel"
                           className="h-10 text-sm"
                         />
-                        <p className="text-[11px] text-[#5F6978] leading-snug">
+                        <p className="text-[11px] text-[#535768] leading-snug">
                           Untuk kirim link akses otomatis &amp; kode pasangan via WA.
                         </p>
                       </div>
@@ -764,9 +764,9 @@ export function CheckoutClient({
                     <div className="space-y-2">
                       <label
                         htmlFor="promo-code"
-                        className="text-xs font-semibold text-[#141618] inline-flex items-center gap-1.5"
+                        className="text-xs font-semibold text-[#323338] inline-flex items-center gap-1.5"
                       >
-                        <Tag className="h-3.5 w-3.5 text-[#4F6BF6]" />
+                        <Tag className="h-3.5 w-3.5 text-[#6161ff]" />
                         Kode Promo (Opsional)
                       </label>
                       <div className="flex gap-2">
@@ -812,11 +812,11 @@ export function CheckoutClient({
 
                 {/* Price Breakdown */}
                 <div className="space-y-2 text-sm">
-                  <div className="flex justify-between text-[#5F6978]">
+                  <div className="flex justify-between text-[#535768]">
                     <span>
                       {isUpgrade ? "Selisih Upgrade Complete" : planDef.name}
                     </span>
-                    <span className="font-semibold text-[#141618] tabular-nums">
+                    <span className="font-semibold text-[#323338] tabular-nums">
                       {formatIDR(basePrice)}
                     </span>
                   </div>
@@ -830,10 +830,10 @@ export function CheckoutClient({
                   )}
                   <Separator />
                   <div className="flex justify-between items-baseline pt-1">
-                    <span className="font-semibold text-[#141618]">
+                    <span className="font-semibold text-[#323338]">
                       Total Bayar
                     </span>
-                    <span className="font-display text-2xl font-bold text-[#141618] tabular-nums">
+                    <span className="font-display text-2xl font-bold text-[#323338] tabular-nums">
                       {formatIDR(finalAmount)}
                     </span>
                   </div>
@@ -945,7 +945,7 @@ export function CheckoutClient({
                       rel="noopener noreferrer"
                       data-track-btn="cta_checkout_wa_cs"
                       data-track-section="checkout"
-                      className="inline-flex items-center gap-1.5 text-[11.5px] font-semibold text-[#4F6BF6] hover:underline"
+                      className="inline-flex items-center gap-1.5 text-[11.5px] font-semibold text-[#6161ff] hover:underline"
                     >
                       Ada pertanyaan sebelum bayar? Chat Admin via WhatsApp
                     </a>

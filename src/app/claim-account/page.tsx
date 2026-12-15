@@ -49,11 +49,11 @@ export default async function ClaimAccountPage({
             <div className="mx-auto flex h-12 w-12 items-center justify-center rounded-2xl bg-amber-50 text-amber-600">
               <AlertCircle className="h-6 w-6" />
             </div>
-            <CardTitle className="font-display text-xl text-[#141618]">
+            <CardTitle className="font-display text-xl text-[#323338]">
               Tautan Aktivasi Tidak Valid
             </CardTitle>
           </CardHeader>
-          <CardContent className="space-y-4 text-center text-sm text-[#5F6978]">
+          <CardContent className="space-y-4 text-center text-sm text-[#535768]">
             <p>
               Tautan aktivasi ini tidak ditemukan atau pembayaran Anda belum terverifikasi. Jika Anda sudah membayar, silakan masuk menggunakan email yang dipakai saat checkout — paket Anda sudah aktif otomatis.
             </p>
@@ -137,14 +137,14 @@ export default async function ClaimAccountPage({
             <div className="mx-auto flex h-12 w-12 items-center justify-center rounded-2xl bg-emerald-50 text-emerald-600">
               <CheckCircle2 className="h-6 w-6" />
             </div>
-            <CardTitle className="font-display text-xl text-[#141618]">
+            <CardTitle className="font-display text-xl text-[#323338]">
               Akun &amp; Paket Sudah Aktif
             </CardTitle>
           </CardHeader>
-          <CardContent className="space-y-4 text-center text-sm text-[#5F6978]">
+          <CardContent className="space-y-4 text-center text-sm text-[#535768]">
             <p>
               Akun untuk transaksi{" "}
-              <span className="font-mono font-semibold text-[#141618]">
+              <span className="font-mono font-semibold text-[#323338]">
                 {subscription.order_id}
               </span>{" "}
               sudah diaktifkan. Silakan masuk untuk mengakses workspace pernikahan Anda.

@@ -297,8 +297,8 @@ export function AngpaoClient({ initialBundle }: AngpaoClientProps) {
         </Button>
       </div>
 
-      {/* Hero Summary Card (Sleek Charcoal) */}
-      <Card className="relative overflow-hidden rounded-3xl border-0 bg-midnight-luxury text-white shadow-lift">
+      {/* Hero Summary Card (monday.com feature-card-ink #323338) */}
+      <Card className="relative overflow-hidden rounded-[24px] border-0 bg-[#323338] text-white shadow-elevated">
         <CardContent className="relative z-10 p-5 sm:p-6 space-y-5">
           <div className="flex items-start justify-between gap-3">
             <div>

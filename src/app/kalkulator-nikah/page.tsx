@@ -103,7 +103,7 @@ export default function KalkulatorNikahPage() {
           <div className="flex items-center gap-3 text-xs font-semibold">
             <Link
               href="/blog"
-              className="hidden sm:inline text-[#5F6978] hover:text-[#141618]"
+              className="hidden sm:inline text-[#535768] hover:text-[#323338]"
             >
               Blog Panduan
             </Link>
@@ -112,7 +112,7 @@ export default function KalkulatorNikahPage() {
               className="inline-flex items-center gap-1.5 rounded-full bg-midnight-btn px-4 py-2 text-white hover:opacity-90 transition-opacity"
             >
               Simpan Rencana
-              <ArrowUpRight className="h-3.5 w-3.5 text-[#E09F3E]" />
+              <ArrowUpRight className="h-3.5 w-3.5 text-[#fdab3d]" />
             </Link>
           </div>
         </div>
@@ -122,22 +122,22 @@ export default function KalkulatorNikahPage() {
         <div className="space-y-4 text-center max-w-2xl mx-auto">
           <Link
             href="/"
-            className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#5F6978] hover:text-[#141618]"
+            className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#535768] hover:text-[#323338]"
           >
             <ArrowLeft className="h-3.5 w-3.5" />
             Kembali ke Beranda
           </Link>
           <div className="flex justify-center">
-            <span className="inline-flex items-center gap-1.5 rounded-full border border-[#4F6BF6]/20 bg-[#EEF2FF] px-3.5 py-1 text-xs font-semibold text-[#4F6BF6]">
+            <span className="inline-flex items-center gap-1.5 rounded-full border border-[#6161ff]/20 bg-[#f0f3ff] px-3.5 py-1 text-xs font-semibold text-[#6161ff]">
               <Calculator className="h-3.5 w-3.5" />
               Kalkulator Biaya Nikah Gratis &bull; Tanpa Login
             </span>
           </div>
-          <h1 className="font-display text-3xl sm:text-4xl font-extrabold tracking-tight text-[#141618]">
+          <h1 className="font-display text-3xl sm:text-4xl font-extrabold tracking-tight text-[#323338]">
             Hitung Estimasi Biaya Nikah &amp;{" "}
             <span className="text-gradient-warm">Dompet Honeymoon</span>
           </h1>
-          <p className="text-sm sm:text-base text-[#5F6978] leading-relaxed">
+          <p className="text-sm sm:text-base text-[#535768] leading-relaxed">
             Geser total anggaran &amp; jumlah tamu, coba ubah harga katering,
             dan cek biaya tersembunyi (KUA, seragam keluarga, konsumsi panitia)
             agar rencana pernikahan kalian bebas overbudget.
@@ -150,10 +150,10 @@ export default function KalkulatorNikahPage() {
         {/* 3 Benchmark Scenarios */}
         <section className="space-y-4">
           <div className="text-center space-y-1">
-            <h2 className="font-display text-xl sm:text-2xl font-bold text-[#141618]">
+            <h2 className="font-display text-xl sm:text-2xl font-bold text-[#323338]">
               Gambaran Skala Pernikahan di Indonesia
             </h2>
-            <p className="text-xs sm:text-sm text-[#5F6978]">
+            <p className="text-xs sm:text-sm text-[#535768]">
               Referensi cepat sebelum mengunci target anggaran bersama pasangan.
             </p>
           </div>
@@ -163,14 +163,14 @@ export default function KalkulatorNikahPage() {
                 key={sc.title}
                 className="rounded-3xl border border-black/[0.06] bg-white p-5 shadow-card space-y-2"
               >
-                <span className="inline-flex items-center gap-1 rounded-full bg-[#F4F5F7] px-2.5 py-0.5 text-[11px] font-semibold text-[#4F6BF6]">
+                <span className="inline-flex items-center gap-1 rounded-full bg-[#f0f3ff] px-2.5 py-0.5 text-[11px] font-semibold text-[#6161ff]">
                   <Sparkles className="h-3 w-3" />
                   {sc.guests}
                 </span>
-                <h3 className="font-display text-lg font-bold text-[#141618]">
+                <h3 className="font-display text-lg font-bold text-[#323338]">
                   {sc.title}
                 </h3>
-                <p className="text-xs text-[#5F6978] leading-relaxed">
+                <p className="text-xs text-[#535768] leading-relaxed">
                   {sc.highlight}
                 </p>
               </div>
@@ -180,7 +180,7 @@ export default function KalkulatorNikahPage() {
 
         {/* FAQ Section */}
         <section className="rounded-3xl border border-black/[0.06] bg-white p-6 sm:p-8 shadow-card space-y-5">
-          <h2 className="font-display text-xl font-bold text-[#141618]">
+          <h2 className="font-display text-xl font-bold text-[#323338]">
             Pertanyaan Umum Seputar Anggaran Pernikahan
           </h2>
           <div className="space-y-4">
@@ -189,11 +189,11 @@ export default function KalkulatorNikahPage() {
                 key={item.q}
                 className="rounded-2xl border border-black/[0.06] bg-[#FAFAFB] p-4 space-y-1.5"
               >
-                <p className="text-sm font-bold text-[#141618] flex items-start gap-2">
-                  <CheckCircle2 className="h-4 w-4 shrink-0 text-[#4F6BF6] mt-0.5" />
+                <p className="text-sm font-bold text-[#323338] flex items-start gap-2">
+                  <CheckCircle2 className="h-4 w-4 shrink-0 text-[#6161ff] mt-0.5" />
                   <span>{item.q}</span>
                 </p>
-                <p className="text-xs sm:text-sm text-[#5F6978] leading-relaxed pl-6">
+                <p className="text-xs sm:text-sm text-[#535768] leading-relaxed pl-6">
                   {item.a}
                 </p>
               </div>
@@ -217,7 +217,7 @@ export default function KalkulatorNikahPage() {
           <div className="flex flex-col sm:flex-row items-center justify-center gap-3 pt-2">
             <Link
               href="/checkout"
-              className="inline-flex items-center gap-2 rounded-full bg-white px-6 py-3 text-sm font-bold text-[#141618] hover:bg-[#F4F5F7] transition-colors"
+              className="inline-flex items-center gap-2 rounded-full bg-white px-6 py-3 text-sm font-bold text-[#323338] hover:bg-[#f0f3ff] transition-colors"
             >
               Mulai NikahPlan Sekarang
               <ArrowUpRight className="h-4 w-4" />
@@ -232,10 +232,10 @@ export default function KalkulatorNikahPage() {
         </section>
       </main>
 
-      <footer className="border-t border-black/[0.06] bg-white px-4 py-6 text-center text-xs text-[#5F6978]">
+      <footer className="border-t border-black/[0.06] bg-white px-4 py-6 text-center text-xs text-[#535768]">
         <p className="inline-flex items-center gap-1">
           &copy; {new Date().getFullYear()} NikahPlan &middot; Dibuat dengan{" "}
-          <Heart className="h-3 w-3 text-[#E09F3E]" /> untuk pasangan Indonesia
+          <Heart className="h-3 w-3 text-[#6161ff] fill-current" /> untuk pasangan Indonesia
         </p>
       </footer>
     </div>

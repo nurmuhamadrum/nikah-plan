@@ -49,15 +49,15 @@ export function ReferralCard({
   const waHref = `https://wa.me/?text=${encodeURIComponent(waMessage)}`;
 
   return (
-    <Card className="rounded-3xl border border-[#E09F3E]/30 bg-gradient-to-br from-[#FFFBF2] via-white to-[#F7F9FF] shadow-card">
+    <Card className="rounded-[8px] border border-[#dddfeb] bg-[#f0f3ff]">
       <CardHeader className="pb-3">
         <div className="flex flex-wrap items-center justify-between gap-2">
           <CardTitle className="text-base inline-flex items-center gap-2">
-            <Gift className="h-4.5 w-4.5 text-[#E09F3E]" />
+            <Gift className="h-4.5 w-4.5 text-[#6161ff]" />
             Program Referral Pasangan
           </CardTitle>
-          <span className="inline-flex items-center gap-1 rounded-full border border-[#E09F3E]/30 bg-[#FFF5DF] px-2.5 py-0.5 text-[11px] font-semibold text-[#9A6518]">
-            <Sparkles className="h-3 w-3 text-[#E09F3E]" />
+          <span className="inline-flex items-center gap-1 rounded-[4px] bg-[#dbdbff] px-2.5 py-0.5 text-[11px] font-bold text-[#323338]">
+            <Sparkles className="h-3 w-3 text-[#6161ff]" />
             {completedCount} pasangan bergabung
           </span>
         </div>
@@ -69,12 +69,12 @@ export function ReferralCard({
       </CardHeader>
 
       <CardContent className="space-y-3">
-        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 rounded-2xl border border-black/[0.08] bg-white px-3.5 py-2.5">
+        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 rounded-[8px] border border-[#dddfeb] bg-white px-3.5 py-2.5">
           <div className="min-w-0">
-            <p className="text-[10.5px] font-semibold uppercase tracking-wider text-[#5F6978]">
+            <p className="text-[10.5px] font-bold uppercase tracking-wider text-[#535768]">
               Kode Referral Anda
             </p>
-            <p className="font-mono text-base font-extrabold tracking-wider text-[#141618]">
+            <p className="font-mono text-base font-bold tracking-wider text-[#323338]">
               {referralCode}
             </p>
           </div>
@@ -99,7 +99,7 @@ export function ReferralCard({
           </Button>
         </div>
 
-        <div className="rounded-xl border border-black/[0.06] bg-[#F4F5F7] px-3 py-2 font-mono text-[11px] text-[#5F6978] truncate">
+        <div className="rounded-[4px] border border-[#dddfeb] bg-white px-3 py-2 font-mono text-[11px] text-[#535768] truncate">
           {referralUrl}
         </div>
 

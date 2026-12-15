@@ -18,14 +18,14 @@ export function ActivityLogCard({ activities }: ActivityLogCardProps) {
     return (
       <Card className="rounded-3xl border border-black/[0.06] bg-white shadow-card">
         <CardContent className="p-5 flex items-center gap-3">
-          <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-2xl bg-[#F4F5F7] text-[#4F6BF6]">
+          <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-2xl bg-[#f0f3ff] text-[#6161ff]">
             <Activity className="h-4.5 w-4.5" />
           </span>
           <div>
-            <p className="text-sm font-bold text-[#141618]">
+            <p className="text-sm font-bold text-[#323338]">
               Riwayat Perubahan Pasangan
             </p>
-            <p className="text-xs text-[#5F6978]">
+            <p className="text-xs text-[#535768]">
               Setiap perubahan vendor, pelunasan termin, atau setoran tabungan
               dari Anda &amp; pasangan akan otomatis tercatat real-time di sini.
             </p>
@@ -42,14 +42,14 @@ export function ActivityLogCard({ activities }: ActivityLogCardProps) {
       <CardContent className="p-5 space-y-3.5">
         <div className="flex items-center justify-between gap-2">
           <div className="flex items-center gap-2">
-            <span className="flex h-8 w-8 items-center justify-center rounded-xl bg-[#EEF2FF] text-[#4F6BF6]">
+            <span className="flex h-8 w-8 items-center justify-center rounded-xl bg-[#f0f3ff] text-[#6161ff]">
               <Activity className="h-4 w-4" />
             </span>
             <div>
-              <h2 className="font-display text-sm font-bold text-[#141618]">
+              <h2 className="font-display text-sm font-bold text-[#323338]">
                 Riwayat Perubahan Pasangan
               </h2>
-              <p className="text-[11px] text-[#5F6978]">
+              <p className="text-[11px] text-[#535768]">
                 Sinkronisasi real-time antar perangkat
               </p>
             </div>
@@ -59,7 +59,7 @@ export function ActivityLogCard({ activities }: ActivityLogCardProps) {
             <button
               type="button"
               onClick={() => setExpanded((prev) => !prev)}
-              className="inline-flex items-center gap-1 rounded-full bg-[#F4F5F7] px-2.5 py-1 text-[11px] font-semibold text-[#141618] hover:bg-[#E5E9F0] transition-colors"
+              className="inline-flex items-center gap-1 rounded-full bg-[#f0f3ff] px-2.5 py-1 text-[11px] font-semibold text-[#323338] hover:bg-[#E5E9F0] transition-colors"
             >
               {expanded ? (
                 <>
@@ -89,11 +89,11 @@ export function ActivityLogCard({ activities }: ActivityLogCardProps) {
                   {initials || "NP"}
                 </span>
                 <div className="min-w-0 flex-1">
-                  <p className="text-xs text-[#141618] leading-snug">
+                  <p className="text-xs text-[#323338] leading-snug">
                     <strong className="font-bold">{act.actor_name}</strong>{" "}
                     {act.summary}
                   </p>
-                  <p className="text-[10.5px] text-[#5F6978] mt-0.5">
+                  <p className="text-[10.5px] text-[#535768] mt-0.5">
                     {formatRelativeTimeID(act.created_at)}
                   </p>
                 </div>

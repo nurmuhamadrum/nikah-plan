@@ -29,7 +29,7 @@ import { trackEvent } from "@/lib/analytics";
 import { Slider } from "@/components/ui/slider";
 
 const BUDGET_PRESETS = [75000000, 150000000, 250000000, 400000000];
-const BAR_COLORS = ["#141618", "#4F6BF6", "#818CF8", "#E09F3E", "#94A3B8"];
+const BAR_COLORS = ["#323338", "#6161ff", "#fdab3d", "#4b99e6", "#dddfeb"];
 
 interface HiddenCostItem {
   id: string;
@@ -214,7 +214,7 @@ export function InteractiveBudgetPreview() {
       {/* Header Lembar Simulasi + Switcher 2 Tab */}
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-black/[0.06] pb-4">
         <div className="flex items-center gap-2.5">
-          <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-[#EEF2FF] text-[#4F6BF6]">
+          <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-[#f0f3ff] text-[#6161ff]">
             {activeTab === "wedding" ? (
               <Heart className="h-4 w-4" />
             ) : (
@@ -222,12 +222,12 @@ export function InteractiveBudgetPreview() {
             )}
           </span>
           <div>
-            <p className="font-display text-sm sm:text-base font-bold text-[#141618]">
+            <p className="font-display text-sm sm:text-base font-bold text-[#323338]">
               {activeTab === "wedding"
                 ? "Simulasi & Sandbox Anggaran Nikah"
                 : "Simulasi Dompet Bulan Madu"}
             </p>
-            <p className="text-[11px] text-[#5F6978]">
+            <p className="text-[11px] text-[#535768]">
               {activeTab === "wedding"
                 ? "Coba ubah harga vendor, catat DP & cek biaya tanpa login"
                 : "Lihat konversi sisa angpao resepsi jadi uang saku harian honeymoon"}
@@ -236,7 +236,7 @@ export function InteractiveBudgetPreview() {
         </div>
 
         {/* 2-Tab Pill Switcher */}
-        <div className="grid grid-cols-2 sm:inline-flex w-full sm:w-auto rounded-full bg-[#F4F5F7] p-1 border border-black/[0.05]">
+        <div className="grid grid-cols-2 sm:inline-flex w-full sm:w-auto rounded-full bg-[#f0f3ff] p-1 border border-black/[0.05]">
           <button
             type="button"
             onClick={() => {
@@ -245,7 +245,7 @@ export function InteractiveBudgetPreview() {
             }}
             className={`relative flex items-center justify-center rounded-full px-3 py-1.5 text-[11px] font-semibold transition-colors ${activeTab === "wedding"
               ? "text-white"
-              : "text-[#5F6978] hover:text-[#141618]"
+              : "text-[#535768] hover:text-[#323338]"
               }`}
           >
             {activeTab === "wedding" && (
@@ -268,7 +268,7 @@ export function InteractiveBudgetPreview() {
             }}
             className={`relative flex items-center justify-center rounded-full px-3 py-1.5 text-[11px] font-semibold transition-colors ${activeTab === "honeymoon"
               ? "text-white"
-              : "text-[#5F6978] hover:text-[#141618]"
+              : "text-[#535768] hover:text-[#323338]"
               }`}
           >
             {activeTab === "honeymoon" && (
@@ -302,12 +302,12 @@ export function InteractiveBudgetPreview() {
               <div className="space-y-5 md:col-span-6">
                 <div className="space-y-2.5">
                   <div className="flex items-baseline justify-between gap-2">
-                    <span className="text-xs font-medium text-[#5F6978]">
+                    <span className="text-xs font-medium text-[#535768]">
                       Target Anggaran
                     </span>
                     <AnimatedIDR
                       value={targetBudget}
-                      className="font-display text-2xl font-bold tracking-tight text-[#141618]"
+                      className="font-display text-2xl font-bold tracking-tight text-[#323338]"
                     />
                   </div>
 
@@ -336,13 +336,13 @@ export function InteractiveBudgetPreview() {
                           }}
                           className={`relative rounded-full px-3 py-1 text-[11px] font-semibold transition-colors ${active
                             ? "text-white"
-                            : "bg-[#F4F5F7] text-[#5F6978] hover:bg-[#EBEEF3] hover:text-[#141618]"
+                            : "bg-[#f0f3ff] text-[#535768] hover:bg-[#EBEEF3] hover:text-[#323338]"
                             }`}
                         >
                           {active && (
                             <motion.span
                               layoutId="romantic-budget-preset"
-                              className="absolute inset-0 rounded-full bg-[#141618]"
+                              className="absolute inset-0 rounded-[2px] bg-[#6161ff]"
                               transition={{
                                 type: "spring",
                                 stiffness: 420,
@@ -362,11 +362,11 @@ export function InteractiveBudgetPreview() {
                 {/* Jumlah Tamu */}
                 <div className="space-y-2 border-t border-black/[0.06] pt-4">
                   <div className="flex items-center justify-between text-xs">
-                    <span className="inline-flex items-center gap-1.5 font-medium text-[#5F6978]">
-                      <Users className="h-3.5 w-3.5 text-[#4F6BF6]" />
+                    <span className="inline-flex items-center gap-1.5 font-medium text-[#535768]">
+                      <Users className="h-3.5 w-3.5 text-[#6161ff]" />
                       Jumlah Tamu
                     </span>
-                    <span className="font-bold text-[#141618] tabular-nums">
+                    <span className="font-bold text-[#323338] tabular-nums">
                       {formatNumberID(guestCount)} pax &middot; ~
                       {formatIDR(preview.costPerGuest)}/tamu
                     </span>
@@ -384,11 +384,11 @@ export function InteractiveBudgetPreview() {
                 {/* Kalkulator Hidden Cost & Buffer Khas Pernikahan Indonesia */}
                 <div className="space-y-2.5 border-t border-black/[0.06] pt-4">
                   <div className="flex items-center justify-between gap-2">
-                    <span className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#141618]">
-                      <ShieldAlert className="h-3.5 w-3.5 text-[#E09F3E]" />
+                    <span className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#323338]">
+                      <ShieldAlert className="h-3.5 w-3.5 text-[#6161ff]" />
                       Cek &ldquo;Biaya Tersembunyi&rdquo; Non-Vendor
                     </span>
-                    <span className="text-[11px] font-bold text-[#141618] tabular-nums">
+                    <span className="text-[11px] font-bold text-[#323338] tabular-nums">
                       +{formatIDR(hiddenCostTotal)}
                     </span>
                   </div>
@@ -402,12 +402,12 @@ export function InteractiveBudgetPreview() {
                           onClick={() => toggleHiddenCost(hc.id)}
                           aria-pressed={checked}
                           className={`inline-flex items-center gap-1 rounded-full border px-2.5 py-1 text-[10.5px] font-semibold transition-all ${checked
-                            ? "border-[#141618] bg-[#141618] text-white"
-                            : "border-black/10 bg-[#F7F8FA] text-[#5F6978] hover:border-black/25 hover:text-[#141618]"
+                            ? "border-[#6161ff] bg-[#6161ff] text-white"
+                            : "border-black/10 bg-[#F7F8FA] text-[#535768] hover:border-black/25 hover:text-[#323338]"
                             }`}
                         >
                           {checked ? (
-                            <Check className="h-3 w-3 text-[#E09F3E]" />
+                            <Check className="h-3 w-3 text-[#fdab3d]" />
                           ) : (
                             <Plus className="h-3 w-3" />
                           )}
@@ -417,9 +417,9 @@ export function InteractiveBudgetPreview() {
                     })}
                   </div>
                   {hiddenCostTotal > 0 && (
-                    <p className="text-[11px] text-[#5F6978] leading-snug">
+                    <p className="text-[11px] text-[#535768] leading-snug">
                       Terhindar dari biaya kaget{" "}
-                      <strong className="text-[#141618]">
+                      <strong className="text-[#323338]">
                         {formatIDR(hiddenCostTotal)}
                       </strong>{" "}
                       yang sering terlewat calon pengantin Indonesia.
@@ -431,7 +431,7 @@ export function InteractiveBudgetPreview() {
               {/* Kanan: Interactive Sandbox Alokasi + Coba Edit Harga & Catat DP */}
               <div className="space-y-3.5 rounded-2xl bg-[#F7F8FA] p-4 sm:p-5 md:col-span-6">
                 <div className="flex items-center justify-between gap-2 pb-1 border-b border-black/[0.06]">
-                  <span className="text-[11px] font-bold uppercase tracking-[0.12em] text-[#4F6BF6]">
+                  <span className="text-[11px] font-bold uppercase tracking-[0.12em] text-[#6161ff]">
                     Coba Skenario Nyata
                   </span>
                   {(sandboxCateringDelta !== 0 || sandboxDpPaid) && (
@@ -442,7 +442,7 @@ export function InteractiveBudgetPreview() {
                         setSandboxDpPaid(false);
                         setEditingSandbox(false);
                       }}
-                      className="inline-flex items-center gap-1 text-[10.5px] font-semibold text-[#5F6978] hover:text-[#141618]"
+                      className="inline-flex items-center gap-1 text-[10.5px] font-semibold text-[#535768] hover:text-[#323338]"
                     >
                       <RotateCcw className="h-3 w-3" />
                       Reset
@@ -465,14 +465,14 @@ export function InteractiveBudgetPreview() {
                   return (
                     <div key={slice.key} className="space-y-1.5">
                       <div className="flex items-center justify-between gap-2 text-xs">
-                        <span className="font-semibold text-[#141618] truncate">
+                        <span className="font-semibold text-[#323338] truncate">
                           {slice.name}{" "}
-                          <span className="font-mono text-[10.5px] font-normal text-[#5F6978]">
+                          <span className="font-mono text-[10.5px] font-normal text-[#535768]">
                             {shownPct}%
                           </span>
                         </span>
                         {slice.locked ? (
-                          <span className="inline-flex items-center gap-1 text-[10.5px] font-medium text-[#5F6978] shrink-0">
+                          <span className="inline-flex items-center gap-1 text-[10.5px] font-medium text-[#535768] shrink-0">
                             <Lock className="h-3 w-3" />
                             Di aplikasi
                           </span>
@@ -480,7 +480,7 @@ export function InteractiveBudgetPreview() {
                           <span
                             className={`font-bold tabular-nums shrink-0 ${isCatering && cateringOverBudget
                               ? "text-amber-700"
-                              : "text-[#141618]"
+                              : "text-[#323338]"
                               }`}
                           >
                             {formatIDR(shownAmount)}
@@ -500,7 +500,7 @@ export function InteractiveBudgetPreview() {
                           style={{
                             backgroundColor:
                               isCatering && cateringOverBudget
-                                ? "#E09F3E"
+                                ? "#fdab3d"
                                 : BAR_COLORS[idx % BAR_COLORS.length],
                           }}
                         />
@@ -514,8 +514,8 @@ export function InteractiveBudgetPreview() {
                               type="button"
                               onClick={() => setEditingSandbox((prev) => !prev)}
                               className={`inline-flex items-center gap-1 rounded-full border px-2.5 py-1 text-[10.5px] font-semibold transition-colors ${editingSandbox
-                                ? "border-[#4F6BF6] bg-[#EEF2FF] text-[#4F6BF6]"
-                                : "border-black/10 bg-white text-[#141618] hover:border-black/25"
+                                ? "border-[#6161ff] bg-[#f0f3ff] text-[#6161ff]"
+                                : "border-black/10 bg-white text-[#323338] hover:border-black/25"
                                 }`}
                             >
                               <SlidersHorizontal className="h-3 w-3" />
@@ -526,7 +526,7 @@ export function InteractiveBudgetPreview() {
                               onClick={() => setSandboxDpPaid((prev) => !prev)}
                               className={`inline-flex items-center gap-1 rounded-full border px-2.5 py-1 text-[10.5px] font-semibold transition-colors ${sandboxDpPaid
                                 ? "border-emerald-300 bg-emerald-50 text-emerald-700"
-                                : "border-black/10 bg-white text-[#141618] hover:border-[#4F6BF6] hover:text-[#4F6BF6]"
+                                : "border-black/10 bg-white text-[#323338] hover:border-[#6161ff] hover:text-[#6161ff]"
                                 }`}
                             >
                               {sandboxDpPaid ? (
@@ -544,8 +544,8 @@ export function InteractiveBudgetPreview() {
                           </div>
 
                           {editingSandbox && (
-                            <div className="flex items-center justify-between gap-2 rounded-xl border border-[#4F6BF6]/20 bg-white px-3 py-2 text-[11px]">
-                              <span className="text-[#5F6978] font-medium">
+                            <div className="flex items-center justify-between gap-2 rounded-xl border border-[#6161ff]/20 bg-white px-3 py-2 text-[11px]">
+                              <span className="text-[#535768] font-medium">
                                 Geser deal katering:
                               </span>
                               <div className="flex items-center gap-1.5">
@@ -554,12 +554,12 @@ export function InteractiveBudgetPreview() {
                                   onClick={() =>
                                     setSandboxCateringDelta((d) => d - 5000000)
                                   }
-                                  className="flex h-6 w-6 items-center justify-center rounded-full border border-black/10 bg-[#F4F5F7] text-[#141618] hover:bg-[#E5E9F0]"
+                                  className="flex h-6 w-6 items-center justify-center rounded-full border border-black/10 bg-[#f0f3ff] text-[#323338] hover:bg-[#E5E9F0]"
                                   aria-label="Kurangi 5 juta"
                                 >
                                   <Minus className="h-3 w-3" />
                                 </button>
-                                <span className="font-bold tabular-nums text-[#141618] min-w-[78px] text-center">
+                                <span className="font-bold tabular-nums text-[#323338] min-w-[78px] text-center">
                                   {sandboxCateringDelta === 0
                                     ? "Standar"
                                     : `${sandboxCateringDelta > 0 ? "+" : ""}${sandboxCateringDelta / 1000000} Jt`}
@@ -569,7 +569,7 @@ export function InteractiveBudgetPreview() {
                                   onClick={() =>
                                     setSandboxCateringDelta((d) => d + 5000000)
                                   }
-                                  className="flex h-6 w-6 items-center justify-center rounded-full border border-black/10 bg-[#F4F5F7] text-[#141618] hover:bg-[#E5E9F0]"
+                                  className="flex h-6 w-6 items-center justify-center rounded-full border border-black/10 bg-[#f0f3ff] text-[#323338] hover:bg-[#E5E9F0]"
                                   aria-label="Tambah 5 juta"
                                 >
                                   <Plus className="h-3 w-3" />
@@ -585,17 +585,17 @@ export function InteractiveBudgetPreview() {
 
                 {/* Mini Cashflow Summary hasil simulasi */}
                 <div className="rounded-xl border border-black/[0.06] bg-white p-3 space-y-1.5 text-[11.5px]">
-                  <div className="flex items-center justify-between text-[#5F6978]">
+                  <div className="flex items-center justify-between text-[#535768]">
                     <span>DP Terbayar + Buffer Non-Vendor</span>
-                    <span className="font-bold text-[#141618] tabular-nums">
+                    <span className="font-bold text-[#323338] tabular-nums">
                       {formatIDR(simulatedDpAmount + hiddenCostTotal)}
                     </span>
                   </div>
                   <div className="flex items-center justify-between">
-                    <span className="font-semibold text-[#141618]">
+                    <span className="font-semibold text-[#323338]">
                       Sisa Ruang Anggaran
                     </span>
-                    <span className="font-bold text-[#4F6BF6] tabular-nums">
+                    <span className="font-bold text-[#6161ff] tabular-nums">
                       {formatIDR(effectiveRemainingBudget)}
                     </span>
                   </div>
@@ -619,12 +619,12 @@ export function InteractiveBudgetPreview() {
             <div className="space-y-5 md:col-span-6">
               <div className="space-y-2.5">
                 <div className="flex items-baseline justify-between gap-2">
-                  <span className="text-xs font-medium text-[#5F6978]">
+                  <span className="text-xs font-medium text-[#535768]">
                     Estimasi Sisa Angpao / Dana Honeymoon
                   </span>
                   <AnimatedIDR
                     value={honeymoonFund}
-                    className="font-display text-2xl font-bold tracking-tight text-[#141618]"
+                    className="font-display text-2xl font-bold tracking-tight text-[#323338]"
                   />
                 </div>
                 <Slider
@@ -638,7 +638,7 @@ export function InteractiveBudgetPreview() {
               </div>
 
               <div className="space-y-2 border-t border-black/[0.06] pt-4">
-                <span className="text-xs font-medium text-[#5F6978]">
+                <span className="text-xs font-medium text-[#535768]">
                   Pilih Destinasi Impian
                 </span>
                 <div className="grid grid-cols-2 sm:grid-cols-4 gap-1.5">
@@ -650,13 +650,13 @@ export function InteractiveBudgetPreview() {
                         type="button"
                         onClick={() => setDestId(dest.id)}
                         className={`rounded-xl border px-3 py-2 text-left transition-all ${active
-                          ? "border-[#141618] bg-midnight-btn text-white shadow-sm"
-                          : "border-black/[0.08] bg-[#F7F8FA] text-[#141618] hover:border-black/20"
+                          ? "border-[#323338] bg-midnight-btn text-white shadow-sm"
+                          : "border-black/[0.08] bg-[#F7F8FA] text-[#323338] hover:border-black/20"
                           }`}
                       >
                         <p className="text-xs font-bold">{dest.name}</p>
                         <p
-                          className={`text-[10px] ${active ? "text-[#E09F3E]" : "text-[#5F6978]"
+                          className={`text-[10px] ${active ? "text-[#dbdbff]" : "text-[#535768]"
                             }`}
                         >
                           {dest.currency}
@@ -669,10 +669,10 @@ export function InteractiveBudgetPreview() {
 
               <div className="space-y-2 border-t border-black/[0.06] pt-4">
                 <div className="flex items-center justify-between text-xs">
-                  <span className="font-medium text-[#5F6978]">
+                  <span className="font-medium text-[#535768]">
                     Durasi Perjalanan
                   </span>
-                  <span className="font-bold text-[#141618] tabular-nums">
+                  <span className="font-bold text-[#323338] tabular-nums">
                     {honeymoonDays} Hari {Math.max(1, honeymoonDays - 1)} Malam
                   </span>
                 </div>
@@ -692,7 +692,7 @@ export function InteractiveBudgetPreview() {
               <div className="rounded-3xl bg-midnight-luxury p-5 sm:p-6 text-white space-y-4 shadow-lift">
                 <div className="flex items-start justify-between gap-2">
                   <div>
-                    <p className="text-[10.5px] font-semibold uppercase tracking-[0.16em] text-[#E09F3E]">
+                    <p className="text-[10.5px] font-bold uppercase tracking-[0.12em] text-[#dbdbff]">
                       Dompet Honeymoon &middot; {activeDest.currency}
                     </p>
                     <p className="font-display text-xl font-bold mt-1">
@@ -702,7 +702,7 @@ export function InteractiveBudgetPreview() {
                       {activeDest.highlight}
                     </p>
                   </div>
-                  <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-2xl bg-white/10 text-[#E09F3E]">
+                  <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-white/10 text-[#dbdbff]">
                     <Plane className="h-4.5 w-4.5" />
                   </span>
                 </div>
@@ -740,7 +740,7 @@ export function InteractiveBudgetPreview() {
                     <p className="text-[10.5px] text-white/60">
                       On-Trip (Makan &amp; Wisata)
                     </p>
-                    <p className="font-bold tabular-nums mt-0.5 text-[#E09F3E]">
+                    <p className="font-bold tabular-nums mt-0.5 text-[#fdab3d]">
                       {formatIDR(onTripPocketTotal)}
                     </p>
                   </div>
@@ -753,7 +753,7 @@ export function InteractiveBudgetPreview() {
                   <span>
                     Buka Angpao Bridge &amp; 8 Mata Uang di Complete Pass
                   </span>
-                  <ArrowRight className="h-3.5 w-3.5 text-[#E09F3E]" />
+                  <ArrowRight className="h-3.5 w-3.5 text-[#dbdbff]" />
                 </Link>
               </div>
             </div>

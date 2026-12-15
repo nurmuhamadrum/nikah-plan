@@ -298,7 +298,7 @@ export function BudgetInsightsCard({
                     />
                     <Bar
                       dataKey="Realisasi"
-                      fill="#4F6BF6"
+                      fill="#6161ff"
                       radius={[6, 6, 0, 0]}
                       maxBarSize={24}
                     />

@@ -290,12 +290,12 @@ export function DashboardClient({
       {/* Couple Header + Sync Indicator */}
       <header className="relative z-10 space-y-1">
         <div className="flex flex-wrap items-center justify-between gap-2">
-          <h1 className="font-script text-4xl sm:text-5xl text-gradient-warm leading-tight py-0.5">
+          <h1 className="font-display text-2xl sm:text-3xl font-semibold tracking-[-0.02em] text-[#323338] leading-tight py-0.5">
             {workspace.couple_title}
           </h1>
           {weddingCountdown !== null && weddingCountdown >= 0 && (
-            <Badge variant="shimmer" className="text-xs">
-              <Calendar className="relative h-3.5 w-3.5 text-terracotta" />
+            <Badge variant="softTerracotta" className="text-xs rounded-full">
+              <Calendar className="relative h-3.5 w-3.5 text-[#6161ff]" />
               <span className="relative">H-{weddingCountdown} Hari</span>
             </Badge>
           )}
@@ -307,23 +307,23 @@ export function DashboardClient({
       <div
         role="tablist"
         aria-label="Mode Anggaran"
-        className="relative z-10 grid grid-cols-2 rounded-full glass p-1 shadow-sm"
+        className="relative z-10 grid grid-cols-2 rounded-full border border-[#dddfeb] bg-[#f0f3ff] p-1"
       >
         <button
           type="button"
           role="tab"
           aria-selected={mode === "WEDDING"}
           onClick={() => setMode("WEDDING")}
-          className={`relative rounded-full py-2.5 text-sm font-semibold transition-colors ${
+          className={`relative rounded-full py-2.5 text-sm font-medium transition-colors ${
             mode === "WEDDING"
-              ? "text-cream-50"
-              : "text-sage-700 hover:text-sage-900"
+              ? "text-white"
+              : "text-[#535768] hover:text-[#323338]"
           }`}
         >
           {mode === "WEDDING" && (
             <motion.span
               layoutId="dashboard-mode-pill"
-              className="absolute inset-0 rounded-full bg-gradient-to-r from-sage-600 to-sage shadow-sm"
+              className="absolute inset-0 rounded-full bg-[#6161ff]"
               transition={{ type: "spring", stiffness: 420, damping: 32 }}
             />
           )}
@@ -334,16 +334,16 @@ export function DashboardClient({
           role="tab"
           aria-selected={mode === "HONEYMOON"}
           onClick={() => setMode("HONEYMOON")}
-          className={`relative rounded-full py-2.5 text-sm font-semibold transition-colors ${
+          className={`relative rounded-full py-2.5 text-sm font-medium transition-colors ${
             mode === "HONEYMOON"
-              ? "text-cream-50"
-              : "text-sage-700 hover:text-sage-900"
+              ? "text-white"
+              : "text-[#535768] hover:text-[#323338]"
           }`}
         >
           {mode === "HONEYMOON" && (
             <motion.span
               layoutId="dashboard-mode-pill"
-              className="absolute inset-0 rounded-full bg-gradient-to-r from-sage-600 to-sage shadow-sm"
+              className="absolute inset-0 rounded-full bg-[#6161ff]"
               transition={{ type: "spring", stiffness: 420, damping: 32 }}
             />
           )}
@@ -356,22 +356,22 @@ export function DashboardClient({
       {/* ================================================================= */}
       {mode === "WEDDING" ? (
         <div className="space-y-5 relative z-10">
-          {/* Kartu Kesehatan Anggaran (Sleek Charcoal Hero) & Funding Split Bar */}
-          <Card className="relative overflow-hidden rounded-3xl border border-black/[0.06] bg-white shadow-card">
-            <div className="relative bg-midnight-luxury p-5 sm:p-6 text-white space-y-4">
+          {/* Kartu Kesehatan Anggaran (monday.com feature-card-ink #323338 + Elevated White Card) */}
+          <Card className="relative overflow-hidden rounded-[24px] border border-[#dddfeb] bg-white shadow-elevated">
+            <div className="relative bg-[#323338] p-5 sm:p-6 text-white space-y-4">
 
               {/* Primary Metric: Sisa Anggaran */}
               <div className="relative z-10 space-y-2.5">
                 <div className="flex items-baseline justify-between gap-2">
                   <div>
-                    <p className="text-xs font-medium text-cream-200/85">
+                    <p className="text-xs font-medium text-[#dbdbff]">
                       Sisa Anggaran Tersedia
                     </p>
-                    <p className="font-display text-3xl sm:text-4xl font-semibold tracking-tight tabular-nums text-cream-50 mt-0.5">
+                    <p className="font-display text-3xl sm:text-4xl font-semibold tracking-[-0.02em] tabular-nums text-white mt-0.5">
                       {formatIDR(metrics.remainingBudget)}
                     </p>
                   </div>
-                  <span className="rounded-full bg-white/15 px-2.5 py-0.5 text-xs font-semibold tabular-nums text-cream-50">
+                  <span className="rounded-full bg-[#dbdbff] px-3 py-0.5 text-xs font-semibold tabular-nums text-[#323338]">
                     ~{metrics.remainingPct}%
                   </span>
                 </div>
@@ -379,7 +379,7 @@ export function DashboardClient({
                 {/* Progress Bar Animated */}
                 <div className="h-2.5 w-full overflow-hidden rounded-full bg-white/15">
                   <motion.div
-                    className="h-full rounded-full bg-gradient-to-r from-terracotta-300 via-amberwarm to-amberwarm-light"
+                    className="h-full rounded-full bg-gradient-to-r from-[#6161ff] via-[#92c2f4] to-[#fdab3d]"
                     initial={{ width: 0 }}
                     animate={{ width: `${metrics.spentPct}%` }}
                     transition={{ duration: 0.9, ease: [0.22, 1, 0.36, 1] }}
@@ -388,27 +388,27 @@ export function DashboardClient({
 
                 {/* 3 Sub-Metrics Grid */}
                 <div className="grid grid-cols-1 lg:grid-cols-3 gap-2 pt-1.5">
-                  <div className="flex items-center justify-between lg:block rounded-xl bg-white/10 px-3 py-2 border border-white/12 backdrop-blur-sm">
-                    <p className="text-[11px] lg:text-[10px] font-medium text-cream-200/85">
+                  <div className="flex items-center justify-between lg:block rounded-[12px] bg-white/10 px-3.5 py-2.5 border border-white/10">
+                    <p className="text-[11px] lg:text-[10.5px] font-light text-white/75">
                       Target Budget
                     </p>
-                    <p className="text-xs lg:text-sm font-bold text-cream-50 tabular-nums lg:truncate lg:mt-0.5">
+                    <p className="text-xs lg:text-sm font-semibold text-white tabular-nums lg:truncate lg:mt-0.5">
                       {formatIDR(metrics.targetBudget)}
                     </p>
                   </div>
-                  <div className="flex items-center justify-between lg:block rounded-xl bg-white/10 px-3 py-2 border border-white/12 backdrop-blur-sm">
-                    <p className="text-[11px] lg:text-[10px] font-medium text-cream-200/85">
+                  <div className="flex items-center justify-between lg:block rounded-[12px] bg-white/10 px-3.5 py-2.5 border border-white/10">
+                    <p className="text-[11px] lg:text-[10.5px] font-light text-white/75">
                       Deal Vendor
                     </p>
-                    <p className="text-xs lg:text-sm font-bold text-terracotta-200 tabular-nums lg:truncate lg:mt-0.5">
+                    <p className="text-xs lg:text-sm font-semibold text-[#dbdbff] tabular-nums lg:truncate lg:mt-0.5">
                       {formatIDR(metrics.totalDeal)}
                     </p>
                   </div>
-                  <div className="flex items-center justify-between lg:block rounded-xl bg-white/10 px-3 py-2 border border-white/12 backdrop-blur-sm">
-                    <p className="text-[11px] lg:text-[10px] font-medium text-cream-200/85">
+                  <div className="flex items-center justify-between lg:block rounded-[12px] bg-white/10 px-3.5 py-2.5 border border-white/10">
+                    <p className="text-[11px] lg:text-[10.5px] font-light text-white/75">
                       Sudah Dibayar
                     </p>
-                    <p className="text-xs lg:text-sm font-bold text-amberwarm-light tabular-nums lg:truncate lg:mt-0.5">
+                    <p className="text-xs lg:text-sm font-semibold text-[#fdab3d] tabular-nums lg:truncate lg:mt-0.5">
                       {formatIDR(metrics.totalPaid)}
                     </p>
                   </div>

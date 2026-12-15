@@ -201,16 +201,16 @@ export function ClaimAccountClient({
 
         <Card className="rounded-[2rem] border border-black/[0.06] bg-white shadow-card">
           <CardHeader className="pb-4 text-center">
-            <div className="mx-auto mb-2 inline-flex items-center gap-1.5 rounded-full bg-[#4F6BF6]/10 px-3 py-1 text-[11px] font-semibold text-[#4F6BF6]">
+            <div className="mx-auto mb-2 inline-flex items-center gap-1.5 rounded-full bg-[#6161ff]/10 px-3 py-1 text-[11px] font-semibold text-[#6161ff]">
               <Sparkles className="h-3.5 w-3.5" />
               1 Langkah Terakhir
             </div>
-            <CardTitle className="font-display text-2xl text-[#141618]">
+            <CardTitle className="font-display text-2xl text-[#323338]">
               {passwordSetRequired
                 ? "Buat Password untuk Akunmu"
                 : "Masuk ke Akun Anda"}
             </CardTitle>
-            <CardDescription className="text-[#5F6978] text-xs leading-relaxed">
+            <CardDescription className="text-[#535768] text-xs leading-relaxed">
               {passwordSetRequired
                 ? "Akun & workspace Anda sudah otomatis aktif. Cukup buat kata sandi untuk masuk sekarang."
                 : "Paket sudah otomatis aktif di akun Anda. Masukkan kata sandi untuk langsung mulai."}
@@ -220,10 +220,10 @@ export function ClaimAccountClient({
           <CardContent className="space-y-4">
             {/* Compact Email Pill (tidak perlu ketik ulang) */}
             <div className="flex items-center gap-2.5 rounded-xl border border-black/[0.06] bg-cream-50 px-3.5 py-2.5 text-xs">
-              <Mail className="h-4 w-4 shrink-0 text-[#4F6BF6]" />
+              <Mail className="h-4 w-4 shrink-0 text-[#6161ff]" />
               <div className="min-w-0">
-                <p className="text-[10.5px] text-[#5F6978]">Akun terdaftar</p>
-                <p className="font-semibold text-[#141618] truncate">
+                <p className="text-[10.5px] text-[#535768]">Akun terdaftar</p>
+                <p className="font-semibold text-[#323338] truncate">
                   {guestEmail}
                 </p>
               </div>

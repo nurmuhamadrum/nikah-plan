@@ -561,7 +561,7 @@ export function VendorsClient({
                             item.candidates.length > 0 && (
                               <Badge
                                 variant="outline"
-                                className="text-[10px] border-[#4F6BF6]/30 bg-[#EEF2FF] text-[#4F6BF6]"
+                                className="text-[10px] border-[#6161ff]/30 bg-[#f0f3ff] text-[#6161ff]"
                               >
                                 {item.candidates.length} Kandidat
                               </Badge>
@@ -684,9 +684,9 @@ export function VendorsClient({
                         <Button
                           type="button"
                           size="sm"
-                          className={`h-8 px-3.5 text-[11px] font-semibold bg-[#4F6BF6] text-white border border-[#4F6BF6] hover:bg-[#3F5AE6] hover:border-[#3F5AE6] shadow-sm shadow-[#4F6BF6]/25 active:scale-[0.98] transition-all ${
+                          className={`h-8 px-3.5 text-[11px] font-semibold bg-[#6161ff] text-white border border-[#6161ff] hover:bg-[#5555df] hover:border-[#5555df] shadow-sm shadow-[#6161ff]/25 active:scale-[0.98] transition-all ${
                             itemPayments.length === 0
-                              ? "ring-2 ring-[#4F6BF6]/25"
+                              ? "ring-2 ring-[#6161ff]/25"
                               : ""
                           }`}
                           onClick={() => {

@@ -31,40 +31,39 @@ export function FaqSection() {
   const [openIndex, setOpenIndex] = useState<number | null>(0);
 
   return (
-    <section id="faq" className="py-16 sm:py-24 px-4">
-      <div className="mx-auto max-w-3xl">
-        <div className="text-center mb-10 space-y-2.5">
-          <p className="font-script text-2xl sm:text-3xl text-[#4F6BF6]">
+    <section id="faq" className="bg-white py-16 sm:py-24 px-4 sm:px-6">
+      <div className="mx-auto max-w-4xl">
+        <div className="text-center mb-10 space-y-3">
+          <span className="inline-flex items-center rounded-full bg-[#edf1fc] px-3.5 py-1 text-xs font-medium text-[#323338]">
             Pertanyaan Umum
-          </p>
-          <h2 className="font-display text-2xl sm:text-4xl font-bold tracking-tight text-[#141618]">
+          </span>
+          <h2 className="font-display text-3xl sm:text-4xl font-semibold leading-[1.25] tracking-[-0.02em] text-[#323338]">
             Sering ditanyakan sebelum memulai
           </h2>
-          <p className="text-sm text-[#5F6978] max-w-xl mx-auto">
+          <p className="text-sm sm:text-base font-normal text-[#535768] max-w-xl mx-auto">
             Transparan sejak awal, tanpa biaya tersembunyi.
           </p>
         </div>
 
-        <div className="space-y-2.5">
+        <div className="divide-y divide-[#dddfeb] rounded-[24px] border border-[#dddfeb] bg-white shadow-soft overflow-hidden">
           {FAQ_ITEMS.map((item, idx) => {
             const isOpen = openIndex === idx;
             return (
-              <div
-                key={item.q}
-                className="rounded-2xl border border-black/[0.06] bg-white shadow-sm transition-colors hover:border-black/15"
-              >
+              <div key={item.q} className="bg-white">
                 <button
                   type="button"
                   onClick={() => setOpenIndex(isOpen ? null : idx)}
                   aria-expanded={isOpen}
-                  className="flex w-full items-center justify-between gap-4 px-5 py-4 text-left"
+                  className="flex w-full items-center justify-between gap-4 px-6 py-4.5 text-left hover:bg-[#f0f3ff]/50 transition-colors"
                 >
-                  <span className="text-sm sm:text-[15px] font-semibold text-[#141618]">
+                  <span className="text-sm sm:text-base font-medium text-[#323338]">
                     {item.q}
                   </span>
                   <ChevronDown
-                    className={`h-4 w-4 shrink-0 text-[#5F6978] transition-transform duration-200 ${
-                      isOpen ? "rotate-180 text-[#4F6BF6]" : ""
+                    className={`h-4 w-4 shrink-0 transition-transform duration-200 ${
+                      isOpen
+                        ? "rotate-180 text-[#6161ff]"
+                        : "text-[#808080]"
                     }`}
                   />
                 </button>
@@ -74,10 +73,10 @@ export function FaqSection() {
                       initial={{ height: 0, opacity: 0 }}
                       animate={{ height: "auto", opacity: 1 }}
                       exit={{ height: 0, opacity: 0 }}
-                      transition={{ duration: 0.22, ease: "easeOut" }}
+                      transition={{ duration: 0.2, ease: "easeOut" }}
                       className="overflow-hidden"
                     >
-                      <p className="px-5 pb-4.5 pt-0.5 text-xs sm:text-sm leading-relaxed text-[#5F6978]">
+                      <p className="px-6 pb-5 pt-0.5 text-sm font-normal leading-relaxed text-[#535768]">
                         {item.a}
                       </p>
                     </motion.div>

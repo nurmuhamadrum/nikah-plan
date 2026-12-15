@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { ArrowUpRight, Check, Minus } from "lucide-react";
+import { ArrowRight, ArrowUpRight, Check, Minus } from "lucide-react";
 import { PLANS, type PlanDefinition } from "@/lib/plans";
 import type { PlanType } from "@/types/database";
 import { formatIDR } from "@/lib/utils";
@@ -12,138 +12,92 @@ export function PricingSection({
   const planList = [plans.WEDDING_ONLY, plans.COMPLETE_PASS];
 
   return (
-    <section id="harga" className="scroll-mt-16 px-4 pt-8 pb-20 sm:pb-24">
+    <section
+      id="harga"
+      className="scroll-mt-16 bg-[#f0f3ff] px-4 py-16 sm:px-6 sm:py-24"
+    >
       <div className="mx-auto max-w-5xl">
-        <div className="mx-auto mb-10 max-w-xl text-center space-y-2">
-          <p className="font-script text-3xl text-[#4F6BF6] leading-none">
-            Investasi Kecil untuk Hari Terindah
-          </p>
-          <h2 className="font-display text-2xl font-semibold leading-tight text-[#161917] sm:text-4xl">
+        <div className="mx-auto mb-12 max-w-2xl text-center space-y-3">
+          <span className="inline-flex items-center rounded-full bg-[#dbdbff] px-4 py-1 text-xs font-medium text-[#323338]">
+            Harga Transparan · Tanpa Langganan Bulanan
+          </span>
+          <h2 className="font-display text-3xl font-semibold leading-[1.25] tracking-[-0.02em] text-[#323338] sm:text-5xl">
             Sekali bayar untuk 2 akun pasangan.
           </h2>
-          <p className="text-sm text-[#5E6762]">
-            Tanpa biaya langganan bulanan. Aktivasi otomatis via Midtrans.
+          <p className="text-sm sm:text-base font-normal text-[#535768]">
+            Pilih paket sesuai kebutuhan kalian. Aktivasi instan otomatis via Midtrans.
           </p>
         </div>
 
-        <div className="grid grid-cols-1 items-stretch gap-5 md:grid-cols-2">
+        <div className="grid grid-cols-1 items-stretch gap-6 md:grid-cols-2">
           {planList.map((plan) => {
             const isPrimary = Boolean(plan.recommended);
             return (
               <div
                 key={plan.id}
-                className={`relative overflow-hidden flex flex-col justify-between rounded-[2rem] border p-6 sm:p-8 ${
+                className={`relative overflow-hidden flex flex-col justify-between rounded-[24px] bg-white p-6 sm:p-8 text-[#323338] ${
                   isPrimary
-                    ? "border-[#E09F3E]/35 bg-midnight-luxury text-white shadow-lift"
-                    : "border-black/[0.06] bg-white text-[#161917] shadow-[0_2px_16px_rgba(0,0,0,0.03)]"
+                    ? "border-2 border-[#6161ff] shadow-elevated"
+                    : "border border-[#dddfeb] shadow-soft"
                 }`}
               >
-                {isPrimary && (
-                  <svg
-                    viewBox="0 0 180 180"
-                    fill="none"
-                    aria-hidden="true"
-                    className="pointer-events-none absolute -top-4 -right-4 h-40 w-40 text-white/[0.08]"
-                  >
-                    <path
-                      d="M168 12C136 38 106 82 78 164"
-                      stroke="currentColor"
-                      strokeWidth="1.2"
-                      strokeLinecap="round"
-                    />
-                    <path
-                      d="M142 34C128 18 108 16 96 22C108 36 126 42 142 34Z"
-                      stroke="currentColor"
-                      strokeWidth="1.1"
-                    />
-                    <path
-                      d="M124 62C142 58 158 66 164 80C146 82 132 74 124 62Z"
-                      stroke="currentColor"
-                      strokeWidth="1.1"
-                    />
-                    <path
-                      d="M106 94C90 82 72 84 60 94C74 106 92 108 106 94Z"
-                      stroke="currentColor"
-                      strokeWidth="1.1"
-                    />
-                  </svg>
-                )}
-                <div className="relative z-10">
+                <div>
                   <div className="flex items-start justify-between gap-3">
                     <div>
-                      <h3 className="font-display text-xl font-semibold">
+                      <h3 className="font-display text-2xl font-semibold tracking-[-0.02em] text-[#323338]">
                         {plan.name}
                       </h3>
-                      <p
-                        className={`mt-1 text-xs ${
-                          isPrimary ? "text-white/65" : "text-[#6B746F]"
-                        }`}
-                      >
+                      <p className="mt-1 text-sm font-normal text-[#535768]">
                         {plan.tagline}
                       </p>
                     </div>
                     {plan.badge && (
-                      <span
-                        className={`shrink-0 rounded-full px-2.5 py-0.5 text-[10px] font-semibold uppercase tracking-wider ${
-                          isPrimary
-                            ? "bg-white/15 text-amberwarm"
-                            : "bg-[#F3F3F1] text-[#161917]"
-                        }`}
-                      >
+                      <span className="shrink-0 rounded-full bg-[#dbdbff] px-3 py-1 text-xs font-semibold text-[#323338]">
                         {plan.badge}
                       </span>
                     )}
                   </div>
 
-                  <div
-                    className={`mt-5 border-y py-4 ${
-                      isPrimary ? "border-white/10" : "border-black/[0.06]"
-                    }`}
-                  >
+                  <div className="mt-6 border-y border-[#dddfeb] py-5">
+                    <p className="text-xs font-light text-[#808080] mb-1">
+                      1× bayar seumur hidup · 2 akun pasangan
+                    </p>
                     <div className="flex items-baseline gap-2.5">
-                      <span className="font-display text-3xl font-bold tracking-tight tabular-nums sm:text-4xl">
+                      <span className="font-display text-4xl font-semibold tracking-[-0.02em] tabular-nums text-[#323338]">
                         {formatIDR(plan.price)}
                       </span>
                       {plan.originalPrice > plan.price && (
-                        <span
-                          className={`text-sm line-through tabular-nums ${
-                            isPrimary ? "text-white/40" : "text-[#9AA29D]"
-                          }`}
-                        >
+                        <span className="text-sm line-through tabular-nums text-[#808080]">
                           {formatIDR(plan.originalPrice)}
                         </span>
                       )}
                     </div>
                   </div>
 
-                  <ul className="mt-5 space-y-2.5">
+                  <ul className="mt-6 space-y-3">
                     {plan.features.map((feat) => (
                       <li
                         key={feat.label}
                         className="flex items-start gap-2.5 text-sm"
                       >
                         {feat.included ? (
-                          <Check
-                            className={`mt-0.5 h-4 w-4 shrink-0 ${
-                              isPrimary ? "text-emerald-400" : "text-sage"
+                          <span
+                            className={`mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-full ${
+                              isPrimary
+                                ? "bg-[#6161ff]/15 text-[#6161ff]"
+                                : "bg-[#2a5c4e]/15 text-[#2a5c4e]"
                             }`}
-                          />
+                          >
+                            <Check className="h-3 w-3 stroke-[2.5]" />
+                          </span>
                         ) : (
-                          <Minus
-                            className={`mt-0.5 h-4 w-4 shrink-0 ${
-                              isPrimary ? "text-white/25" : "text-black/20"
-                            }`}
-                          />
+                          <Minus className="mt-0.5 h-5 w-5 shrink-0 text-[#cacbcd]" />
                         )}
                         <span
                           className={
                             feat.included
-                              ? isPrimary
-                                ? "text-white/90"
-                                : "text-[#2E3531]"
-                              : isPrimary
-                                ? "text-white/35 line-through"
-                                : "text-[#9AA29D] line-through"
+                              ? "text-[#323338]"
+                              : "text-[#808080] line-through"
                           }
                         >
                           {feat.label}
@@ -153,26 +107,20 @@ export function PricingSection({
                   </ul>
                 </div>
 
-                <div className="mt-7">
+                <div className="mt-8">
                   <Link
                     href={`/checkout?plan=${plan.id}`}
                     data-track-btn={`cta_pricing_${plan.id.toLowerCase()}`}
                     data-track-section="pricing"
                     data-track-label={`Pilih ${plan.name}`}
-                    className={`group flex w-full items-center justify-between rounded-full py-2 pl-5 pr-2 text-sm font-semibold transition-all ${
+                    className={`flex w-full items-center justify-center gap-2 rounded-full px-6 py-3.5 text-sm sm:text-base font-medium transition-colors ${
                       isPrimary
-                        ? "bg-white text-[#161917] hover:bg-[#EFEFED]"
-                        : "bg-midnight-btn text-white hover:opacity-90"
+                        ? "bg-[#6161ff] text-white shadow-glow hover:bg-[#5555df]"
+                        : "border border-[#6161ff] bg-white text-[#6161ff] hover:bg-[#f0f3ff]"
                     }`}
                   >
                     <span>Pilih {plan.name}</span>
-                    <span
-                      className={`flex h-8 w-8 items-center justify-center rounded-full transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 ${
-                        isPrimary ? "bg-black/10" : "bg-white/15"
-                      }`}
-                    >
-                      <ArrowUpRight className="h-4 w-4" />
-                    </span>
+                    <ArrowRight className="h-4 w-4" />
                   </Link>
                 </div>
               </div>
@@ -181,15 +129,19 @@ export function PricingSection({
         </div>
 
         {/* Payment Trust & Demo Fallback */}
-        <div className="mt-6 flex flex-col sm:flex-row items-center justify-between gap-3 rounded-2xl border border-black/[0.06] bg-white px-5 py-4 text-xs text-[#5F6978]">
+        <div className="mt-6 flex flex-col sm:flex-row items-center justify-between gap-3 rounded-[16px] border border-[#dddfeb] bg-white px-5 py-4 text-xs text-[#535768]">
           <p className="text-center sm:text-left">
-            <strong className="text-[#141618]">Pembayaran Instan &amp; Aman:</strong>{" "}
+            <strong className="font-semibold text-[#323338]">
+              Pembayaran Instan &amp; Aman:
+            </strong>{" "}
             QRIS, BCA, Mandiri, BRI, BNI, GoPay &amp; Kartu &bull;{" "}
-            <strong className="text-emerald-700">Garansi 7 Hari Uang Kembali</strong>
+            <strong className="font-semibold text-[#2a5c4e]">
+              Garansi 7 Hari Uang Kembali
+            </strong>
           </p>
           <Link
             href="/demo"
-            className="inline-flex items-center gap-1 font-bold text-[#4F6BF6] hover:underline shrink-0"
+            className="inline-flex items-center gap-1 font-medium text-[#5034ff] hover:underline shrink-0"
           >
             Masih ragu? Coba Demo Gratis dulu
             <ArrowUpRight className="h-3.5 w-3.5" />

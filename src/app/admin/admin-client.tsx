@@ -1146,8 +1146,8 @@ export function AdminClient({
               </CardHeader>
               <CardContent className="space-y-4">
                 {/* Preset Cepat Promo Launching */}
-                <div className="rounded-2xl border border-[#E09F3E]/30 bg-[#FFFBF2] p-3 space-y-2">
-                  <p className="text-[11px] font-bold text-[#9A6518]">
+                <div className="rounded-[8px] border border-[#dddfeb] bg-[#dbdbff] p-3 space-y-2">
+                  <p className="text-[11px] font-bold uppercase tracking-wider text-[#323338]">
                     Template Cepat Promo Launching
                   </p>
                   <div className="flex flex-wrap gap-1.5">
@@ -1160,7 +1160,7 @@ export function AdminClient({
                         setNewMaxUses("50");
                         setNewDescription("Promo Early Bird 25% untuk 50 pasangan pertama");
                       }}
-                      className="rounded-full border border-[#E09F3E]/35 bg-white px-2.5 py-1 text-[11px] font-semibold text-[#141618] hover:bg-[#FFF5DF] transition-colors"
+                      className="rounded-[4px] border border-[#6161ff]/30 bg-white px-2.5 py-1 text-[11px] font-bold text-[#323338] hover:bg-[#f0f3ff] transition-colors"
                     >
                       EARLYBIRD25 (-25%, 50 kuota)
                     </button>
@@ -1173,7 +1173,7 @@ export function AdminClient({
                         setNewMaxUses("100");
                         setNewDescription("Potongan Launching Rp 20.000");
                       }}
-                      className="rounded-full border border-[#E09F3E]/35 bg-white px-2.5 py-1 text-[11px] font-semibold text-[#141618] hover:bg-[#FFF5DF] transition-colors"
+                      className="rounded-[4px] border border-[#6161ff]/30 bg-white px-2.5 py-1 text-[11px] font-bold text-[#323338] hover:bg-[#f0f3ff] transition-colors"
                     >
                       LAUNCH20K (-Rp 20rb, 100 kuota)
                     </button>

@@ -329,7 +329,7 @@ export function SettingsClient({
                   className="h-12 w-12 shrink-0 rounded-2xl object-cover border border-white/20 shadow-sm"
                 />
               ) : (
-                <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl border border-[#E09F3E]/35 bg-white/10 font-display text-base font-bold text-[#F6D38C] shadow-sm">
+                <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-full border border-[#dbdbff]/40 bg-white/10 font-display text-base font-bold text-[#dbdbff]">
                   {profileInitials}
                 </span>
               )}
@@ -349,7 +349,7 @@ export function SettingsClient({
 
           {/* Plan Pill */}
           <div className="flex flex-wrap items-center justify-between gap-2 pt-1 border-t border-white/10">
-            <span className="inline-flex items-center gap-1.5 whitespace-nowrap rounded-full border border-[#E09F3E]/35 bg-[#E09F3E]/15 px-3 py-1 text-[11px] font-semibold text-[#F6D38C]">
+            <span className="inline-flex items-center gap-1.5 whitespace-nowrap rounded-[2px] bg-[#dbdbff] px-3 py-1 text-[11px] font-bold uppercase tracking-wider text-[#323338]">
               <Crown className="h-3.5 w-3.5 shrink-0" />
               {workspace.plan === "COMPLETE_PASS"
                 ? "Complete Couple Pass"
@@ -366,19 +366,19 @@ export function SettingsClient({
               className="group flex items-center justify-between gap-3 rounded-2xl border border-black/[0.06] bg-[#FAFAFB] hover:bg-[#F2F4F8] hover:border-black/15 px-3.5 py-3 transition-all"
             >
               <div className="flex items-center gap-3 min-w-0">
-                <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-[#EEF2FF] text-[#4F6BF6]">
+                <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-[#f0f3ff] text-[#6161ff]">
                   <SlidersHorizontal className="h-4 w-4" />
                 </span>
                 <div className="min-w-0">
-                  <p className="text-xs font-bold text-[#141618] truncate">
+                  <p className="text-xs font-bold text-[#323338] truncate">
                     Target Budget &amp; Profil
                   </p>
-                  <p className="text-[11px] text-[#5F6978] truncate">
+                  <p className="text-[11px] text-[#535768] truncate">
                     Ubah nama, tanggal &amp; target budget
                   </p>
                 </div>
               </div>
-              <ChevronRight className="h-4 w-4 shrink-0 text-[#94A3B8] group-hover:translate-x-0.5 group-hover:text-[#141618] transition-all" />
+              <ChevronRight className="h-4 w-4 shrink-0 text-[#94A3B8] group-hover:translate-x-0.5 group-hover:text-[#323338] transition-all" />
             </Link>
 
             <Link
@@ -390,15 +390,15 @@ export function SettingsClient({
                   <BookOpen className="h-4 w-4" />
                 </span>
                 <div className="min-w-0">
-                  <p className="text-xs font-bold text-[#141618] truncate">
+                  <p className="text-xs font-bold text-[#323338] truncate">
                     Pusat Panduan &amp; Skenario
                   </p>
-                  <p className="text-[11px] text-[#5F6978] truncate">
+                  <p className="text-[11px] text-[#535768] truncate">
                     Template 30/50/80 Jt &amp; tips nikah
                   </p>
                 </div>
               </div>
-              <ChevronRight className="h-4 w-4 shrink-0 text-[#94A3B8] group-hover:translate-x-0.5 group-hover:text-[#141618] transition-all" />
+              <ChevronRight className="h-4 w-4 shrink-0 text-[#94A3B8] group-hover:translate-x-0.5 group-hover:text-[#323338] transition-all" />
             </Link>
 
             <Link
@@ -410,15 +410,15 @@ export function SettingsClient({
                   <FileText className="h-4 w-4" />
                 </span>
                 <div className="min-w-0">
-                  <p className="text-xs font-bold text-[#141618] truncate">
+                  <p className="text-xs font-bold text-[#323338] truncate">
                     User Guide Aplikasi
                   </p>
-                  <p className="text-[11px] text-[#5F6978] truncate">
+                  <p className="text-[11px] text-[#535768] truncate">
                     Cara pakai semua fitur NikahPlan
                   </p>
                 </div>
               </div>
-              <ChevronRight className="h-4 w-4 shrink-0 text-[#94A3B8] group-hover:translate-x-0.5 group-hover:text-[#141618] transition-all" />
+              <ChevronRight className="h-4 w-4 shrink-0 text-[#94A3B8] group-hover:translate-x-0.5 group-hover:text-[#323338] transition-all" />
             </Link>
 
             <button
@@ -431,15 +431,15 @@ export function SettingsClient({
                   <Headphones className="h-4 w-4" />
                 </span>
                 <div className="min-w-0">
-                  <p className="text-xs font-bold text-[#141618] truncate">
+                  <p className="text-xs font-bold text-[#323338] truncate">
                     Bantuan CS &amp; Masukan
                   </p>
-                  <p className="text-[11px] text-[#5F6978] truncate">
+                  <p className="text-[11px] text-[#535768] truncate">
                     Tanya tim support atau kirim saran
                   </p>
                 </div>
               </div>
-              <ChevronRight className="h-4 w-4 shrink-0 text-[#94A3B8] group-hover:translate-x-0.5 group-hover:text-[#141618] transition-all" />
+              <ChevronRight className="h-4 w-4 shrink-0 text-[#94A3B8] group-hover:translate-x-0.5 group-hover:text-[#323338] transition-all" />
             </button>
           </div>
 

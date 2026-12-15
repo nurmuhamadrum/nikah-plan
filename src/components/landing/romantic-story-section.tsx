@@ -44,10 +44,10 @@ export function RomanticStorySection() {
           viewport={{ once: true, amount: "some" }}
           transition={{ duration: 0.6, ease: EASE }}
         >
-          <p className="font-script text-3xl text-[#4F6BF6] leading-none">
+          <p className="font-script text-3xl text-[#6161ff] leading-none">
             Empat Babak Menuju Pelaminan
           </p>
-          <h2 className="font-display text-2xl font-bold leading-tight text-[#141618] sm:text-4xl">
+          <h2 className="font-display text-2xl font-bold leading-tight text-[#323338] sm:text-4xl">
             Setiap langkah terasa lebih tenang saat dijalani berdua
           </h2>
         </motion.div>
@@ -57,7 +57,7 @@ export function RomanticStorySection() {
           {/* Garis penghubung tipis di desktop */}
           <div
             aria-hidden="true"
-            className="pointer-events-none hidden lg:block absolute top-11 left-12 right-12 h-px bg-gradient-to-r from-transparent via-[#E09F3E]/45 to-transparent"
+            className="pointer-events-none hidden lg:block absolute top-11 left-12 right-12 h-px bg-gradient-to-r from-transparent via-[#6161ff]/45 to-transparent"
           />
 
           {STORY_CHAPTERS.map((chapter, idx) => {
@@ -72,18 +72,18 @@ export function RomanticStorySection() {
                 className="relative flex flex-col gap-3 rounded-[1.75rem] border border-black/[0.06] bg-white p-5 shadow-sm"
               >
                 <div className="flex items-center justify-between">
-                  <span className="flex h-10 w-10 items-center justify-center rounded-2xl bg-[#F4F5F7] text-[#4F6BF6] border border-black/[0.05]">
+                  <span className="flex h-10 w-10 items-center justify-center rounded-2xl bg-[#f0f3ff] text-[#6161ff] border border-black/[0.05]">
                     <Icon className="h-4.5 w-4.5" />
                   </span>
-                  <span className="font-script text-2xl text-[#E09F3E] leading-none">
+                  <span className="font-script text-2xl text-[#6161ff] leading-none">
                     {chapter.step}
                   </span>
                 </div>
                 <div className="space-y-1">
-                  <h3 className="font-display text-base font-bold text-[#141618]">
+                  <h3 className="font-display text-base font-bold text-[#323338]">
                     {chapter.title}
                   </h3>
-                  <p className="text-xs leading-relaxed text-[#5F6978]">
+                  <p className="text-xs leading-relaxed text-[#535768]">
                     {chapter.desc}
                   </p>
                 </div>
@@ -102,17 +102,17 @@ export function RomanticStorySection() {
         >
           <div
             aria-hidden="true"
-            className="mx-auto flex w-28 items-center justify-center gap-2 text-[#E09F3E]"
+            className="mx-auto flex w-28 items-center justify-center gap-2 text-[#6161ff]"
           >
-            <span className="h-px flex-1 bg-[#E09F3E]/40" />
+            <span className="h-px flex-1 bg-[#6161ff]/40" />
             <span className="text-[10px]">✦</span>
-            <span className="h-px flex-1 bg-[#E09F3E]/40" />
+            <span className="h-px flex-1 bg-[#6161ff]/40" />
           </div>
           <p className="font-script text-3xl sm:text-[2.15rem] leading-snug text-[#181C2E]">
             &ldquo;Karena perjalanan menuju pelaminan seharusnya penuh bahagia,
             bukan penuh drama biaya.&rdquo;
           </p>
-          <p className="text-[11px] font-semibold uppercase tracking-[0.18em] text-[#727B88]">
+          <p className="text-[11px] font-semibold uppercase tracking-[0.18em] text-[#535768]">
             NikahPlan &mdash; From &ldquo;I Do&rdquo; to Honeymoon
           </p>
         </motion.blockquote>

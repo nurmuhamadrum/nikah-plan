@@ -1,24 +1,27 @@
 import type { Metadata, Viewport } from "next";
-import { Allura, Inter, Plus_Jakarta_Sans } from "next/font/google";
+import { Allura, Poppins } from "next/font/google";
 import { AppProviders } from "@/components/providers/app-providers";
 import { BackgroundDecor } from "@/components/brand/background-decor";
 import { AnalyticsScripts } from "@/components/analytics/analytics-scripts";
 import { getAppUrl } from "@/lib/utils";
 import "./globals.css";
 
-const inter = Inter({
+// Poppins carries the entire monday.com DESIGN.md typography scale (300–600).
+const poppins = Poppins({
   subsets: ["latin"],
+  weight: ["300", "400", "500", "600", "700"],
   variable: "--font-sans",
   display: "swap",
 });
 
-const plusJakarta = Plus_Jakarta_Sans({
+const poppinsDisplay = Poppins({
   subsets: ["latin"],
-  weight: ["500", "600", "700", "800"],
+  weight: ["500", "600", "700"],
   variable: "--font-display",
   display: "swap",
 });
 
+// Retained solely for the 12 public wedding invitation themes (/u/[slug]).
 const allura = Allura({
   subsets: ["latin"],
   weight: "400",
@@ -81,7 +84,7 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: "#141726",
+  themeColor: "#323338",
   width: "device-width",
   initialScale: 1,
   maximumScale: 5,
@@ -96,7 +99,7 @@ export default function RootLayout({
   return (
     <html
       lang="id"
-      className={`${inter.variable} ${plusJakarta.variable} ${allura.variable}`}
+      className={`${poppins.variable} ${poppinsDisplay.variable} ${allura.variable}`}
       suppressHydrationWarning
     >
       <body

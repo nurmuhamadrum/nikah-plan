@@ -378,14 +378,14 @@ export function LoginClient({
                 return (
                   <div
                     key={item.title}
-                    className="flex items-start gap-3 rounded-2xl border border-white/15 bg-white/10 p-3.5 backdrop-blur-sm"
+                    className="flex items-start gap-3 rounded-[16px] border border-white/15 bg-white/10 p-3.5"
                   >
-                    <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-white/15 text-amberwarm">
+                    <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-white/15 text-[#dbdbff]">
                       <Icon className="h-4.5 w-4.5" />
                     </span>
                     <div>
-                      <p className="text-sm font-semibold text-cream-50">{item.title}</p>
-                      <p className="text-xs text-cream-200/85 mt-0.5">{item.desc}</p>
+                      <p className="text-sm font-semibold text-white">{item.title}</p>
+                      <p className="text-xs font-light text-white/80 mt-0.5">{item.desc}</p>
                     </div>
                   </div>
                 );
@@ -400,7 +400,7 @@ export function LoginClient({
             transition={{ duration: 0.55, ease: [0.22, 1, 0.36, 1] }}
             className="lg:col-span-6 mx-auto w-full max-w-md"
           >
-            <Card className="glass-strong rounded-[2rem] shadow-lift overflow-hidden">
+            <Card className="rounded-[24px] border border-[#dddfeb] bg-white shadow-elevated overflow-hidden">
           <CardHeader className="text-center pb-4">
             <div className="flex justify-center mb-3">
               <NikahPlanLogo size="lg" />

@@ -1,12 +1,5 @@
 import Link from "next/link";
-import {
-  ArrowUpRight,
-  Check,
-  Gift,
-  Mail,
-  Wallet,
-  X,
-} from "lucide-react";
+import { ArrowRight, Check, Gift, Mail, Wallet, X } from "lucide-react";
 import { formatIDR } from "@/lib/utils";
 import { InvitationThemeShowcase } from "@/components/landing/invitation-theme-showcase";
 
@@ -14,21 +7,30 @@ const CORE_PILLARS = [
   {
     icon: Wallet,
     badge: "Anggaran & Vendor",
+    pastelBg: "bg-[#dbdbff]",
     title: "Bagi Biaya Keluarga & Jadwal DP Rapi",
     desc: "Pisahkan tabungan berdua, keluarga pria, dan keluarga wanita. Lacak termin DP vendor, bukti bayar, dan cetak laporan PDF untuk rapat keluarga.",
   },
   {
     icon: Mail,
     badge: "12 Tema Undangan",
+    pastelBg: "bg-[#fcd0f8]",
     title: "Undangan Digital Anak Muda + Kirim WA",
     desc: "Pilih dari 12 desain kekinian (Koran Indie, Aura Glass, Cinema Ticket, dll), lengkapi musik, kirim personal ke WhatsApp tamu, & rekap RSVP otomatis.",
   },
   {
     icon: Gift,
     badge: "Angpao & Bulan Madu",
+    pastelBg: "bg-[#92c2f4]/40",
     title: "Catat Angpao Resepsi → Dana Honeymoon",
     desc: "Rekap amplop tunai, transfer, dan kado fisik tamu resepsi, lalu alokasikan langsung ke dompet bulan madu dalam berbagai mata uang.",
   },
+];
+
+const SEPARATE_COSTS = [
+  { label: "Jasa Undangan Digital (1 tema saja)", price: "Rp 100.000+" },
+  { label: "Template Excel Budget (ribet di HP)", price: "Rp 39.000" },
+  { label: "Catatan Angpao & Pengingat Termin Manual", price: "Rp 50.000" },
 ];
 
 export function LandingShowcase({
@@ -37,41 +39,48 @@ export function LandingShowcase({
   completePrice: number;
 }) {
   return (
-    <div className="space-y-14 sm:space-y-20 px-4 py-10 sm:py-14">
-      {/* 1. Etalase 12 Tema Undangan Anak Muda (Interactive Showcase Desktop & Mini-Cover Carousel Mobile) */}
+    <div className="space-y-16 sm:space-y-24 bg-white px-4 py-12 sm:px-6 sm:py-16">
+      {/* 1. Etalase 12 Tema Undangan (monday.com Chrome + 12 Tema Undangan Asli) */}
       <InvitationThemeShowcase />
 
-      {/* 2. 3 Fitur Inti + Perbandingan Hemat (Beli Terpisah vs NikahPlan) */}
-      <section id="fitur" className="scroll-mt-20 mx-auto max-w-5xl space-y-8">
-        <div className="mx-auto max-w-xl text-center space-y-1.5">
-          <h2 className="font-display text-2xl sm:text-3xl font-bold tracking-tight text-[#141618]">
+      {/* 2. 3 Feature Cards (24px radius, hairline #dddfeb) + Dark-Ink Comparison Panel */}
+      <section id="fitur" className="scroll-mt-20 mx-auto max-w-6xl space-y-10">
+        <div className="mx-auto max-w-2xl text-center space-y-3">
+          <span className="inline-flex items-center rounded-full bg-[#edf1fc] px-3.5 py-1 text-xs font-medium text-[#323338]">
+            Semua dalam 1 Workspace
+          </span>
+          <h2 className="font-display text-3xl sm:text-4xl font-semibold leading-[1.25] tracking-[-0.02em] text-[#323338]">
             Semua Kebutuhan Persiapan Nikah dalam 1 Aplikasi
           </h2>
-          <p className="text-xs sm:text-sm text-[#5F6978]">
-            Bisa dibuka di HP Android &amp; iPhone berdua bersama pasangan, bahkan saat survei gedung tanpa sinyal.
+          <p className="text-sm sm:text-base font-normal text-[#535768]">
+            Bisa dibuka di HP Android &amp; iPhone berdua bersama pasangan,
+            bahkan saat survei gedung tanpa sinyal.
           </p>
         </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+        {/* 3 Canonical monday.com feature-cards (24px radius, hairline #dddfeb) */}
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-5">
           {CORE_PILLARS.map((item) => {
             const Icon = item.icon;
             return (
               <div
                 key={item.title}
-                className="rounded-[1.75rem] border border-black/[0.06] bg-white p-6 shadow-sm space-y-3"
+                className="rounded-[24px] border border-[#dddfeb] bg-white p-6 space-y-4 shadow-soft"
               >
-                <div className="flex items-center justify-between">
-                  <span className="flex h-10 w-10 items-center justify-center rounded-2xl bg-[#EEF2FF] text-[#4F6BF6]">
+                <div className="flex items-center justify-between gap-2">
+                  <span
+                    className={`flex h-12 w-12 items-center justify-center rounded-full ${item.pastelBg} text-[#323338]`}
+                  >
                     <Icon className="h-5 w-5" />
                   </span>
-                  <span className="rounded-full bg-[#F4F5F7] px-2.5 py-1 text-[10.5px] font-semibold text-[#5F6978]">
+                  <span className="rounded-[6px] border border-[#cacbcd] px-2.5 py-1 text-xs font-normal text-[#333333]">
                     {item.badge}
                   </span>
                 </div>
-                <h3 className="font-display text-base font-bold text-[#141618] leading-snug">
+                <h3 className="font-display text-xl font-semibold tracking-[-0.02em] text-[#323338] leading-snug">
                   {item.title}
                 </h3>
-                <p className="text-xs leading-relaxed text-[#5F6978]">
+                <p className="text-sm font-normal leading-relaxed text-[#535768]">
                   {item.desc}
                 </p>
               </div>
@@ -79,75 +88,75 @@ export function LandingShowcase({
           })}
         </div>
 
-        {/* Perbandingan Hemat */}
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-3.5 sm:gap-4 rounded-[1.75rem] sm:rounded-[2rem] border border-black/[0.06] bg-white p-3 sm:p-6 shadow-card">
-          <div className="flex flex-col justify-between space-y-3 rounded-2xl bg-[#F8F9FA] p-4 sm:p-5 border border-black/[0.05]">
-            <div className="space-y-3">
-              <p className="text-[11px] sm:text-xs font-bold uppercase tracking-wider text-[#727B88]">
+        {/* Perbandingan Hemat: White Hairline Card + Inverted Dark-Ink feature-card-ink (#323338) */}
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 items-stretch">
+          <div className="lg:col-span-6 flex flex-col justify-between rounded-[24px] border border-[#dddfeb] bg-white p-6 sm:p-8 shadow-soft">
+            <div>
+              <span className="inline-block rounded-full bg-[#ff7575]/15 px-3 py-1 text-xs font-medium text-[#323338] mb-4">
                 Jika Beli Terpisah di Luar
-              </p>
-              <ul className="space-y-2.5 text-xs text-[#5F6978]">
-                <li className="flex items-start justify-between gap-3">
-                  <span className="inline-flex items-start gap-2 min-w-0 leading-snug">
-                    <X className="h-3.5 w-3.5 text-red-500 shrink-0 mt-0.5" />
-                    <span>Jasa Undangan Digital (1 tema saja)</span>
-                  </span>
-                  <span className="font-semibold tabular-nums whitespace-nowrap shrink-0 text-[#141618]">
-                    Rp 100.000+
-                  </span>
-                </li>
-                <li className="flex items-start justify-between gap-3">
-                  <span className="inline-flex items-start gap-2 min-w-0 leading-snug">
-                    <X className="h-3.5 w-3.5 text-red-500 shrink-0 mt-0.5" />
-                    <span>Template Excel Budget (ribet di HP)</span>
-                  </span>
-                  <span className="font-semibold tabular-nums whitespace-nowrap shrink-0 text-[#141618]">
-                    Rp 39.000
-                  </span>
-                </li>
-                <li className="flex items-start justify-between gap-3">
-                  <span className="inline-flex items-start gap-2 min-w-0 leading-snug">
-                    <X className="h-3.5 w-3.5 text-red-500 shrink-0 mt-0.5" />
-                    <span>Catatan Angpao &amp; Pengingat Termin Manual</span>
-                  </span>
-                  <span className="font-semibold tabular-nums whitespace-nowrap shrink-0 text-[#141618]">
-                    Rp 50.000
-                  </span>
-                </li>
-              </ul>
+              </span>
+              <div className="divide-y divide-[#dddfeb]">
+                {SEPARATE_COSTS.map((row) => (
+                  <div
+                    key={row.label}
+                    className="flex items-start justify-between gap-3 py-3.5 text-sm"
+                  >
+                    <span className="inline-flex items-start gap-2.5 min-w-0 text-[#535768] leading-snug">
+                      <X className="h-4 w-4 text-[#ff7575] shrink-0 mt-0.5" />
+                      <span>{row.label}</span>
+                    </span>
+                    <span className="font-semibold tabular-nums whitespace-nowrap shrink-0 text-[#323338]">
+                      {row.price}
+                    </span>
+                  </div>
+                ))}
+              </div>
             </div>
-            <div className="border-t border-black/[0.06] pt-3 flex items-center justify-between gap-2 text-sm">
-              <span className="font-semibold text-[#5F6978]">Total Terpisah</span>
-              <span className="font-display font-bold text-red-600 line-through tabular-nums whitespace-nowrap">
+
+            <div className="border-t border-[#dddfeb] pt-4 mt-3 flex items-center justify-between gap-2">
+              <span className="text-sm font-medium text-[#535768]">
+                Total Beli Terpisah
+              </span>
+              <span className="font-display text-xl font-semibold text-[#ff7575] line-through tabular-nums whitespace-nowrap">
                 Rp 189.000+
               </span>
             </div>
           </div>
 
-          <div className="flex flex-col justify-between space-y-3 rounded-2xl bg-midnight-luxury p-4 sm:p-5 text-white">
-            <div className="space-y-3">
-              <p className="text-[11px] sm:text-xs font-bold uppercase tracking-wider text-[#8BA2FF]">
+          {/* Inverted feature-card-ink (#323338) + Electric Indigo Pill CTA */}
+          <div className="lg:col-span-6 flex flex-col justify-between rounded-[24px] bg-[#323338] p-6 sm:p-8 text-white space-y-6">
+            <div className="space-y-4">
+              <span className="inline-block rounded-full bg-[#dbdbff] px-3.5 py-1 text-xs font-semibold text-[#323338]">
                 Dengan NikahPlan All-in-One
-              </p>
-              <ul className="space-y-2.5 text-xs text-white/90">
-                <li className="flex items-start gap-2 leading-snug">
-                  <Check className="h-3.5 w-3.5 text-emerald-400 shrink-0 mt-0.5" />
+              </span>
+              <ul className="space-y-3 text-sm text-white/90">
+                <li className="flex items-start gap-2.5 leading-snug">
+                  <span className="mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-[#2a5c4e] text-white">
+                    <Check className="h-3 w-3" />
+                  </span>
                   <span>Undangan Digital 12 Tema + Musik + Kirim WA Massal + RSVP</span>
                 </li>
-                <li className="flex items-start gap-2 leading-snug">
-                  <Check className="h-3.5 w-3.5 text-emerald-400 shrink-0 mt-0.5" />
+                <li className="flex items-start gap-2.5 leading-snug">
+                  <span className="mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-[#2a5c4e] text-white">
+                    <Check className="h-3 w-3" />
+                  </span>
                   <span>Aplikasi Budget, Vendor, Termin &amp; Split Dana Keluarga</span>
                 </li>
-                <li className="flex items-start gap-2 leading-snug">
-                  <Check className="h-3.5 w-3.5 text-emerald-400 shrink-0 mt-0.5" />
+                <li className="flex items-start gap-2.5 leading-snug">
+                  <span className="mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-[#2a5c4e] text-white">
+                    <Check className="h-3 w-3" />
+                  </span>
                   <span>Angpao Tracker, Dompet Honeymoon &amp; 2 Akun Pasangan</span>
                 </li>
               </ul>
             </div>
-            <div className="border-t border-white/15 pt-3.5 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+
+            <div className="border-t border-white/15 pt-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
               <div>
-                <p className="text-[11px] text-white/65">Cukup 1× bayar seumur hidup</p>
-                <p className="font-display text-xl font-bold tabular-nums text-white">
+                <p className="text-xs font-light text-white/70">
+                  Cukup 1× bayar seumur hidup
+                </p>
+                <p className="font-display text-2xl sm:text-3xl font-semibold tabular-nums text-white">
                   {formatIDR(completePrice)}
                 </p>
               </div>
@@ -155,10 +164,10 @@ export function LandingShowcase({
                 href="/checkout?plan=COMPLETE_PASS"
                 data-track-btn="cta_compare_complete"
                 data-track-section="comparison"
-                className="inline-flex w-full sm:w-auto items-center justify-center gap-1.5 rounded-full bg-white px-4 py-2.5 sm:py-2 text-xs font-bold text-[#141618] hover:bg-[#F4F5F7] transition-colors shrink-0"
+                className="inline-flex w-full sm:w-auto items-center justify-center gap-2 rounded-full bg-[#6161ff] px-6 py-3 text-sm font-medium text-white shadow-glow hover:bg-[#5555df] transition-colors shrink-0"
               >
-                Ambil Paket Lengkap
-                <ArrowUpRight className="h-3.5 w-3.5" />
+                <span>Ambil Paket Lengkap</span>
+                <ArrowRight className="h-4 w-4" />
               </Link>
             </div>
           </div>

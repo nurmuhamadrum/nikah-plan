@@ -82,18 +82,18 @@ export function AdminLoginClient() {
       <div className="w-full max-w-md space-y-6">
         <div className="flex flex-col items-center gap-3 text-center">
           <NikahPlanLogo size="md" variant="dark" />
-          <span className="inline-flex items-center gap-1.5 rounded-full border border-[#4F6BF6]/40 bg-[#4F6BF6]/15 px-3 py-1 text-[11px] font-bold text-[#B7C8FF]">
+          <span className="inline-flex items-center gap-1.5 rounded-full border border-[#6161ff]/40 bg-[#6161ff]/15 px-3 py-1 text-[11px] font-bold text-[#B7C8FF]">
             <ShieldCheck className="h-3.5 w-3.5" />
             Portal Khusus Administrator
           </span>
         </div>
 
-        <Card className="rounded-[2rem] border border-white/10 bg-white text-[#141618] shadow-lift">
+        <Card className="rounded-[2rem] border border-white/10 bg-white text-[#323338] shadow-lift">
           <CardHeader className="pb-4 text-center">
-            <CardTitle className="font-display text-2xl text-[#141618]">
+            <CardTitle className="font-display text-2xl text-[#323338]">
               Masuk Admin Console
             </CardTitle>
-            <CardDescription className="text-xs text-[#5F6978]">
+            <CardDescription className="text-xs text-[#535768]">
               Akses terpisah khusus pengelola NikahPlan (bukan halaman login customer).
             </CardDescription>
           </CardHeader>

@@ -4,7 +4,7 @@ import { LOGO_ASPECT, buildLogoMarkSvg } from "@/lib/brand-logo.mjs";
 const LOGO_H = 60;
 const LOGO_W = LOGO_H * LOGO_ASPECT;
 const LOGO_DATA_URI = `data:image/svg+xml;utf8,${encodeURIComponent(
-  buildLogoMarkSvg({ variant: "dark", id: "og" })
+  buildLogoMarkSvg({ variant: "light", id: "og" })
 )}`;
 
 export const alt = "NikahPlan — Wedding & Honeymoon Budget Planner";
@@ -24,38 +24,22 @@ export default function OpenGraphImage() {
           display: "flex",
           flexDirection: "column",
           justifyContent: "space-between",
-          padding: "64px 72px",
-          background:
-            "linear-gradient(135deg, #121520 0%, #181C2E 52%, #22294A 100%)",
-          color: "#FFFFFF",
+          padding: "56px 72px",
+          background: "#FFFFFF",
+          color: "#323338",
           fontFamily: "sans-serif",
           position: "relative",
         }}
       >
-        {/* Soft Accent Glow */}
+        {/* Soft Pastel Mist Accent Panel */}
         <div
           style={{
             position: "absolute",
-            top: "-120px",
-            right: "-80px",
-            width: "520px",
-            height: "520px",
-            borderRadius: "9999px",
-            background:
-              "radial-gradient(circle, rgba(79,107,246,0.34) 0%, rgba(79,107,246,0) 70%)",
-            display: "flex",
-          }}
-        />
-        <div
-          style={{
-            position: "absolute",
-            bottom: "-140px",
-            left: "-60px",
-            width: "440px",
-            height: "440px",
-            borderRadius: "9999px",
-            background:
-              "radial-gradient(circle, rgba(79, 107, 246,0.22) 0%, rgba(79, 107, 246,0) 70%)",
+            bottom: 0,
+            left: 0,
+            right: 0,
+            height: "170px",
+            background: "#F0F3FF",
             display: "flex",
           }}
         />
@@ -69,7 +53,7 @@ export default function OpenGraphImage() {
             zIndex: 1,
           }}
         >
-          <div style={{ display: "flex", alignItems: "center", gap: "18px" }}>
+          <div style={{ display: "flex", alignItems: "center", gap: "16px" }}>
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img
               src={LOGO_DATA_URI}
@@ -77,38 +61,28 @@ export default function OpenGraphImage() {
               height={LOGO_H}
               alt=""
             />
-            <div style={{ display: "flex", flexDirection: "column" }}>
-              <span
-                style={{
-                  fontSize: "28px",
-                  fontWeight: 800,
-                  letterSpacing: "-0.02em",
-                }}
-              >
-                NikahPlan
-              </span>
-              <span
-                style={{
-                  fontSize: "14px",
-                  color: "rgba(255,255,255,0.65)",
-                }}
-              >
-                From &ldquo;I Do&rdquo; to Honeymoon
-              </span>
-            </div>
+            <span
+              style={{
+                fontSize: "30px",
+                fontWeight: 700,
+                letterSpacing: "-0.02em",
+                color: "#323338",
+              }}
+            >
+              NikahPlan
+            </span>
           </div>
 
           <div
             style={{
               display: "flex",
               alignItems: "center",
-              borderRadius: "9999px",
-              border: "1px solid rgba(79, 107, 246,0.45)",
-              background: "rgba(79, 107, 246,0.14)",
+              borderRadius: "40px",
+              background: "#DBDBFF",
               padding: "10px 22px",
               fontSize: "16px",
-              fontWeight: 700,
-              color: "#B7C8FF",
+              fontWeight: 600,
+              color: "#323338",
             }}
           >
             1× Bayar untuk 2 Akun Pasangan
@@ -120,70 +94,69 @@ export default function OpenGraphImage() {
           style={{
             display: "flex",
             flexDirection: "column",
-            gap: "20px",
-            maxWidth: "960px",
+            gap: "18px",
+            maxWidth: "980px",
             zIndex: 1,
           }}
         >
           <div
             style={{
               fontSize: "58px",
-              fontWeight: 800,
-              lineHeight: 1.12,
-              letterSpacing: "-0.03em",
+              fontWeight: 700,
+              lineHeight: 1.15,
+              letterSpacing: "-0.025em",
               display: "flex",
               flexDirection: "column",
+              color: "#323338",
             }}
           >
             <span>Atur Budget Nikah &amp; Bulan Madu</span>
-            <span style={{ color: "#93A8FF" }}>
-              Tanpa Drama Bersama Pasangan
+            <span style={{ color: "#6161FF" }}>
+              Lebih Rapi Berdua Bersama Pasangan
             </span>
           </div>
           <div
             style={{
-              fontSize: "23px",
+              fontSize: "22px",
               lineHeight: 1.45,
-              color: "rgba(255,255,255,0.78)",
+              color: "#535768",
               maxWidth: "860px",
             }}
           >
-            Catat vendor, jadwal DP, dana dua keluarga, undangan online 12 tema,
-            rekap angpao, hingga dompet honeymoon multi-mata uang dalam satu
-            aplikasi offline-ready.
+            Kelola vendor, jadwal DP, dana 2 keluarga, undangan digital 12 tema,
+            angpao, hingga dompet honeymoon dalam satu ruang kerja modern.
           </div>
         </div>
 
-        {/* Bottom Feature Pills */}
+        {/* Bottom Multi-Status Work OS Pills */}
         <div
           style={{
             display: "flex",
             alignItems: "center",
-            gap: "14px",
+            gap: "12px",
             zIndex: 1,
           }}
         >
           {[
-            "Split Dana Keluarga",
-            "Undangan Online + RSVP",
-            "Dompet Honeymoon",
-            "Export PDF & Excel",
-          ].map((label) => (
+            { label: "Budget & Termin", bg: "#2A5C4E", color: "#FFFFFF" },
+            { label: "12 Tema Undangan", bg: "#9D50DD", color: "#FFFFFF" },
+            { label: "Angpao & Honeymoon", bg: "#FDAB3D", color: "#323338" },
+            { label: "Coba Demo Gratis →", bg: "#6161FF", color: "#FFFFFF" },
+          ].map((pill) => (
             <div
-              key={label}
+              key={pill.label}
               style={{
                 display: "flex",
                 alignItems: "center",
-                padding: "10px 20px",
-                borderRadius: "9999px",
-                background: "rgba(255,255,255,0.08)",
-                border: "1px solid rgba(255,255,255,0.14)",
+                padding: "12px 22px",
+                borderRadius: "40px",
+                background: pill.bg,
                 fontSize: "16px",
                 fontWeight: 600,
-                color: "rgba(255,255,255,0.92)",
+                color: pill.color,
               }}
             >
-              {label}
+              {pill.label}
             </div>
           ))}
         </div>

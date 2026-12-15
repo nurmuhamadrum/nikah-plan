@@ -1,38 +1,40 @@
+@import "../styles/design-tokens.css";
+
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
 
 @layer base {
   :root {
-    --background: 220 14% 96%; /* #F4F5F7 Gallery Light Gray */
-    --foreground: 220 16% 8%; /* #111317 Deep Charcoal Ink */
+    --background: 0 0% 100%; /* #ffffff Pure White Canvas */
+    --foreground: 230 6% 21%; /* #323338 Ink */
 
-    --card: 0 0% 100%; /* Pure White */
-    --card-foreground: 220 16% 8%;
+    --card: 0 0% 100%; /* #ffffff */
+    --card-foreground: 230 6% 21%; /* #323338 */
 
     --popover: 0 0% 100%;
-    --popover-foreground: 220 16% 8%;
+    --popover-foreground: 230 6% 21%;
 
-    --primary: 220 12% 9%; /* #141618 Deep Charcoal */
-    --primary-foreground: 0 0% 100%;
+    --primary: 240 100% 69%; /* #6161ff Electric Indigo */
+    --primary-foreground: 0 0% 100%; /* #ffffff */
 
-    --secondary: 229 90% 64%; /* #4F6BF6 Refined Indigo Accent */
-    --secondary-foreground: 0 0% 100%;
+    --secondary: 228 100% 97%; /* #f0f3ff Pastel Mist */
+    --secondary-foreground: 230 6% 21%; /* #323338 */
 
-    --muted: 220 14% 93%;
-    --muted-foreground: 215 12% 43%;
+    --muted: 228 100% 97%; /* #f0f3ff */
+    --muted-foreground: 229 11% 37%; /* #535768 Body */
 
-    --accent: 36 72% 56%; /* #E09F3E Warm Gold Accent */
-    --accent-foreground: 220 16% 8%;
+    --accent: 240 100% 93%; /* #dbdbff Pastel Lavender */
+    --accent-foreground: 230 6% 21%; /* #323338 */
 
-    --destructive: 6 76% 52%;
+    --destructive: 0 100% 73%; /* #ff7575 Stuck Pink / Error */
     --destructive-foreground: 0 0% 100%;
 
-    --border: 220 13% 90%;
-    --input: 220 13% 88%;
-    --ring: 220 12% 14%;
+    --border: 231 24% 89%; /* #dddfeb Hairline */
+    --input: 231 24% 89%; /* #dddfeb */
+    --ring: 240 100% 69%; /* #6161ff */
 
-    --radius: 1rem;
+    --radius: 0.75rem; /* 12px Mid-density card radius */
   }
 
   * {
@@ -43,21 +45,20 @@
     scroll-behavior: smooth;
     -webkit-tap-highlight-color: transparent;
     min-height: 100%;
-    background-color: #f4f5f7;
+    background-color: #ffffff;
     overscroll-behavior-y: none;
     overflow-x: clip;
   }
 
   body {
-    @apply text-foreground font-sans antialiased selection:bg-terracotta/20 selection:text-sage-800;
-    font-feature-settings: "ss01", "cv11";
+    @apply text-[#535768] font-sans antialiased selection:bg-[#dbdbff] selection:text-[#323338];
     min-height: 100dvh;
-    background-color: #f4f5f7;
+    background-color: #ffffff;
     overscroll-behavior-y: none;
     overflow-x: clip;
   }
 
-  /* Perbaikan bug 100dvh pada mode PWA standalone (iOS & Android) agar tidak menyisakan celah bawah */
+  /* Perbaikan bug 100dvh pada mode PWA standalone (iOS & Android) */
   @media (display-mode: standalone) {
     html {
       height: 100%;
@@ -78,97 +79,74 @@
 }
 
 @layer components {
-  /* Kanvas global: soft gallery light gray bersih sesuai referensi */
+  /* Kanvas global putih cerah sesuai DESIGN.md (monday.com) */
   .bg-canvas {
-    background-color: #f4f5f7;
+    background-color: #ffffff;
   }
 
-  /* Pola titik buku catatan planner (Hobonichi / wedding notebook grid) */
+  .bg-canvas-soft {
+    background-color: #f0f3ff;
+  }
+
+  /* Permukaan kartu putih dengan hairline #dddfeb */
+  .glass {
+    @apply border border-[#dddfeb] bg-white;
+  }
+
+  .glass-strong {
+    @apply border border-[#dddfeb] bg-white shadow-elevated;
+  }
+
+  /* Inverted Dark-Ink Panel sesuai DESIGN.md feature-card-ink (#323338) */
+  .bg-midnight-luxury {
+    background-color: #323338;
+  }
+
+  .bg-hero-band {
+    background-color: #323338;
+  }
+
+  /* Electric Indigo Primary CTA sesuai DESIGN.md button-primary (#6161ff) */
+  .bg-midnight-btn {
+    background-color: #6161ff;
+  }
+
+  .bg-midnight-btn:hover,
+  .bg-midnight-btn:active {
+    background-color: #5555df;
+  }
+
   .bg-planner-dots {
     background-image: radial-gradient(
       circle,
-      rgba(61, 82, 69, 0.14) 1px,
+      rgba(97, 97, 255, 0.14) 1px,
       transparent 1px
     );
     background-size: 24px 24px;
   }
 
-  /* Pola anyaman serat kertas linen diagonal tipis untuk kontras seksi */
   .bg-linen-weave {
-    background-image: repeating-linear-gradient(
-      -45deg,
-      rgba(61, 82, 69, 0.032) 0px,
-      rgba(61, 82, 69, 0.032) 1px,
-      transparent 1px,
-      transparent 10px
-    );
+    background-color: #f0f3ff;
   }
 
-  /* Tekstur grain halus (noise SVG inline, tanpa aset tambahan) */
   .grain-overlay {
-    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0.24 0 0 0 0 0.32 0 0 0 0 0.27 0 0 0 0.55 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
-    opacity: 0.045;
-    mix-blend-mode: multiply;
+    display: none;
   }
 
-  /* Permukaan kartu putih bersih */
-  .glass {
-    @apply border border-black/[0.06] bg-white;
-  }
-
-  .glass-strong {
-    @apply border border-black/[0.06] bg-white shadow-card;
-  }
-
-  /* Permukaan gelap romantis: Midnight Velvet (twilight slate-indigo + sentuhan pendar lembut indigo & emas hangat) */
-  .bg-midnight-luxury {
-    background-color: #141726;
-    background-image:
-      radial-gradient(90% 85% at 100% 0%, rgba(99, 124, 248, 0.34), transparent 62%),
-      radial-gradient(75% 75% at 0% 100%, rgba(224, 159, 62, 0.16), transparent 60%),
-      linear-gradient(145deg, #1b2038 0%, #141724 52%, #1d1b2c 100%);
-  }
-
-  /* Gradien satin halus untuk tombol pill & aksen gelap */
-  .bg-midnight-btn {
-    background-color: #181c2e;
-    background-image: linear-gradient(135deg, #181c2e 0%, #27304d 100%);
-  }
-
-  /* Border gradien beranimasi (dipakai kartu paket rekomendasi / widget hero) */
   .border-gradient-warm {
-    position: relative;
-    isolation: isolate;
+    border: 1.5px solid #6161ff;
   }
 
-  .border-gradient-warm::before {
-    content: "";
-    position: absolute;
-    inset: 0;
-    padding: 1.5px;
-    border-radius: inherit;
-    background: linear-gradient(120deg, #c87d55, #d4a359, #729682, #c87d55);
-    background-size: 300% 300%;
-    animation: gradient-pan 6s ease infinite;
-    -webkit-mask:
-      linear-gradient(#000 0 0) content-box,
-      linear-gradient(#000 0 0);
-    -webkit-mask-composite: xor;
-    mask-composite: exclude;
-    pointer-events: none;
-    z-index: -1;
-  }
-
-  /* Pola botani transparan untuk kartu gelap (dashboard hero card) */
   .pattern-leaves {
-    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120' viewBox='0 0 120 120' fill='none'%3E%3Cpath d='M90 28C82 14 70 10 62 12C68 22 76 30 90 28Z' stroke='%23F7F5F0' stroke-opacity='.12' stroke-width='1.2'/%3E%3Cpath d='M30 80C38 66 50 62 58 64C52 74 44 82 30 80Z' stroke='%23F7F5F0' stroke-opacity='.10' stroke-width='1.2'/%3E%3C/svg%3E");
+    background-image: none;
   }
 }
 
 @layer utilities {
+  /* Heavy Poppins display with tight negative tracking per monday.com DESIGN.md */
   .font-display {
-    font-family: var(--font-display), system-ui, sans-serif;
-    letter-spacing: -0.025em;
+    font-family: var(--font-display), "Poppins", system-ui, sans-serif;
+    letter-spacing: -0.02em;
   }
 
   .font-script {
@@ -179,11 +157,7 @@
   }
 
   .text-gradient-warm {
-    color: #4f6bf6;
-    background-image: linear-gradient(100deg, #141618 0%, #4f6bf6 100%);
-    -webkit-background-clip: text;
-    background-clip: text;
-    -webkit-text-fill-color: transparent;
+    color: #323338;
   }
 
   .mask-fade-x {
@@ -221,55 +195,6 @@
   50% {
     background-position: 100% 50%;
   }
-}
-
-@keyframes hero-glow-breathe {
-  0%,
-  100% {
-    transform: translate3d(0, 0, 0) scale(1);
-    opacity: 0.72;
-  }
-  50% {
-    transform: translate3d(0, -10px, 0) scale(1.06);
-    opacity: 1;
-  }
-}
-
-@keyframes hero-petal-drift {
-  0%,
-  100% {
-    transform: translate3d(0, 0, 0) rotate(var(--petal-rot, 0deg));
-    opacity: 0.55;
-  }
-  50% {
-    transform: translate3d(var(--petal-x, 10px), -16px, 0)
-      rotate(calc(var(--petal-rot, 0deg) + 14deg));
-    opacity: 0.92;
-  }
-}
-
-@keyframes hero-sparkle-twinkle {
-  0%,
-  100% {
-    transform: scale(0.8);
-    opacity: 0.25;
-  }
-  50% {
-    transform: scale(1.2);
-    opacity: 0.9;
-  }
-}
-
-.animate-hero-glow {
-  animation: hero-glow-breathe 9s ease-in-out infinite;
-}
-
-.animate-hero-petal {
-  animation: hero-petal-drift 8s ease-in-out infinite;
-}
-
-.animate-hero-sparkle {
-  animation: hero-sparkle-twinkle 4.5s ease-in-out infinite;
 }
 
 @media (prefers-reduced-motion: reduce) {

@@ -43,7 +43,7 @@ export function PaymentReminderButtons({
         target="_blank"
         rel="noopener noreferrer"
         title="Tambah pengingat ke Google Calendar"
-        className="inline-flex items-center gap-1 rounded-full border border-black/10 bg-white px-2 py-1 text-[10.5px] font-semibold text-[#141618] hover:border-[#4F6BF6] hover:text-[#4F6BF6] transition-colors"
+        className="inline-flex items-center gap-1 rounded-full border border-black/10 bg-white px-2 py-1 text-[10.5px] font-semibold text-[#323338] hover:border-[#6161ff] hover:text-[#6161ff] transition-colors"
       >
         <CalendarPlus className="h-3 w-3 shrink-0" />
         {!compact && <span>Google Cal</span>}
@@ -53,7 +53,7 @@ export function PaymentReminderButtons({
         type="button"
         onClick={handleDownloadIcs}
         title="Unduh file .ics (Apple Calendar / Outlook — alarm H-3 & H-1)"
-        className="inline-flex items-center gap-1 rounded-full border border-black/10 bg-white px-2 py-1 text-[10.5px] font-semibold text-[#141618] hover:border-[#4F6BF6] hover:text-[#4F6BF6] transition-colors"
+        className="inline-flex items-center gap-1 rounded-full border border-black/10 bg-white px-2 py-1 text-[10.5px] font-semibold text-[#323338] hover:border-[#6161ff] hover:text-[#6161ff] transition-colors"
       >
         <Calendar className="h-3 w-3 shrink-0" />
         <span>.ics</span>
