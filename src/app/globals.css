@@ -42,7 +42,6 @@
   }
 
   html {
-    scroll-behavior: smooth;
     -webkit-tap-highlight-color: transparent;
     min-height: 100%;
     background-color: #ffffff;

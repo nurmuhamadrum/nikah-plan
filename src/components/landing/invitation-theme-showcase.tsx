@@ -487,10 +487,7 @@ export function InvitationThemeShowcase() {
       </div>
 
       {/* DESKTOP VIEW (md+): Interactive 2-Column Split Stage (feature-card-elevated 24px) */}
-      <div
-        data-gsap="reveal"
-        className="hidden md:grid md:grid-cols-12 gap-6 rounded-[24px] border border-[#dddfeb] bg-white p-6 lg:p-7 shadow-elevated items-stretch"
-      >
+      <div className="hidden md:grid md:grid-cols-12 gap-6 rounded-[24px] border border-[#dddfeb] bg-white p-6 lg:p-7 shadow-elevated items-stretch">
         {/* Left Column: 4 Curated Theme Selector Cards (2x2) + Actions */}
         <div className="md:col-span-7 flex flex-col justify-between gap-5">
           <div className="grid grid-cols-2 gap-3.5">

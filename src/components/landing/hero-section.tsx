@@ -413,15 +413,14 @@ export function HeroSection({
         </div>
 
         {/* Pastel Mist Cushion (#f0f3ff) wrapping Elevated Wedding Work-OS Board + 4 Demo Tiles */}
-        <div data-gsap="parallax">
-          <motion.div
-            initial={{ opacity: 0, y: 18 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.55, delay: 0.22, ease: EASE }}
-            onMouseEnter={() => setIsPaused(true)}
-            onMouseLeave={() => setIsPaused(false)}
-            className="rounded-[24px] bg-[#f0f3ff] p-4 sm:p-7 space-y-6"
-          >
+        <motion.div
+          initial={{ opacity: 0, y: 18 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.55, delay: 0.22, ease: EASE }}
+          onMouseEnter={() => setIsPaused(true)}
+          onMouseLeave={() => setIsPaused(false)}
+          className="rounded-[24px] bg-[#f0f3ff] p-4 sm:p-7 space-y-6"
+        >
             {/* Elevated White Board Card (feature-card-elevated: 24px radius + diffuse blue-tinted shadow) */}
             <div className="overflow-hidden rounded-[24px] border border-[#dddfeb] bg-white shadow-elevated">
               {/* Board Top Bar */}
@@ -593,15 +592,12 @@ export function HeroSection({
                 </DemoLoadingLink>
               </div>
 
-              <div
-                data-gsap="stagger"
-                className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3"
-              >
+              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
                 {DEMO_MODULES.map((mod) => {
                   const Icon = mod.icon;
                   const isCardLoading = loadingModuleHref === mod.href;
                   return (
-                    <div key={mod.href} data-gsap="stagger-item">
+                    <div key={mod.href}>
                       <motion.div
                         whileHover={{ y: -4 }}
                         whileTap={{ scale: 0.98 }}
@@ -660,7 +656,6 @@ export function HeroSection({
               </div>
             </div>
           </motion.div>
-        </div>
       </div>
     </section>
   );

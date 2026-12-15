@@ -32,7 +32,7 @@ export function LandingScrollStage({
 
     mm.add("(prefers-reduced-motion: no-preference)", () => {
       const ctx = gsap.context(() => {
-        // 1. Scroll progress bar di puncak layar
+        // 1. Scroll progress bar di puncak layar (scrub: true karena Lenis sudah menghaluskan scroll)
         if (progressBarRef.current) {
           gsap.fromTo(
             progressBarRef.current,
@@ -40,11 +40,12 @@ export function LandingScrollStage({
             {
               scaleX: 1,
               ease: "none",
+              force3D: true,
               scrollTrigger: {
                 trigger: document.documentElement,
                 start: "top top",
                 end: "bottom bottom",
-                scrub: 0.2,
+                scrub: true,
               },
             }
           );
@@ -57,14 +58,15 @@ export function LandingScrollStage({
         );
         revealEls.forEach((el) => {
           gsap.from(el, {
-            y: 30,
+            y: 20,
             opacity: 0,
-            duration: 0.72,
+            duration: 0.55,
             ease: "power3.out",
+            force3D: true,
             clearProps: "transform",
             scrollTrigger: {
               trigger: el,
-              start: "top 86%",
+              start: "top 88%",
               once: true,
             },
           });
@@ -83,15 +85,16 @@ export function LandingScrollStage({
           if (items.length === 0) return;
 
           gsap.from(items, {
-            y: 28,
+            y: 20,
             opacity: 0,
-            duration: 0.65,
-            stagger: 0.1,
+            duration: 0.52,
+            stagger: 0.08,
             ease: "power3.out",
+            force3D: true,
             clearProps: "transform",
             scrollTrigger: {
               trigger: group,
-              start: "top 84%",
+              start: "top 88%",
               once: true,
             },
           });
@@ -104,15 +107,16 @@ export function LandingScrollStage({
         );
         scaleEls.forEach((el) => {
           gsap.from(el, {
-            y: 26,
-            scale: 0.96,
+            y: 20,
+            scale: 0.97,
             opacity: 0,
-            duration: 0.75,
+            duration: 0.58,
             ease: "power3.out",
+            force3D: true,
             clearProps: "transform",
             scrollTrigger: {
               trigger: el,
-              start: "top 86%",
+              start: "top 88%",
               once: true,
             },
           });
@@ -121,37 +125,6 @@ export function LandingScrollStage({
 
       return () => ctx.revert();
     });
-
-    // 5. Desktop-only subtle parallax pada Hero Work-OS Board
-    mm.add(
-      "(min-width: 1024px) and (prefers-reduced-motion: no-preference)",
-      () => {
-        const ctx = gsap.context(() => {
-          const parallaxEls = gsap.utils.toArray<HTMLElement>(
-            '[data-gsap="parallax"]',
-            root
-          );
-          parallaxEls.forEach((el) => {
-            gsap.fromTo(
-              el,
-              { y: 10 },
-              {
-                y: -14,
-                ease: "none",
-                scrollTrigger: {
-                  trigger: el,
-                  start: "top bottom",
-                  end: "bottom top",
-                  scrub: 0.75,
-                },
-              }
-            );
-          });
-        }, root);
-
-        return () => ctx.revert();
-      }
-    );
 
     return () => mm.revert();
   }, []);

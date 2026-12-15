@@ -26,12 +26,13 @@ export function SmoothScrollProvider() {
     ).matches;
     if (prefersReducedMotion) return;
 
+    ScrollTrigger.config({ ignoreMobileResize: true });
+
     const lenis = new Lenis({
-      lerp: 0.1,
-      duration: 1.1,
+      lerp: 0.14,
       smoothWheel: true,
       syncTouch: false,
-      wheelMultiplier: 0.95,
+      wheelMultiplier: 1.0,
     });
     lenisRef.current = lenis;
 
