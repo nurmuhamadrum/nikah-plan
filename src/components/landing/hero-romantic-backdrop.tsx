@@ -40,7 +40,7 @@ const HERO_FLOATING_ITEMS: FloatingPetalItem[] = [
     kind: "petal",
     className: "hidden sm:block top-[38%] left-[5%] h-4 w-4",
     color: "#C7D2FE",
-    stroke: "#4F6BF6",
+    stroke: "#6161ff",
     rotate: 35,
     driftX: 12,
     duration: 10,
@@ -60,9 +60,9 @@ const HERO_FLOATING_ITEMS: FloatingPetalItem[] = [
   {
     id: "s1",
     kind: "sparkle",
-    className: "top-14 left-[24%] h-3 w-3 text-[#E09F3E]",
-    color: "#E09F3E",
-    stroke: "#E09F3E",
+    className: "top-14 left-[24%] h-3 w-3 text-[#6161ff]",
+    color: "#6161ff",
+    stroke: "#6161ff",
     rotate: 0,
     driftX: 0,
     duration: 4.2,
@@ -71,9 +71,9 @@ const HERO_FLOATING_ITEMS: FloatingPetalItem[] = [
   {
     id: "s2",
     kind: "sparkle",
-    className: "top-12 right-[23%] h-3.5 w-3.5 text-[#4F6BF6]",
-    color: "#4F6BF6",
-    stroke: "#4F6BF6",
+    className: "top-12 right-[23%] h-3.5 w-3.5 text-[#6161ff]",
+    color: "#6161ff",
+    stroke: "#6161ff",
     rotate: 0,
     driftX: 0,
     duration: 5.1,
@@ -82,9 +82,9 @@ const HERO_FLOATING_ITEMS: FloatingPetalItem[] = [
   {
     id: "s3",
     kind: "sparkle",
-    className: "hidden md:block top-[42%] left-[16%] h-2.5 w-2.5 text-[#E09F3E]",
-    color: "#E09F3E",
-    stroke: "#E09F3E",
+    className: "hidden md:block top-[42%] left-[16%] h-2.5 w-2.5 text-[#6161ff]",
+    color: "#6161ff",
+    stroke: "#6161ff",
     rotate: 0,
     driftX: 0,
     duration: 4.8,
@@ -126,7 +126,7 @@ export function HeroRomanticBackdrop() {
         viewBox="0 0 180 260"
         fill="none"
         xmlns="http://www.w3.org/2000/svg"
-        className="hidden lg:block absolute top-6 -left-6 h-64 w-44 text-[#4F6BF6]/[0.14]"
+        className="hidden lg:block absolute top-6 -left-6 h-64 w-44 text-[#6161ff]/[0.14]"
       >
         <path
           d="M12 248C42 186 78 124 148 22"
@@ -168,7 +168,7 @@ export function HeroRomanticBackdrop() {
         viewBox="0 0 180 260"
         fill="none"
         xmlns="http://www.w3.org/2000/svg"
-        className="hidden lg:block absolute top-6 -right-6 h-64 w-44 -scale-x-100 text-[#E09F3E]/[0.18]"
+        className="hidden lg:block absolute top-6 -right-6 h-64 w-44 -scale-x-100 text-[#6161ff]/[0.18]"
       >
         <path
           d="M12 248C42 186 78 124 148 22"

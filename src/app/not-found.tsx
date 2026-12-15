@@ -36,19 +36,19 @@ export default function NotFound() {
         <Card className="rounded-[2rem] border-black/[0.06] bg-white shadow-lift">
           <CardContent className="p-6 sm:p-7 text-center space-y-4">
             <div className="flex items-center justify-center gap-3">
-              <div className="flex h-11 w-11 items-center justify-center rounded-2xl border border-black/[0.06] bg-[#F4F5F7]">
-                <Compass className="h-5 w-5 text-[#4F6BF6] stroke-[1.9]" />
+              <div className="flex h-11 w-11 items-center justify-center rounded-2xl border border-black/[0.06] bg-[#f0f3ff]">
+                <Compass className="h-5 w-5 text-[#6161ff] stroke-[1.9]" />
               </div>
-              <span className="select-none font-display text-4xl sm:text-5xl font-bold leading-none tracking-tight text-[#141618]">
+              <span className="select-none font-display text-4xl sm:text-5xl font-bold leading-none tracking-tight text-[#323338]">
                 404
               </span>
             </div>
 
             <div className="space-y-1.5">
-              <h1 className="font-display text-xl sm:text-2xl font-bold text-[#141618] leading-snug">
+              <h1 className="font-display text-xl sm:text-2xl font-bold text-[#323338] leading-snug">
                 Halaman Tidak Ditemukan
               </h1>
-              <p className="mx-auto max-w-xs text-xs sm:text-sm leading-relaxed text-[#5F6978]">
+              <p className="mx-auto max-w-xs text-xs sm:text-sm leading-relaxed text-[#535768]">
                 Tautan mungkin salah ketik, sudah berubah, atau undangan digital
                 masih berstatus <em>Draft</em>.
               </p>
@@ -72,9 +72,9 @@ export default function NotFound() {
                     <Link
                       key={item.href}
                       href={item.href}
-                      className="inline-flex items-center gap-1.5 rounded-full border border-black/[0.08] bg-[#F4F5F7] px-3 py-1.5 text-[11.5px] font-semibold text-[#141618] transition-colors hover:bg-[#ECEEF2]"
+                      className="inline-flex items-center gap-1.5 rounded-full border border-black/[0.08] bg-[#f0f3ff] px-3 py-1.5 text-[11.5px] font-semibold text-[#323338] transition-colors hover:bg-[#ECEEF2]"
                     >
-                      <Icon className="h-3.5 w-3.5 text-[#4F6BF6]" />
+                      <Icon className="h-3.5 w-3.5 text-[#6161ff]" />
                       {item.label}
                     </Link>
                   );

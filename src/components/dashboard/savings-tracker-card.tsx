@@ -46,7 +46,7 @@ const CONTRIBUTOR_META: Record<
 > = {
   GROOM: {
     label: "Pihak Pria",
-    badgeClass: "bg-[#EEF2FF] text-[#4F6BF6] border-[#4F6BF6]/20",
+    badgeClass: "bg-[#f0f3ff] text-[#6161ff] border-[#6161ff]/20",
   },
   BRIDE: {
     label: "Pihak Wanita",
@@ -289,14 +289,14 @@ export function SavingsTrackerCard({
         {/* Header */}
         <div className="flex flex-wrap items-start justify-between gap-2.5">
           <div className="flex items-start gap-2.5">
-            <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-2xl bg-[#EEF2FF] text-[#4F6BF6]">
+            <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-2xl bg-[#f0f3ff] text-[#6161ff]">
               <PiggyBank className="h-5 w-5" />
             </span>
             <div>
-              <h2 className="font-display text-base font-bold text-[#141618]">
+              <h2 className="font-display text-base font-bold text-[#323338]">
                 Tabungan Menuju Hari-H &amp; Cashflow
               </h2>
-              <p className="text-xs text-[#5F6978]">
+              <p className="text-xs text-[#535768]">
                 Bandingkan pemasukan tabungan bulanan dengan jatuh tempo termin
                 vendor.
               </p>
@@ -338,9 +338,9 @@ export function SavingsTrackerCard({
         {showTargetForm && (
           <form
             onSubmit={handleSaveMonthlyTarget}
-            className="rounded-2xl border border-[#4F6BF6]/20 bg-[#F4F5F7] p-4 space-y-3"
+            className="rounded-2xl border border-[#6161ff]/20 bg-[#f0f3ff] p-4 space-y-3"
           >
-            <p className="text-xs font-bold text-[#141618]">
+            <p className="text-xs font-bold text-[#323338]">
               Target Menabung per Bulan (untuk Proyeksi Cashflow)
             </p>
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
@@ -364,9 +364,9 @@ export function SavingsTrackerCard({
               </div>
             </div>
             <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-3 pt-1">
-              <div className="flex items-center justify-between lg:block rounded-xl bg-white lg:bg-transparent border border-black/[0.06] lg:border-0 px-3 py-2 lg:p-0 text-xs text-[#5F6978]">
+              <div className="flex items-center justify-between lg:block rounded-xl bg-white lg:bg-transparent border border-black/[0.06] lg:border-0 px-3 py-2 lg:p-0 text-xs text-[#535768]">
                 <span>Total target:</span>{" "}
-                <strong className="text-[#141618] tabular-nums">
+                <strong className="text-[#323338] tabular-nums">
                   {formatIDR(
                     (Number(targetGroom) || 0) + (Number(targetBride) || 0)
                   )}
@@ -401,9 +401,9 @@ export function SavingsTrackerCard({
         {showAddForm && (
           <form
             onSubmit={handleAddSavingEntry}
-            className="rounded-2xl border border-black/[0.08] bg-[#F4F5F7] p-4 space-y-3"
+            className="rounded-2xl border border-black/[0.08] bg-[#f0f3ff] p-4 space-y-3"
           >
-            <p className="text-xs font-bold text-[#141618]">
+            <p className="text-xs font-bold text-[#323338]">
               Catat Setoran Tabungan Baru
             </p>
             <div className="flex flex-wrap gap-1.5">
@@ -416,7 +416,7 @@ export function SavingsTrackerCard({
                     className={`rounded-full px-3 py-1 text-xs font-semibold transition-colors ${
                       contributor === key
                         ? "bg-midnight-btn text-white"
-                        : "bg-white border border-black/10 text-[#5F6978]"
+                        : "bg-white border border-black/10 text-[#535768]"
                     }`}
                   >
                     {CONTRIBUTOR_META[key].label}
@@ -479,25 +479,25 @@ export function SavingsTrackerCard({
 
         {/* KPI Ringkas Tabungan */}
         <div className="grid grid-cols-1 lg:grid-cols-3 gap-2.5">
-          <div className="rounded-2xl bg-[#F4F5F7] p-3.5">
-            <p className="text-[11px] text-[#5F6978]">Tabungan Terkumpul</p>
-            <p className="font-display text-lg font-bold text-[#141618] tabular-nums mt-0.5">
+          <div className="rounded-2xl bg-[#f0f3ff] p-3.5">
+            <p className="text-[11px] text-[#535768]">Tabungan Terkumpul</p>
+            <p className="font-display text-lg font-bold text-[#323338] tabular-nums mt-0.5">
               {formatIDR(totalSaved)}
             </p>
           </div>
-          <div className="rounded-2xl bg-[#F4F5F7] p-3.5">
-            <p className="text-[11px] text-[#5F6978]">Target Nabung / Bulan</p>
-            <p className="font-display text-lg font-bold text-[#4F6BF6] tabular-nums mt-0.5">
+          <div className="rounded-2xl bg-[#f0f3ff] p-3.5">
+            <p className="text-[11px] text-[#535768]">Target Nabung / Bulan</p>
+            <p className="font-display text-lg font-bold text-[#6161ff] tabular-nums mt-0.5">
               {monthlyTargetTotal > 0 ? formatIDR(monthlyTargetTotal) : "Belum diatur"}
             </p>
           </div>
-          <div className="rounded-2xl bg-[#F4F5F7] p-3.5">
-            <p className="text-[11px] text-[#5F6978]">
+          <div className="rounded-2xl bg-[#f0f3ff] p-3.5">
+            <p className="text-[11px] text-[#535768]">
               Cakupan Sisa Kewajiban
             </p>
-            <p className="font-display text-lg font-bold text-[#141618] tabular-nums mt-0.5">
+            <p className="font-display text-lg font-bold text-[#323338] tabular-nums mt-0.5">
               {coveragePct}%{" "}
-              <span className="text-[11px] font-normal text-[#5F6978]">
+              <span className="text-[11px] font-normal text-[#535768]">
                 ({formatIDR(remainingObligation)})
               </span>
             </p>
@@ -507,8 +507,8 @@ export function SavingsTrackerCard({
         {/* Proyeksi Cashflow 4 Bulan ke Depan */}
         <div className="space-y-2.5 pt-1">
           <div className="flex flex-wrap items-center justify-between gap-2">
-            <p className="inline-flex items-center gap-1.5 text-xs font-bold text-[#141618]">
-              <CalendarClock className="h-3.5 w-3.5 text-[#4F6BF6]" />
+            <p className="inline-flex items-center gap-1.5 text-xs font-bold text-[#323338]">
+              <CalendarClock className="h-3.5 w-3.5 text-[#6161ff]" />
               Proyeksi Cashflow 4 Bulan Ke Depan
             </p>
             {hasDeficitAlert ? (
@@ -535,7 +535,7 @@ export function SavingsTrackerCard({
                 }`}
               >
                 <div className="flex items-center justify-between gap-1">
-                  <span className="text-[11px] font-bold text-[#141618]">
+                  <span className="text-[11px] font-bold text-[#323338]">
                     {m.label}
                   </span>
                   {m.dueThisMonth > 0 ? (
@@ -547,15 +547,15 @@ export function SavingsTrackerCard({
                   ) : null}
                 </div>
                 <div className="space-y-0.5 text-[10.5px]">
-                  <p className="text-[#5F6978]">
+                  <p className="text-[#535768]">
                     Tagihan:{" "}
-                    <strong className="text-[#141618] tabular-nums">
+                    <strong className="text-[#323338] tabular-nums">
                       {m.dueThisMonth > 0 ? formatIDR(m.dueThisMonth) : "Rp0"}
                     </strong>
                   </p>
-                  <p className="text-[#5F6978]">
+                  <p className="text-[#535768]">
                     Proyeksi:{" "}
-                    <strong className="text-[#4F6BF6] tabular-nums">
+                    <strong className="text-[#6161ff] tabular-nums">
                       {formatIDR(m.projectedSavings)}
                     </strong>
                   </p>
@@ -573,7 +573,7 @@ export function SavingsTrackerCard({
         {/* 4 Setoran Terakhir */}
         {savings.length > 0 && (
           <div className="space-y-1.5 pt-2 border-t border-black/[0.06]">
-            <p className="text-[11px] font-semibold text-[#5F6978]">
+            <p className="text-[11px] font-semibold text-[#535768]">
               Setoran Tabungan Terbaru ({savings.length})
             </p>
             <div className="space-y-1.5">
@@ -583,7 +583,7 @@ export function SavingsTrackerCard({
                   className="flex items-center justify-between gap-2 rounded-xl border border-black/[0.05] bg-[#FAFAFB] px-3 py-2 text-xs"
                 >
                   <div className="min-w-0 flex items-center gap-2 flex-wrap">
-                    <span className="font-bold text-[#141618] tabular-nums">
+                    <span className="font-bold text-[#323338] tabular-nums">
                       +{formatIDR(Number(entry.amount))}
                     </span>
                     <span
@@ -593,7 +593,7 @@ export function SavingsTrackerCard({
                     >
                       {CONTRIBUTOR_META[entry.contributor].label}
                     </span>
-                    <span className="text-[11px] text-[#5F6978] truncate">
+                    <span className="text-[11px] text-[#535768] truncate">
                       {entry.entry_month}
                       {entry.notes ? ` · ${entry.notes}` : ""}
                     </span>

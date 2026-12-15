@@ -43,18 +43,18 @@ export function PwaInstallCard() {
   };
 
   return (
-    <Card className="rounded-3xl border border-[#4F6BF6]/20 bg-gradient-to-br from-[#F7F9FF] via-white to-[#FFFBF2] shadow-card overflow-hidden">
+    <Card className="rounded-3xl border border-[#6161ff]/20 bg-gradient-to-br from-[#F7F9FF] via-white to-[#FFFBF2] shadow-card overflow-hidden">
       <CardContent className="p-5 space-y-3.5">
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3.5">
           <div className="flex items-start gap-3 min-w-0">
-            <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-2xl bg-midnight-btn text-[#E09F3E] shadow-sm">
+            <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-[8px] bg-[#6161ff] text-[#dbdbff]">
               <Smartphone className="h-5 w-5" />
             </span>
             <div className="min-w-0 space-y-0.5">
-              <p className="font-display text-sm sm:text-base font-bold text-[#141618]">
+              <p className="font-display text-sm sm:text-base font-bold text-[#323338]">
                 Pasang Aplikasi NikahPlan (PWA)
               </p>
-              <p className="text-xs text-[#5F6978] leading-relaxed">
+              <p className="text-xs text-[#535768] leading-relaxed">
                 Akses layar penuh lebih cepat dari Home Screen &amp; tetap bisa
                 mencatat pengeluaran saat offline.
               </p>
@@ -100,7 +100,7 @@ export function PwaInstallCard() {
           <div className="rounded-2xl border border-black/[0.06] bg-white/90 p-3.5 text-xs text-[#3F4856] space-y-2">
             {isIosSafari ? (
               <>
-                <p className="font-semibold text-[#141618]">
+                <p className="font-semibold text-[#323338]">
                   Cara pasang di iPhone / iPad (Safari):
                 </p>
                 <ol className="list-decimal list-inside space-y-1 leading-relaxed">
@@ -118,7 +118,7 @@ export function PwaInstallCard() {
               </>
             ) : (
               <>
-                <p className="font-semibold text-[#141618]">
+                <p className="font-semibold text-[#323338]">
                   Cara pasang dari browser Anda:
                 </p>
                 <ol className="list-decimal list-inside space-y-1 leading-relaxed">

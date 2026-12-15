@@ -2,14 +2,14 @@
 // Dipakai oleh komponen <LogoMark />, ImageResponse (OG / splash) dan skrip generator ikon PWA.
 // File .mjs agar bisa diimpor langsung oleh Node (scripts/) maupun bundler Next.js.
 
-/** Palet resmi logo. */
+/** Palet resmi logo (monday.com DESIGN.md: Ink #323338 + Electric Indigo #6161FF). */
 export const LOGO_COLORS = {
-  light: { left: "#161C32", right: "#3B6FF0" },
-  dark: { left: "#FFFFFF", right: "#3566E0" },
+  light: { left: "#323338", right: "#6161FF" },
+  dark: { left: "#FFFFFF", right: "#6161FF" },
 };
 
-/** Warna latar solid Midnight Velvet (manifest, splash, ikon maskable). */
-export const BRAND_NAVY = "#141726";
+/** Warna latar solid Surface Ink (manifest, splash, ikon maskable). */
+export const BRAND_NAVY = "#323338";
 
 /** Bounding box logo (pad 10 unit di sekeliling ikon). */
 export const LOGO_VIEWBOX = { x: 188, y: 228, width: 574, height: 432 };

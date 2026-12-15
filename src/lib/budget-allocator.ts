@@ -65,7 +65,7 @@ export function buildSmartWeddingAllocations(
       name: "Dekorasi & Lighting",
       icon: "flower",
       percentage: decorPct,
-      color: "#4F6BF6",
+      color: "#6161ff",
     },
     {
       name: "Dokumentasi",
@@ -77,7 +77,7 @@ export function buildSmartWeddingAllocations(
       name: "Busana & MUA",
       icon: "shirt",
       percentage: attirePct,
-      color: "#E09F3E",
+      color: "#fdab3d",
     },
     {
       name: "Seserahan, Mahar & WO",

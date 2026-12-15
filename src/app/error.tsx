@@ -39,10 +39,10 @@ export default function GlobalAppError({
             </div>
 
             <div className="space-y-1.5">
-              <h1 className="font-display text-xl sm:text-2xl font-bold text-[#141618]">
+              <h1 className="font-display text-xl sm:text-2xl font-bold text-[#323338]">
                 Terjadi Kendala Sementara
               </h1>
-              <p className="mx-auto max-w-xs text-xs sm:text-sm leading-relaxed text-[#5F6978]">
+              <p className="mx-auto max-w-xs text-xs sm:text-sm leading-relaxed text-[#535768]">
                 Halaman mengalami gangguan saat dimuat. Data Anda tetap aman —
                 silakan muat ulang atau kembali ke beranda.
               </p>

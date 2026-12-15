@@ -1120,7 +1120,7 @@ export function UndanganClient({
                                           {item.name}
                                         </p>
                                         {item.isNew && (
-                                          <span className="shrink-0 rounded-full bg-[#4F6BF6] px-1.5 py-0.5 text-[9px] font-bold uppercase tracking-wider text-white">
+                                          <span className="shrink-0 rounded-full bg-[#6161ff] px-1.5 py-0.5 text-[9px] font-bold uppercase tracking-wider text-white">
                                             Baru
                                           </span>
                                         )}
@@ -2197,7 +2197,7 @@ export function UndanganClient({
                             className={`rounded-full px-2.5 py-1 text-[11px] font-semibold transition-colors ${
                               rsvpFilter === f.id
                                 ? "bg-midnight-btn text-white"
-                                : "bg-[#F4F5F7] text-[#5F6978] hover:text-[#141618]"
+                                : "bg-[#f0f3ff] text-[#535768] hover:text-[#323338]"
                             }`}
                           >
                             {f.label}
@@ -2208,7 +2208,7 @@ export function UndanganClient({
                   )}
 
                   {filteredRsvps.length === 0 ? (
-                    <p className="rounded-2xl border border-dashed border-black/10 py-6 text-center text-xs text-[#5F6978]">
+                    <p className="rounded-2xl border border-dashed border-black/10 py-6 text-center text-xs text-[#535768]">
                       Tidak ada ucapan RSVP yang cocok dengan filter pencarian.
                     </p>
                   ) : (
@@ -2261,9 +2261,9 @@ export function UndanganClient({
 
                   {filteredRsvps.length > RSVP_PAGE_SIZE && (
                     <div className="flex flex-col sm:flex-row items-center justify-between gap-2 pt-2 border-t border-black/[0.06]">
-                      <span className="text-[11px] text-[#5F6978]">
+                      <span className="text-[11px] text-[#535768]">
                         Menampilkan{" "}
-                        <strong className="text-[#141618]">
+                        <strong className="text-[#323338]">
                           {(safeRsvpPage - 1) * RSVP_PAGE_SIZE + 1}–
                           {Math.min(
                             safeRsvpPage * RSVP_PAGE_SIZE,
@@ -2271,7 +2271,7 @@ export function UndanganClient({
                           )}
                         </strong>{" "}
                         dari{" "}
-                        <strong className="text-[#141618]">
+                        <strong className="text-[#323338]">
                           {filteredRsvps.length}
                         </strong>{" "}
                         ucapan
@@ -2290,7 +2290,7 @@ export function UndanganClient({
                           <ChevronLeft className="h-3.5 w-3.5" />
                           Sebelumnya
                         </Button>
-                        <span className="px-2 text-[11px] font-semibold text-[#141618] tabular-nums">
+                        <span className="px-2 text-[11px] font-semibold text-[#323338] tabular-nums">
                           Hal. {safeRsvpPage} / {rsvpTotalPages}
                         </span>
                         <Button

@@ -20,15 +20,12 @@ export async function GET() {
           flexDirection: "column",
           alignItems: "center",
           justifyContent: "center",
-          backgroundColor: "#141726",
-          backgroundImage:
-            "radial-gradient(circle at 88% 12%, rgba(79, 107, 246, 0.34), transparent 48%), radial-gradient(circle at 12% 88%, rgba(79, 107, 246, 0.22), transparent 50%), linear-gradient(155deg, #1B2038 0%, #141724 55%, #1D1B2C 100%)",
+          backgroundColor: "#323338",
           fontFamily: "sans-serif",
           color: "#FFFFFF",
           position: "relative",
         }}
       >
-        {/* Logo brand resmi — tanpa kotak */}
         {/* eslint-disable-next-line @next/next/no-img-element */}
         <img
           src={LOGO_DATA_URI}
@@ -38,35 +35,34 @@ export async function GET() {
           style={{ marginBottom: 44 }}
         />
 
-        {/* Brand Wordmark */}
         <div
           style={{
             display: "flex",
             fontSize: 78,
-            fontWeight: 800,
-            letterSpacing: "-0.03em",
+            fontWeight: 700,
+            letterSpacing: "-0.02em",
             color: "#FFFFFF",
           }}
         >
           Nikah
-          <span style={{ color: "#6F94FF" }}>Plan</span>
+          <span style={{ color: "#6161FF" }}>Plan</span>
         </div>
 
-        {/* Subtitle */}
         <div
           style={{
             display: "flex",
-            marginTop: 18,
-            fontSize: 30,
-            color: "rgba(255, 255, 255, 0.72)",
-            letterSpacing: "0.08em",
-            textTransform: "uppercase",
+            marginTop: 22,
+            gap: 14,
+            alignItems: "center",
           }}
         >
-          From &ldquo;I Do&rdquo; to Honeymoon
+          <div style={{ width: 16, height: 16, borderRadius: 999, background: "#FF7575" }} />
+          <div style={{ width: 16, height: 16, borderRadius: 999, background: "#FDAB3D" }} />
+          <div style={{ width: 16, height: 16, borderRadius: 999, background: "#FFCC00" }} />
+          <div style={{ width: 16, height: 16, borderRadius: 999, background: "#2A5C4E" }} />
+          <div style={{ width: 16, height: 16, borderRadius: 999, background: "#6161FF" }} />
         </div>
 
-        {/* Bottom Fine Gold Line */}
         <div
           style={{
             position: "absolute",
@@ -82,18 +78,17 @@ export async function GET() {
               width: 120,
               height: 4,
               borderRadius: 999,
-              background:
-                "linear-gradient(90deg, rgba(79,107,246,0.2) 0%, #6F94FF 50%, rgba(79,107,246,0.2) 100%)",
+              background: "#6161FF",
             }}
           />
           <div
             style={{
-              fontSize: 22,
-              color: "rgba(255, 255, 255, 0.45)",
-              letterSpacing: "0.04em",
+              fontSize: 24,
+              color: "#DBDBFF",
+              letterSpacing: "0.02em",
             }}
           >
-            Wedding &amp; Honeymoon Budget Planner
+            Wedding &amp; Honeymoon Work OS
           </div>
         </div>
       </div>

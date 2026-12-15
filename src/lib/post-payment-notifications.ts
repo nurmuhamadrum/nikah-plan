@@ -48,19 +48,19 @@ async function sendBackupEmail(
 
     if (resendApiKey) {
       const html = `
-        <div style="font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; max-width: 520px; margin: 0 auto; color: #141618;">
+        <div style="font-family: -apple-system, BlinkMacSystemFont, 'Poppins', 'Segoe UI', sans-serif; max-width: 520px; margin: 0 auto; color: #323338;">
           <h2 style="margin-bottom: 8px;">Selamat ${params.name}! Pembayaran NikahPlan Berhasil 🎉</h2>
-          <p style="color: #5F6978; font-size: 14px; line-height: 1.6;">
+          <p style="color: #535768; font-size: 14px; line-height: 1.6;">
             Paket <strong>${params.planName}</strong> (Order <code>${params.orderId}</code>) sudah aktif di akun <strong>${params.email}</strong>.
           </p>
           <p style="margin: 24px 0;">
-            <a href="${params.accessUrl}" style="display: inline-block; background: #141726; color: #FFFFFF; padding: 12px 22px; border-radius: 999px; text-decoration: none; font-weight: 600; font-size: 14px;">
+            <a href="${params.accessUrl}" style="display: inline-block; background: #6161ff; color: #FFFFFF; padding: 12px 24px; border-radius: 40px; text-decoration: none; font-weight: 500; font-size: 14px;">
               ${params.passwordSetRequired ? "Buat Password & Masuk Workspace" : "Masuk ke Workspace"}
             </a>
           </p>
           ${
             params.inviteUrl
-              ? `<p style="color: #5F6978; font-size: 13px; line-height: 1.6;">
+              ? `<p style="color: #535768; font-size: 13px; line-height: 1.6;">
                   <strong>Undang Pasangan Gratis:</strong><br/>
                   Bagikan tautan ini ke pasangan Anda agar bisa kolaborasi di workspace yang sama:<br/>
                   <a href="${params.inviteUrl}">${params.inviteUrl}</a>

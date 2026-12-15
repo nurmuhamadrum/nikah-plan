@@ -664,13 +664,13 @@ export function GuestShareManager({
             <Badge variant="softTerracotta" className="mb-1.5">
               Personalisasi Tamu
             </Badge>
-            <h2 className="font-display text-lg font-bold text-[#141618]">
+            <h2 className="font-display text-lg font-bold text-[#323338]">
               Kirim Undangan Personal via WhatsApp
             </h2>
-            <p className="text-xs text-[#5F6978] mt-0.5 leading-relaxed">
+            <p className="text-xs text-[#535768] mt-0.5 leading-relaxed">
               Tambahkan tamu satu per satu, impor dari Excel/CSV, atau tempel
               daftar sekaligus. Setiap tamu otomatis mendapat tautan unik{" "}
-              <code className="font-mono text-[#141618]">?to=...</code> &amp;
+              <code className="font-mono text-[#323338]">?to=...</code> &amp;
               pesan siap kirim.
             </p>
           </div>
@@ -702,16 +702,16 @@ export function GuestShareManager({
               transition={{ duration: 0.2 }}
               className="overflow-hidden"
             >
-              <div className="rounded-2xl border border-black/[0.08] bg-[#F4F5F7] p-4 space-y-3.5">
+              <div className="rounded-2xl border border-black/[0.08] bg-[#f0f3ff] p-4 space-y-3.5">
                 <div className="flex flex-wrap items-center justify-between gap-2">
-                  <div className="flex items-center gap-1.5 text-xs font-bold text-[#141618]">
-                    <MessageSquareText className="h-4 w-4 text-[#4F6BF6]" />
+                  <div className="flex items-center gap-1.5 text-xs font-bold text-[#323338]">
+                    <MessageSquareText className="h-4 w-4 text-[#6161ff]" />
                     Gaya Pesan WhatsApp
                   </div>
                   <button
                     type="button"
                     onClick={() => setCustomTemplate(activeTemplatePreset.body)}
-                    className="inline-flex items-center gap-1 text-[11px] font-semibold text-[#5F6978] hover:text-[#141618]"
+                    className="inline-flex items-center gap-1 text-[11px] font-semibold text-[#535768] hover:text-[#323338]"
                   >
                     <RotateCcw className="h-3 w-3" />
                     Reset ke Bawaan
@@ -732,14 +732,14 @@ export function GuestShareManager({
                         }}
                         className={`rounded-xl border px-3 py-2 text-left transition-all ${
                           active
-                            ? "border-[#141618] bg-midnight-btn text-white shadow-sm"
-                            : "border-black/[0.08] bg-white text-[#141618] hover:border-black/20"
+                            ? "border-[#323338] bg-midnight-btn text-white shadow-sm"
+                            : "border-black/[0.08] bg-white text-[#323338] hover:border-black/20"
                         }`}
                       >
                         <p className="text-xs font-bold">{preset.label}</p>
                         <p
                           className={`text-[10.5px] mt-0.5 ${
-                            active ? "text-white/75" : "text-[#5F6978]"
+                            active ? "text-white/75" : "text-[#535768]"
                           }`}
                         >
                           {preset.description}
@@ -752,10 +752,10 @@ export function GuestShareManager({
                 <div className="grid grid-cols-1 lg:grid-cols-2 gap-3 items-start">
                   <div className="space-y-1.5">
                     <div className="flex min-h-5 items-center justify-between gap-2">
-                      <Label className="text-[11.5px] font-semibold text-[#141618] whitespace-nowrap">
+                      <Label className="text-[11.5px] font-semibold text-[#323338] whitespace-nowrap">
                         Edit Teks Pesan
                       </Label>
-                      <span className="text-[10.5px] text-[#5F6978] font-mono truncate">
+                      <span className="text-[10.5px] text-[#535768] font-mono truncate">
                         {"{nama}"} · {"{mempelai}"} · {"{link}"}
                       </span>
                     </div>
@@ -763,17 +763,17 @@ export function GuestShareManager({
                       rows={6}
                       value={customTemplate}
                       onChange={(e) => setCustomTemplate(e.target.value)}
-                      className="w-full rounded-xl border border-black/10 bg-white p-3 text-xs leading-relaxed text-[#141618] focus:outline-none focus:ring-2 focus:ring-[#4F6BF6]/30"
+                      className="w-full rounded-xl border border-black/10 bg-white p-3 text-xs leading-relaxed text-[#323338] focus:outline-none focus:ring-2 focus:ring-[#6161ff]/30"
                     />
                   </div>
 
                   <div className="space-y-1.5">
                     <div className="flex min-h-5 items-center justify-between gap-2">
-                      <Label className="text-[11.5px] font-semibold text-[#141618] truncate">
+                      <Label className="text-[11.5px] font-semibold text-[#323338] truncate">
                         Pratinjau Pesan (Contoh: {previewGuestName})
                       </Label>
                     </div>
-                    <div className="h-[154px] overflow-y-auto rounded-xl border border-emerald-200/80 bg-[#E7F8EE] p-3 text-[11.5px] leading-relaxed text-[#141618] whitespace-pre-wrap">
+                    <div className="h-[154px] overflow-y-auto rounded-xl border border-emerald-200/80 bg-[#E7F8EE] p-3 text-[11.5px] leading-relaxed text-[#323338] whitespace-pre-wrap">
                       {previewMessage}
                     </div>
                   </div>
@@ -784,7 +784,7 @@ export function GuestShareManager({
         </AnimatePresence>
 
         {/* 3 Mode Input Tamu (Segmented Pill Switcher) */}
-        <div className="rounded-2xl border border-black/[0.06] bg-[#F4F5F7]/80 p-3.5 sm:p-4 space-y-4">
+        <div className="rounded-2xl border border-black/[0.06] bg-[#f0f3ff]/80 p-3.5 sm:p-4 space-y-4">
           <div className="grid grid-cols-3 gap-1 rounded-full bg-white p-1 border border-black/[0.06]">
             {(
               [
@@ -803,7 +803,7 @@ export function GuestShareManager({
                   className={`flex items-center justify-center gap-1 sm:gap-1.5 rounded-full py-2 px-1.5 sm:px-2 text-[11px] sm:text-xs font-semibold transition-all ${
                     active
                       ? "bg-midnight-btn text-white shadow-sm"
-                      : "text-[#5F6978] hover:text-[#141618]"
+                      : "text-[#535768] hover:text-[#323338]"
                   }`}
                 >
                   <Icon className="h-3.5 w-3.5 shrink-0" />
@@ -822,7 +822,7 @@ export function GuestShareManager({
                   <div className="flex h-5 items-center justify-between gap-2">
                     <Label
                       htmlFor="single-guest-name"
-                      className="text-xs font-semibold text-[#141618] whitespace-nowrap"
+                      className="text-xs font-semibold text-[#323338] whitespace-nowrap"
                     >
                       Nama Tamu Undangan
                     </Label>
@@ -840,10 +840,10 @@ export function GuestShareManager({
                   <div className="flex h-5 items-center justify-between gap-2">
                     <Label
                       htmlFor="single-guest-phone"
-                      className="text-xs font-semibold text-[#141618] whitespace-nowrap"
+                      className="text-xs font-semibold text-[#323338] whitespace-nowrap"
                     >
                       No. WhatsApp{" "}
-                      <span className="font-normal text-[#5F6978]">
+                      <span className="font-normal text-[#535768]">
                         (Opsional)
                       </span>
                     </Label>
@@ -854,7 +854,7 @@ export function GuestShareManager({
                     )}
                   </div>
                   <div className="relative">
-                    <Phone className="absolute left-3 top-1/2 -translate-y-1/2 h-3.5 w-3.5 text-[#5F6978]" />
+                    <Phone className="absolute left-3 top-1/2 -translate-y-1/2 h-3.5 w-3.5 text-[#535768]" />
                     <Input
                       id="single-guest-phone"
                       type="tel"
@@ -870,7 +870,7 @@ export function GuestShareManager({
               {/* Quick Sapaan / Akhiran Chips (Awalan & Akhiran dapat dipilih bersamaan) */}
               <div className="space-y-2">
                 <div className="flex flex-wrap items-center gap-1.5">
-                  <span className="text-[11px] font-medium text-[#5F6978] mr-0.5">
+                  <span className="text-[11px] font-medium text-[#535768] mr-0.5">
                     Sapaan cepat:
                   </span>
                   {QUICK_PREFIXES.map((p) => {
@@ -883,8 +883,8 @@ export function GuestShareManager({
                         onClick={() => togglePrefixChip(p)}
                         className={`inline-flex items-center gap-1 rounded-full border px-2.5 py-1 text-[11px] font-semibold transition-all ${
                           active
-                            ? "border-[#141618] bg-midnight-btn text-white shadow-sm"
-                            : "border-black/10 bg-white text-[#141618] hover:border-[#4F6BF6] hover:text-[#4F6BF6]"
+                            ? "border-[#323338] bg-midnight-btn text-white shadow-sm"
+                            : "border-black/10 bg-white text-[#323338] hover:border-[#6161ff] hover:text-[#6161ff]"
                         }`}
                       >
                         {active ? (
@@ -907,8 +907,8 @@ export function GuestShareManager({
                         onClick={() => toggleSuffixChip(s)}
                         className={`inline-flex items-center gap-1 rounded-full border px-2.5 py-1 text-[11px] font-semibold transition-all ${
                           active
-                            ? "border-[#141618] bg-midnight-btn text-white shadow-sm"
-                            : "border-black/10 bg-white text-[#141618] hover:border-[#4F6BF6] hover:text-[#4F6BF6]"
+                            ? "border-[#323338] bg-midnight-btn text-white shadow-sm"
+                            : "border-black/10 bg-white text-[#323338] hover:border-[#6161ff] hover:text-[#6161ff]"
                         }`}
                       >
                         {active ? (
@@ -923,9 +923,9 @@ export function GuestShareManager({
                 </div>
 
                 {(selectedPrefix || selectedSuffix) && (
-                  <p className="text-[11px] text-[#5F6978]">
+                  <p className="text-[11px] text-[#535768]">
                     Hasil nama:{" "}
-                    <span className="font-semibold text-[#141618]">
+                    <span className="font-semibold text-[#323338]">
                       {composedSingleName ||
                         [selectedPrefix, "[Nama Tamu]", selectedSuffix]
                           .filter(Boolean)
@@ -938,7 +938,7 @@ export function GuestShareManager({
               {/* Grup Tamu + Tombol Submit */}
               <div className="flex flex-wrap items-center justify-between gap-3 pt-1">
                 <div className="flex flex-wrap items-center gap-1.5">
-                  <span className="text-[11px] font-medium text-[#5F6978] mr-0.5">
+                  <span className="text-[11px] font-medium text-[#535768] mr-0.5">
                     Grup:
                   </span>
                   {GUEST_GROUPS.map((grp) => (
@@ -948,8 +948,8 @@ export function GuestShareManager({
                       onClick={() => setSingleGroup(grp)}
                       className={`rounded-full px-2.5 py-1 text-[11px] font-semibold transition-colors ${
                         singleGroup === grp
-                          ? "bg-[#4F6BF6] text-white"
-                          : "bg-white border border-black/10 text-[#5F6978] hover:text-[#141618]"
+                          ? "bg-[#6161ff] text-white"
+                          : "bg-white border border-black/10 text-[#535768] hover:text-[#323338]"
                       }`}
                     >
                       {grp}
@@ -995,18 +995,18 @@ export function GuestShareManager({
                     fileInputRef.current?.click();
                   }
                 }}
-                className="cursor-pointer rounded-2xl border-2 border-dashed border-[#4F6BF6]/30 bg-white p-5 text-center space-y-2 hover:border-[#4F6BF6] hover:bg-[#EEF2FF]/40 transition-colors"
+                className="cursor-pointer rounded-2xl border-2 border-dashed border-[#6161ff]/30 bg-white p-5 text-center space-y-2 hover:border-[#6161ff] hover:bg-[#f0f3ff]/40 transition-colors"
               >
-                <div className="mx-auto flex h-10 w-10 items-center justify-center rounded-xl bg-[#EEF2FF] text-[#4F6BF6]">
+                <div className="mx-auto flex h-10 w-10 items-center justify-center rounded-xl bg-[#f0f3ff] text-[#6161ff]">
                   <Upload className="h-5 w-5" />
                 </div>
                 <div>
-                  <p className="text-xs sm:text-sm font-bold text-[#141618]">
+                  <p className="text-xs sm:text-sm font-bold text-[#323338]">
                     {importingExcel
                       ? "Membaca daftar tamu..."
                       : "Pilih file Excel (.xlsx / .xls) atau CSV"}
                   </p>
-                  <p className="text-[11px] text-[#5F6978] mt-0.5">
+                  <p className="text-[11px] text-[#535768] mt-0.5">
                     Kolom yang dikenali otomatis: <strong>Nama Tamu</strong>,{" "}
                     <strong>No WhatsApp</strong> (opsional), dan{" "}
                     <strong>Grup</strong> (opsional).
@@ -1022,7 +1022,7 @@ export function GuestShareManager({
               </div>
 
               <div className="flex flex-wrap items-center justify-between gap-2 text-xs">
-                <span className="text-[11px] text-[#5F6978]">
+                <span className="text-[11px] text-[#535768]">
                   Belum punya format filenya? Unduh template siap isi:
                 </span>
                 <Button
@@ -1041,11 +1041,11 @@ export function GuestShareManager({
           {/* MODE 3: TEMPEL MASSAL (PASTE FROM SHEETS / NOTES) */}
           {inputMode === "paste" && (
             <div className="space-y-3">
-              <p className="text-[11.5px] text-[#5F6978] leading-relaxed">
+              <p className="text-[11.5px] text-[#535768] leading-relaxed">
                 Cocok bila Anda ingin langsung <em>copy-paste</em> dari Google
                 Sheets, Excel, atau catatan HP. Format yang didukung:{" "}
-                <code className="font-mono text-[#141618]">Nama Tamu</code> atau{" "}
-                <code className="font-mono text-[#141618]">
+                <code className="font-mono text-[#323338]">Nama Tamu</code> atau{" "}
+                <code className="font-mono text-[#323338]">
                   Nama Tamu, 08123456789, Keluarga
                 </code>{" "}
                 (1 tamu per baris).
@@ -1057,11 +1057,11 @@ export function GuestShareManager({
                 placeholder={
                   "Bpk. Budi Santoso & Keluarga, 081234567890, Keluarga\nRina Wijaya & Partner, 081987654321, Teman\nAndika Pratama"
                 }
-                className="w-full rounded-2xl border border-black/10 bg-white px-3.5 py-2.5 text-xs sm:text-sm text-[#141618] focus:outline-none focus:ring-2 focus:ring-[#4F6BF6]/30"
+                className="w-full rounded-2xl border border-black/10 bg-white px-3.5 py-2.5 text-xs sm:text-sm text-[#323338] focus:outline-none focus:ring-2 focus:ring-[#6161ff]/30"
               />
               <div className="flex flex-wrap items-center justify-between gap-2">
                 <div className="flex items-center gap-1.5 flex-wrap">
-                  <span className="text-[11px] font-medium text-[#5F6978]">
+                  <span className="text-[11px] font-medium text-[#535768]">
                     Grup bawaan:
                   </span>
                   {GUEST_GROUPS.map((grp) => (
@@ -1071,8 +1071,8 @@ export function GuestShareManager({
                       onClick={() => setPasteGroup(grp)}
                       className={`rounded-full px-2.5 py-0.5 text-[11px] font-semibold transition-colors ${
                         pasteGroup === grp
-                          ? "bg-[#4F6BF6] text-white"
-                          : "bg-white border border-black/10 text-[#5F6978]"
+                          ? "bg-[#6161ff] text-white"
+                          : "bg-white border border-black/10 text-[#535768]"
                       }`}
                     >
                       {grp}
@@ -1098,8 +1098,8 @@ export function GuestShareManager({
           <div className="space-y-3.5">
             <div className="rounded-2xl border border-black/[0.06] bg-[#FAFAFB] p-3.5 space-y-2.5">
               <div className="flex flex-wrap items-center justify-between gap-2">
-                <div className="flex items-center gap-2 text-xs font-bold text-[#141618]">
-                  <Users className="h-4 w-4 text-[#4F6BF6]" />
+                <div className="flex items-center gap-2 text-xs font-bold text-[#323338]">
+                  <Users className="h-4 w-4 text-[#6161ff]" />
                   <span>
                     Progres Pengiriman: {sentCount} dari {guests.length} tamu (
                     {progressPct}%)
@@ -1130,7 +1130,7 @@ export function GuestShareManager({
               </div>
               <div className="h-2 w-full overflow-hidden rounded-full bg-black/[0.06]">
                 <div
-                  className="h-full rounded-full bg-gradient-to-r from-[#4F6BF6] to-emerald-500 transition-all duration-300"
+                  className="h-full rounded-full bg-gradient-to-r from-[#6161ff] to-emerald-500 transition-all duration-300"
                   style={{ width: `${progressPct}%` }}
                 />
               </div>
@@ -1139,7 +1139,7 @@ export function GuestShareManager({
             {/* Search + Filters */}
             <div className="flex flex-col sm:flex-row gap-2 sm:items-center justify-between">
               <div className="relative flex-1">
-                <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-3.5 w-3.5 text-[#5F6978]" />
+                <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-3.5 w-3.5 text-[#535768]" />
                 <Input
                   value={searchQuery}
                   onChange={(e) => setSearchQuery(e.target.value)}
@@ -1166,7 +1166,7 @@ export function GuestShareManager({
                     className={`rounded-full px-2.5 py-1 text-[11px] font-semibold transition-colors ${
                       statusFilter === f.id
                         ? "bg-midnight-btn text-white"
-                        : "bg-[#F4F5F7] text-[#5F6978] hover:text-[#141618]"
+                        : "bg-[#f0f3ff] text-[#535768] hover:text-[#323338]"
                     }`}
                   >
                     {f.label}
@@ -1183,8 +1183,8 @@ export function GuestShareManager({
                   onClick={() => setGroupFilter("ALL")}
                   className={`rounded-full px-2.5 py-0.5 text-[10.5px] font-semibold transition-colors ${
                     groupFilter === "ALL"
-                      ? "bg-[#EEF2FF] text-[#4F6BF6] border border-[#4F6BF6]/30"
-                      : "bg-white border border-black/10 text-[#5F6978]"
+                      ? "bg-[#f0f3ff] text-[#6161ff] border border-[#6161ff]/30"
+                      : "bg-white border border-black/10 text-[#535768]"
                   }`}
                 >
                   Semua Grup
@@ -1196,8 +1196,8 @@ export function GuestShareManager({
                     onClick={() => setGroupFilter(grp)}
                     className={`rounded-full px-2.5 py-0.5 text-[10.5px] font-semibold transition-colors ${
                       groupFilter === grp
-                        ? "bg-[#EEF2FF] text-[#4F6BF6] border border-[#4F6BF6]/30"
-                        : "bg-white border border-black/10 text-[#5F6978]"
+                        ? "bg-[#f0f3ff] text-[#6161ff] border border-[#6161ff]/30"
+                        : "bg-white border border-black/10 text-[#535768]"
                     }`}
                   >
                     {grp}
@@ -1209,7 +1209,7 @@ export function GuestShareManager({
             {/* List Kartu Tamu (Pagination — tanpa nested scroll sempit) */}
             <div className="space-y-2">
               {filteredGuests.length === 0 ? (
-                <p className="rounded-2xl border border-dashed border-black/10 py-6 text-center text-xs text-[#5F6978]">
+                <p className="rounded-2xl border border-dashed border-black/10 py-6 text-center text-xs text-[#535768]">
                   Tidak ada tamu yang cocok dengan filter pencarian.
                 </p>
               ) : (
@@ -1254,7 +1254,7 @@ export function GuestShareManager({
                               ? "Sudah dikirim (klik untuk batal)"
                               : "Tandai sudah dikirim"
                           }
-                          className="mt-0.5 shrink-0 text-[#5F6978] hover:text-emerald-600 transition-colors"
+                          className="mt-0.5 shrink-0 text-[#535768] hover:text-emerald-600 transition-colors"
                         >
                           {guest.sent ? (
                             <CheckCircle2 className="h-4.5 w-4.5 text-emerald-600" />
@@ -1268,13 +1268,13 @@ export function GuestShareManager({
                             <p
                               className={`text-xs sm:text-[13px] font-bold truncate ${
                                 guest.sent
-                                  ? "text-[#5F6978] line-through"
-                                  : "text-[#141618]"
+                                  ? "text-[#535768] line-through"
+                                  : "text-[#323338]"
                               }`}
                             >
                               {guest.name}
                             </p>
-                            <span className="rounded-full bg-[#F4F5F7] border border-black/[0.06] px-2 py-0.5 text-[10px] font-semibold text-[#5F6978]">
+                            <span className="rounded-full bg-[#f0f3ff] border border-black/[0.06] px-2 py-0.5 text-[10px] font-semibold text-[#535768]">
                               {guest.group}
                             </span>
                             {normalizedPhone && (
@@ -1284,7 +1284,7 @@ export function GuestShareManager({
                               </span>
                             )}
                           </div>
-                          <p className="text-[10.5px] font-mono text-[#5F6978] truncate">
+                          <p className="text-[10.5px] font-mono text-[#535768] truncate">
                             {guestUrl}
                           </p>
                         </div>
@@ -1371,14 +1371,14 @@ export function GuestShareManager({
             {/* Kontrol Pagination Daftar Tamu */}
             {filteredGuests.length > 0 && (
               <div className="flex flex-col xl:flex-row items-center justify-between gap-2.5 pt-2 border-t border-black/[0.06]">
-                <div className="flex items-center gap-2 text-[11px] text-[#5F6978]">
+                <div className="flex items-center gap-2 text-[11px] text-[#535768]">
                   <span>
                     Menampilkan{" "}
-                    <strong className="text-[#141618]">
+                    <strong className="text-[#323338]">
                       {showingStart}–{showingEnd}
                     </strong>{" "}
                     dari{" "}
-                    <strong className="text-[#141618]">
+                    <strong className="text-[#323338]">
                       {filteredGuests.length}
                     </strong>{" "}
                     tamu
@@ -1393,7 +1393,7 @@ export function GuestShareManager({
                         className={`rounded-md px-1.5 py-0.5 text-[10.5px] font-semibold transition-colors ${
                           pageSize === sz
                             ? "bg-midnight-btn text-white"
-                            : "bg-[#F4F5F7] text-[#5F6978] hover:text-[#141618]"
+                            : "bg-[#f0f3ff] text-[#535768] hover:text-[#323338]"
                         }`}
                       >
                         {sz}
@@ -1414,7 +1414,7 @@ export function GuestShareManager({
                     <ChevronLeft className="h-3.5 w-3.5" />
                     Sebelumnya
                   </Button>
-                  <span className="px-2 text-[11px] font-semibold text-[#141618] tabular-nums">
+                  <span className="px-2 text-[11px] font-semibold text-[#323338] tabular-nums">
                     Hal. {safePage} / {totalPages}
                   </span>
                   <Button
@@ -1434,13 +1434,13 @@ export function GuestShareManager({
           </div>
         ) : (
           <div className="rounded-2xl border border-dashed border-black/10 bg-[#FAFAFB] px-5 py-7 text-center space-y-2">
-            <div className="mx-auto flex h-11 w-11 items-center justify-center rounded-2xl bg-[#EEF2FF] text-[#4F6BF6]">
+            <div className="mx-auto flex h-11 w-11 items-center justify-center rounded-2xl bg-[#f0f3ff] text-[#6161ff]">
               <UserPlus className="h-5 w-5" />
             </div>
-            <p className="text-sm font-bold text-[#141618]">
+            <p className="text-sm font-bold text-[#323338]">
               Belum ada daftar tamu personalisasi
             </p>
-            <p className="text-xs text-[#5F6978] max-w-md mx-auto leading-relaxed">
+            <p className="text-xs text-[#535768] max-w-md mx-auto leading-relaxed">
               Mulai tambahkan nama tamu lewat form di atas, atau impor daftar
               tamu dari file Excel/CSV. Daftar tamu &amp; status terkirim akan
               tersimpan otomatis di perangkat ini.

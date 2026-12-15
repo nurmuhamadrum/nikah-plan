@@ -51,10 +51,10 @@ export function BentoShowcase() {
           viewport={{ once: true, amount: "some" }}
           transition={{ duration: 0.6, ease: EASE }}
         >
-          <p className="font-script text-3xl text-[#4F6BF6] leading-none">
+          <p className="font-script text-3xl text-[#6161ff] leading-none">
             Dari Lamaran ke Bulan Madu
           </p>
-          <h2 className="font-display text-2xl font-bold leading-tight text-[#141618] sm:text-4xl">
+          <h2 className="font-display text-2xl font-bold leading-tight text-[#323338] sm:text-4xl">
             Semua Rencana Terjaga Rapi Berdua
           </h2>
         </motion.div>
@@ -69,34 +69,34 @@ export function BentoShowcase() {
             className="flex flex-col justify-between gap-5 rounded-[2rem] border border-black/[0.06] bg-white p-6 shadow-card lg:col-span-4"
           >
             <div className="space-y-1.5">
-              <p className="text-[11px] font-semibold uppercase tracking-[0.14em] text-[#4F6BF6]">
+              <p className="text-[11px] font-semibold uppercase tracking-[0.14em] text-[#6161ff]">
                 Split Funding &amp; Termin
               </p>
-              <h3 className="font-display text-lg font-bold text-[#141618]">
+              <h3 className="font-display text-lg font-bold text-[#323338]">
                 Dana Berdua &amp; Dua Keluarga
               </h3>
-              <p className="text-xs leading-relaxed text-[#5F6978]">
+              <p className="text-xs leading-relaxed text-[#535768]">
                 Pisahkan tabungan bersama dan kontribusi orang tua tanpa salah
                 paham.
               </p>
             </div>
 
             {/* Visual Proporsi Split Funding */}
-            <div className="space-y-2 rounded-2xl bg-[#F4F5F7] p-3.5">
-              <div className="flex justify-between text-[11px] font-semibold text-[#141618]">
+            <div className="space-y-2 rounded-2xl bg-[#f0f3ff] p-3.5">
+              <div className="flex justify-between text-[11px] font-semibold text-[#323338]">
                 <span>Tabungan Berdua 60%</span>
-                <span className="text-[#4F6BF6]">Keluarga 40%</span>
+                <span className="text-[#6161ff]">Keluarga 40%</span>
               </div>
               <div className="flex h-2 w-full overflow-hidden rounded-full bg-[#E1E4EB]">
                 <motion.span
-                  className="h-full bg-[#141618]"
+                  className="h-full bg-[#6161ff]"
                   initial={{ width: 0 }}
                   whileInView={{ width: "60%" }}
                   viewport={{ once: true, amount: "some" }}
                   transition={{ duration: 0.8, delay: 0.2, ease: EASE }}
                 />
                 <motion.span
-                  className="h-full bg-[#4F6BF6]"
+                  className="h-full bg-[#6161ff]"
                   initial={{ width: 0 }}
                   whileInView={{ width: "40%" }}
                   viewport={{ once: true, amount: "some" }}
@@ -120,10 +120,10 @@ export function BentoShowcase() {
                   }}
                   className="flex items-center justify-between gap-2 text-xs"
                 >
-                  <span className="inline-flex items-center gap-2 font-medium text-[#141618] truncate">
+                  <span className="inline-flex items-center gap-2 font-medium text-[#323338] truncate">
                     <CheckCircle2
                       className={`h-3.5 w-3.5 shrink-0 ${
-                        step.done ? "text-[#4F6BF6]" : "text-[#C7CDD8]"
+                        step.done ? "text-[#6161ff]" : "text-[#C7CDD8]"
                       }`}
                     />
                     <span className="truncate">{step.label}</span>
@@ -145,13 +145,13 @@ export function BentoShowcase() {
             className="flex flex-col justify-between overflow-hidden rounded-[2rem] border border-black/[0.06] bg-white px-6 pt-6 pb-0 text-center shadow-card lg:col-span-4"
           >
             <div className="space-y-1.5 pb-6">
-              <p className="text-[11px] font-semibold uppercase tracking-[0.14em] text-[#4F6BF6]">
+              <p className="text-[11px] font-semibold uppercase tracking-[0.14em] text-[#6161ff]">
                 Undangan Digital
               </p>
-              <h3 className="font-display text-lg font-bold text-[#141618]">
+              <h3 className="font-display text-lg font-bold text-[#323338]">
                 8 Tema + Musik Ambient
               </h3>
-              <p className="text-xs text-[#5F6978]">
+              <p className="text-xs text-[#535768]">
                 Bagikan tautan personal ke WhatsApp tamu lengkap dengan RSVP.
               </p>
             </div>
@@ -165,7 +165,7 @@ export function BentoShowcase() {
               {/* Inner Double Gold Hairline Arch */}
               <div
                 aria-hidden="true"
-                className="pointer-events-none absolute inset-x-2.5 top-2.5 bottom-0 rounded-t-[7rem] border border-b-0 border-[#E09F3E]/30"
+                className="pointer-events-none absolute inset-x-2.5 top-2.5 bottom-0 rounded-t-[7rem] border border-b-0 border-[#6161ff]/30"
               />
 
               {/* Starlight Micro Twinkles */}
@@ -219,7 +219,7 @@ export function BentoShowcase() {
               <p className="text-[9.5px] font-semibold uppercase tracking-[0.22em] text-white/55">
                 The Wedding Of
               </p>
-              <p className="mt-2 font-script text-4xl leading-none text-[#E09F3E]">
+              <p className="mt-2 font-script text-4xl leading-none text-[#6161ff]">
                 Andi &amp; Rina
               </p>
               <p className="mt-2 text-[11px] text-white/70">
@@ -258,28 +258,28 @@ export function BentoShowcase() {
             className="flex flex-col justify-between gap-5 rounded-[2rem] border border-black/[0.06] bg-white p-6 shadow-card lg:col-span-4"
           >
             <div className="space-y-1.5">
-              <p className="text-[11px] font-semibold uppercase tracking-[0.14em] text-[#4F6BF6]">
+              <p className="text-[11px] font-semibold uppercase tracking-[0.14em] text-[#6161ff]">
                 Angpao &amp; Honeymoon
               </p>
-              <h3 className="font-display text-lg font-bold text-[#141618]">
+              <h3 className="font-display text-lg font-bold text-[#323338]">
                 Dari Amplop ke Bulan Madu
               </h3>
-              <p className="text-xs leading-relaxed text-[#5F6978]">
+              <p className="text-xs leading-relaxed text-[#535768]">
                 Catat angpao resepsi lalu alokasikan langsung ke dompet bulan
                 madu dalam 8 mata uang asing.
               </p>
             </div>
 
             {/* Ilustrasi Jalur Kurva Beranimasi (Angpao -> Honeymoon) */}
-            <div className="rounded-2xl bg-[#F4F5F7] p-4 space-y-3">
-              <div className="flex items-center justify-between text-xs font-semibold text-[#141618]">
+            <div className="rounded-2xl bg-[#f0f3ff] p-4 space-y-3">
+              <div className="flex items-center justify-between text-xs font-semibold text-[#323338]">
                 <span className="inline-flex items-center gap-1.5">
-                  <Gift className="h-3.5 w-3.5 text-[#E09F3E]" />
+                  <Gift className="h-3.5 w-3.5 text-[#6161ff]" />
                   Angpao
                 </span>
                 <span className="inline-flex items-center gap-1.5">
                   Honeymoon
-                  <Plane className="h-3.5 w-3.5 text-[#4F6BF6]" />
+                  <Plane className="h-3.5 w-3.5 text-[#6161ff]" />
                 </span>
               </div>
 
@@ -291,7 +291,7 @@ export function BentoShowcase() {
               >
                 <motion.path
                   d="M8 26 C58 4, 162 4, 212 26"
-                  stroke="#4F6BF6"
+                  stroke="#6161ff"
                   strokeWidth="2"
                   strokeDasharray="4 4"
                   strokeLinecap="round"
@@ -300,24 +300,24 @@ export function BentoShowcase() {
                   viewport={{ once: true, amount: "some" }}
                   transition={{ duration: 1.1, delay: 0.25, ease: EASE }}
                 />
-                <circle cx="8" cy="26" r="3.5" fill="#141618" />
-                <circle cx="212" cy="26" r="3.5" fill="#4F6BF6" />
+                <circle cx="8" cy="26" r="3.5" fill="#000000" />
+                <circle cx="212" cy="26" r="3.5" fill="#6161ff" />
               </svg>
 
-              <div className="flex items-center justify-between text-[11px] text-[#5F6978]">
+              <div className="flex items-center justify-between text-[11px] text-[#535768]">
                 <span>Uang jajan harian</span>
-                <span className="font-semibold text-[#141618]">
+                <span className="font-semibold text-[#323338]">
                   JPY · EUR · SGD · USD
                 </span>
               </div>
             </div>
 
             <div className="flex items-center justify-between gap-2 rounded-2xl border border-black/[0.06] px-3.5 py-2.5 text-xs">
-              <span className="inline-flex items-center gap-2 font-semibold text-[#141618]">
-                <WifiOff className="h-3.5 w-3.5 text-[#4F6BF6]" />
+              <span className="inline-flex items-center gap-2 font-semibold text-[#323338]">
+                <WifiOff className="h-3.5 w-3.5 text-[#6161ff]" />
                 Tetap Jalan Tanpa Sinyal
               </span>
-              <span className="text-[10.5px] font-medium text-[#5F6978]">
+              <span className="text-[10.5px] font-medium text-[#535768]">
                 Offline PWA
               </span>
             </div>
@@ -330,11 +330,11 @@ export function BentoShowcase() {
         aria-hidden="true"
         className="mx-auto flex max-w-md items-center justify-center gap-3 text-[#C59B5F]"
       >
-        <span className="h-px flex-1 bg-gradient-to-r from-transparent to-[#E09F3E]/40" />
+        <span className="h-px flex-1 bg-gradient-to-r from-transparent to-[#6161ff]/40" />
         <span className="text-[10px]">✦</span>
-        <Heart className="h-3.5 w-3.5 text-[#E09F3E]" />
+        <Heart className="h-3.5 w-3.5 text-[#6161ff]" />
         <span className="text-[10px]">✦</span>
-        <span className="h-px flex-1 bg-gradient-to-l from-transparent to-[#E09F3E]/40" />
+        <span className="h-px flex-1 bg-gradient-to-l from-transparent to-[#6161ff]/40" />
       </div>
 
       {/* ================================================================= */}
@@ -351,11 +351,11 @@ export function BentoShowcase() {
               transition={{ duration: 0.55, delay: idx * 0.1, ease: EASE }}
               className="space-y-1.5 px-2"
             >
-              <p className="text-xs font-semibold text-[#5F6978]">{m.label}</p>
-              <p className="font-display text-4xl font-bold tracking-tight text-[#141618] sm:text-5xl">
+              <p className="text-xs font-semibold text-[#535768]">{m.label}</p>
+              <p className="font-display text-4xl font-bold tracking-tight text-[#323338] sm:text-5xl">
                 {m.value}
               </p>
-              <p className="mx-auto max-w-[220px] text-xs leading-relaxed text-[#727B88]">
+              <p className="mx-auto max-w-[220px] text-xs leading-relaxed text-[#535768]">
                 {m.desc}
               </p>
             </motion.div>

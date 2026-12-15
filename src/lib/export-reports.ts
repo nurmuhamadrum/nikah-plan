@@ -112,8 +112,8 @@ export function exportBudgetToPDF(bundle: WorkspaceBundle) {
   const doc = new jsPDF({ orientation: "portrait", unit: "mm", format: "a4" });
 
   const PRIMARY: [number, number, number] = [24, 28, 46]; // #181C2E (Midnight Velvet)
-  const ACCENT: [number, number, number] = [79, 107, 246]; // #4F6BF6 (Indigo)
-  const SOFT_BG: [number, number, number] = [244, 245, 247]; // #F4F5F7 (Gallery Light Gray)
+  const ACCENT: [number, number, number] = [97, 97, 255]; // #6161ff (Electric Indigo)
+  const SOFT_BG: [number, number, number] = [240, 243, 255]; // #f0f3ff (Pastel Mist)
 
   // Header Banner
   doc.setFillColor(...PRIMARY);
@@ -380,9 +380,9 @@ export function exportFamilyMeetingPDF(bundle: WorkspaceBundle) {
   const doc = new jsPDF({ orientation: "portrait", unit: "mm", format: "a4" });
 
   const PRIMARY: [number, number, number] = [24, 28, 46]; // #181C2E
-  const ACCENT: [number, number, number] = [79, 107, 246]; // #4F6BF6
-  const GOLD: [number, number, number] = [224, 159, 62]; // #E09F3E
-  const SOFT_BG: [number, number, number] = [244, 245, 247]; // #F4F5F7
+  const ACCENT: [number, number, number] = [97, 97, 255]; // #6161ff
+  const GOLD: [number, number, number] = [253, 171, 61]; // #fdab3d (Working Orange)
+  const SOFT_BG: [number, number, number] = [240, 243, 255]; // #f0f3ff
 
   // 1. Header Banner Eksekutif
   doc.setFillColor(...PRIMARY);

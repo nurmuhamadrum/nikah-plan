@@ -3,17 +3,16 @@ import { cva, type VariantProps } from "class-variance-authority";
 import { cn } from "@/lib/utils";
 
 const badgeVariants = cva(
-  "inline-flex items-center gap-1.5 rounded-full border px-3 py-1 text-xs font-semibold transition-colors",
+  "inline-flex items-center gap-1.5 rounded-[6px] border px-2.5 py-1 text-xs font-medium transition-colors",
   {
     variants: {
       variant: {
-        default: "border-transparent bg-sage text-cream-50",
-        terracotta: "border-transparent bg-terracotta text-white",
-        softSage: "border-sage/15 bg-sage-50 text-sage-700",
-        softTerracotta: "border-terracotta/25 bg-terracotta-50 text-terracotta-700",
-        outline: "border-sage/20 bg-white text-sage-700",
-        shimmer:
-          "relative overflow-hidden border-white/70 bg-white/70 backdrop-blur text-sage-800 shadow-sm before:absolute before:inset-0 before:-translate-x-full before:animate-shimmer before:bg-gradient-to-r before:from-transparent before:via-white/80 before:to-transparent",
+        default: "border-transparent bg-[#6161ff] text-white",
+        terracotta: "border-transparent bg-[#595ad4] text-white",
+        softSage: "border-transparent bg-[#edf1fc] text-[#333333]",
+        softTerracotta: "border-transparent bg-[#dbdbff] text-[#323338]",
+        outline: "border-[#cacbcd] bg-transparent text-[#333333]",
+        shimmer: "border-transparent bg-[#f0f3ff] text-[#595ad4]",
       },
     },
     defaultVariants: {

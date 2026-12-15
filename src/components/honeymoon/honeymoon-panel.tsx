@@ -423,7 +423,7 @@ export function HoneymoonPanel({ bundle, onRefresh }: HoneymoonPanelProps) {
                   cy="22"
                   r={ringRadius}
                   fill="none"
-                  stroke="#4F6BF6"
+                  stroke="#6161ff"
                   strokeWidth="4.5"
                   strokeLinecap="round"
                   strokeDasharray={ringCircumference}

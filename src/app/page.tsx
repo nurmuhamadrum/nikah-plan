@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { ArrowUpRight, Heart, Tag } from "lucide-react";
+import { ArrowRight, ArrowUpRight, Heart, Tag } from "lucide-react";
 import {
   getDynamicPricingPlans,
   getDynamicSiteContents,
@@ -11,6 +11,8 @@ import { LandingShowcase } from "@/components/landing/landing-showcase";
 import { ScrollHeader } from "@/components/landing/scroll-header";
 import { PricingSection } from "@/components/landing/pricing-section";
 import { FaqSection } from "@/components/landing/faq-section";
+import { LandingScrollStage } from "@/components/motion/gsap-scroll-orchestrator";
+import { DemoLoadingLink } from "@/components/landing/demo-loading-link";
 
 export const revalidate = 60;
 
@@ -44,197 +46,185 @@ export default async function LandingPage() {
   };
 
   return (
-    <div className="min-h-screen overflow-x-clip text-foreground">
+    <div className="min-h-screen overflow-x-clip bg-white text-[#535768]">
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(softwareJsonLd) }}
       />
-      {/* Dynamic Announcement Bar (managed from /admin) */}
+
+      {/* Dynamic Announcement Bar (Surface Ink #323338 + Lavender #dbdbff Promo Chip) */}
       {announcement.enabled && announcement.text && (
-        <div className="bg-midnight-luxury px-4 py-2 text-center text-xs font-medium text-white">
-          <div className="mx-auto flex max-w-5xl flex-wrap items-center justify-center gap-2">
-            <Tag className="h-3.5 w-3.5 shrink-0 text-amberwarm" />
+        <div className="bg-[#323338] px-4 py-2 text-center text-xs font-normal text-white">
+          <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-center gap-2">
+            <Tag className="h-3.5 w-3.5 shrink-0 text-[#fdab3d]" />
             <span>{announcement.text}</span>
             {announcement.promoCode && (
-              <Link
+              <DemoLoadingLink
                 href={`/checkout?promo=${encodeURIComponent(announcement.promoCode)}`}
                 data-track-btn="cta_announcement_promo"
                 data-track-section="announcement"
                 data-track-label={`Promo Bar: ${announcement.promoCode}`}
-                className="inline-flex items-center gap-1 rounded-full border border-white/25 bg-white/15 px-2.5 py-0.5 font-mono text-[11px] font-bold tracking-wider hover:bg-white/25 transition-colors"
+                loadingLabel="Membuka..."
+                spinnerClassName="h-3 w-3"
+                trailingIcon={<ArrowUpRight className="h-3 w-3" />}
+                className="inline-flex items-center gap-1 rounded-full bg-[#dbdbff] px-3 py-0.5 font-mono text-[11px] font-semibold tracking-wider text-[#323338] hover:bg-white transition-colors"
               >
                 {announcement.promoCode}
-                <ArrowUpRight className="h-3 w-3" />
-              </Link>
+              </DemoLoadingLink>
             )}
           </div>
         </div>
       )}
 
-      {/* Navbar Minimalis Terpusat (Logo kiri · Link tengah · Pill gelap kanan) */}
+      {/* monday.com nav-bar: white surface, hairline base, Poppins ink links, Electric Indigo pill CTA */}
       <ScrollHeader>
-        <div className="mx-auto flex h-16 max-w-5xl items-center justify-between px-4">
+        <div className="mx-auto flex h-16 max-w-6xl items-center justify-between px-4 sm:px-6">
           <Link href="/" aria-label="NikahPlan Beranda">
             <NikahPlanLogo size="md" />
           </Link>
 
-          <nav className="hidden items-center gap-7 text-xs font-semibold text-[#4E5752] sm:flex">
-            <Link
+          <nav className="hidden items-center gap-7 text-sm font-normal text-[#323338] md:flex">
+            <DemoLoadingLink
               href="/demo"
-              className="text-[#4F6BF6] font-bold transition-colors hover:opacity-80"
+              loadingLabel="Membuka..."
+              spinnerClassName="h-3.5 w-3.5"
+              className="inline-flex items-center gap-1.5 font-medium text-[#6161ff] transition-colors hover:text-[#5555df]"
             >
               Demo Gratis
-            </Link>
+            </DemoLoadingLink>
             <a
               href="#tema"
-              className="transition-colors hover:text-[#161917]"
+              className="transition-colors hover:text-[#6161ff]"
             >
               12 Tema Undangan
             </a>
             <a
+              href="#fitur"
+              className="transition-colors hover:text-[#6161ff]"
+            >
+              Fitur
+            </a>
+            <a
               href="#harga"
-              className="transition-colors hover:text-[#161917]"
+              className="transition-colors hover:text-[#6161ff]"
             >
               Harga
             </a>
             <Link
-              href="/login"
-              className="transition-colors hover:text-[#161917]"
+              href="/kalkulator-nikah"
+              className="transition-colors hover:text-[#6161ff]"
             >
-              Masuk
+              Kalkulator
             </Link>
           </nav>
 
-          <div className="flex items-center gap-2">
-            <Link
+          <div className="flex items-center gap-2.5">
+            <DemoLoadingLink
               href="/login"
-              className="sm:hidden inline-flex h-9 items-center justify-center rounded-full border border-black/10 bg-white px-3.5 text-xs font-semibold text-[#141618]"
+              loadingLabel="Masuk..."
+              spinnerClassName="h-3.5 w-3.5"
+              className="inline-flex h-10 items-center justify-center gap-1.5 rounded-[6px] border border-[#dddfeb] bg-white px-4 text-sm font-normal text-[#323338] hover:bg-[#f0f3ff] transition-colors"
             >
               Masuk
-            </Link>
-            <Link
+            </DemoLoadingLink>
+            <DemoLoadingLink
               href="/checkout"
-              className="inline-flex h-9 items-center justify-center rounded-full bg-midnight-btn px-4 sm:px-5 text-xs font-semibold text-white transition-opacity hover:opacity-90"
+              loadingLabel="Membuka..."
+              spinnerClassName="h-3.5 w-3.5"
+              trailingIcon={<ArrowRight className="h-3.5 w-3.5 hidden sm:inline" />}
+              className="inline-flex h-10 items-center justify-center gap-1.5 rounded-full bg-[#6161ff] px-5 text-sm font-medium text-white shadow-glow hover:bg-[#5555df] transition-colors"
             >
               Aktifkan
-            </Link>
+            </DemoLoadingLink>
           </div>
         </div>
       </ScrollHeader>
 
-      <main>
-        {/* 1. Hero Ringkas + 2 CTA (Aktifkan & Coba Demo Gratis) */}
-        <HeroSection hero={hero} lowestPriceLabel={formatIDR(lowestPrice)} />
+      <LandingScrollStage>
+        <main>
+          {/* 1. Bright White Hero + Pastel Mist Work-OS Interactive Board */}
+          <HeroSection hero={hero} lowestPriceLabel={formatIDR(lowestPrice)} />
 
-        {/* 2. Etalase 12 Tema Undangan Anak Muda + 3 Fitur Inti + Perbandingan Hemat */}
-        <LandingShowcase completePrice={plans.COMPLETE_PASS.price} />
+          {/* 2. 12 Tema Undangan + 3 Feature Cards + Dark-Ink Comparison */}
+          <LandingShowcase completePrice={plans.COMPLETE_PASS.price} />
 
-        {/* 3. Harga Couple Pass */}
-        <PricingSection plans={plans} />
+          {/* 3. Pricing Chapter on Pastel Mist (#f0f3ff) */}
+          <PricingSection plans={plans} />
 
-        {/* 4. Pertanyaan Umum (FAQ) */}
-        <FaqSection />
+          {/* 4. FAQ Accordion */}
+          <FaqSection />
 
-        {/* 5. Penutup Konversi (Final CTA Band) */}
-        <section className="px-4 pb-16 sm:pb-24">
-          <div className="relative mx-auto max-w-5xl overflow-hidden rounded-[2.25rem] border border-[#E09F3E]/25 bg-midnight-luxury px-6 py-12 text-center text-white shadow-lift sm:px-12 sm:py-16">
-            {/* Ornamen Botani Monoline Halus di Kedua Sudut */}
-            <svg
-              viewBox="0 0 180 180"
-              fill="none"
-              aria-hidden="true"
-              className="pointer-events-none absolute -top-6 -right-6 h-44 w-44 text-white/[0.08]"
+          {/* 5. Inverted Dark-Ink CTA Panel (monday.com feature-card-ink #323338, 24px radius) */}
+          <section className="bg-white px-4 pb-16 sm:px-6 sm:pb-24">
+            <div
+              data-gsap="scale-in"
+              className="mx-auto max-w-6xl rounded-[24px] bg-[#323338] px-6 py-12 sm:px-14 sm:py-16 text-white"
             >
-              <path
-                d="M168 12C136 38 106 82 78 164"
-                stroke="currentColor"
-                strokeWidth="1.2"
-                strokeLinecap="round"
-              />
-              <path
-                d="M142 34C128 18 108 16 96 22C108 36 126 42 142 34Z"
-                stroke="currentColor"
-                strokeWidth="1.1"
-              />
-              <path
-                d="M124 62C142 58 158 66 164 80C146 82 132 74 124 62Z"
-                stroke="currentColor"
-                strokeWidth="1.1"
-              />
-            </svg>
-            <svg
-              viewBox="0 0 180 180"
-              fill="none"
-              aria-hidden="true"
-              className="pointer-events-none absolute -bottom-8 -left-6 h-44 w-44 rotate-180 text-[#E09F3E]/[0.12]"
-            >
-              <path
-                d="M168 12C136 38 106 82 78 164"
-                stroke="currentColor"
-                strokeWidth="1.2"
-                strokeLinecap="round"
-              />
-              <path
-                d="M142 34C128 18 108 16 96 22C108 36 126 42 142 34Z"
-                stroke="currentColor"
-                strokeWidth="1.1"
-              />
-            </svg>
+            <div className="mx-auto max-w-2xl text-center space-y-5">
+              {/* Signature Work OS multi-status dots */}
+              <div className="inline-flex items-center gap-2 rounded-full bg-white/10 px-4 py-1.5 text-xs font-medium text-[#dbdbff]">
+                <span className="flex items-center gap-1">
+                  <span className="h-2 w-2 rounded-full bg-[#ff7575]" />
+                  <span className="h-2 w-2 rounded-full bg-[#fdab3d]" />
+                  <span className="h-2 w-2 rounded-full bg-[#2a5c4e]" />
+                </span>
+                1× Bayar Seumur Hidup · Untuk 2 Akun Pasangan
+              </div>
 
-            <div className="relative z-10 mx-auto max-w-xl space-y-4">
-              <p className="font-script text-3xl sm:text-4xl text-[#E09F3E] leading-none">
-                From &ldquo;I Do&rdquo; to Honeymoon
-              </p>
-              <h2 className="font-display text-2xl sm:text-4xl font-bold tracking-tight leading-tight">
-                Siap merangkai hari bahagia kalian?
+              <h2 className="font-display text-3xl sm:text-5xl font-semibold leading-[1.2] tracking-[-0.02em] text-white">
+                Siap merencanakan hari bahagia kalian dengan tenang?
               </h2>
-              <p className="text-xs sm:text-sm text-white/75 leading-relaxed">
-                Mulai susun anggaran nikah, undangan online, dan rencana bulan
-                madu dalam satu ruang pribadi berdua. Cukup 1× bayar untuk
-                selamanya.
+              <p className="text-sm sm:text-lg font-normal text-white/75 leading-relaxed">
+                Satukan anggaran pernikahan, jadwal termin vendor, 12 tema undangan
+                digital, rekap angpao, dan dompet bulan madu dalam satu ruang kerja
+                berdua.
               </p>
               <div className="pt-2 flex flex-col sm:flex-row items-center justify-center gap-3">
-                <Link
+                <DemoLoadingLink
                   href="/checkout"
-                  className="group inline-flex w-full sm:w-auto items-center justify-center gap-3 rounded-full bg-white py-2.5 pl-6 pr-2.5 text-sm font-semibold text-[#141618] shadow-sm transition-colors hover:bg-[#F4F5F7]"
+                  data-track-btn="cta_final_checkout"
+                  data-track-section="final_cta"
+                  loadingLabel="Membuka Checkout..."
+                  trailingIcon={<ArrowRight className="h-4 w-4" />}
+                  className="inline-flex w-full sm:w-auto items-center justify-center gap-2 rounded-full bg-[#6161ff] px-8 py-3.5 text-sm sm:text-base font-medium text-white shadow-glow hover:bg-[#5555df] transition-colors"
                 >
-                  <span>Aktifkan Sekarang</span>
-                  <span className="flex h-8 w-8 items-center justify-center rounded-full bg-black/10 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5">
-                    <ArrowUpRight className="h-4 w-4" />
-                  </span>
-                </Link>
-                <Link
+                  Aktifkan Sekarang
+                </DemoLoadingLink>
+                <DemoLoadingLink
                   href="/demo"
-                  className="inline-flex w-full sm:w-auto items-center justify-center rounded-full border border-white/25 bg-white/10 px-6 py-3 text-sm font-semibold text-white transition-colors hover:bg-white/20"
+                  data-track-btn="cta_final_demo"
+                  data-track-section="final_cta"
+                  loadingLabel="Membuka Demo..."
+                  className="inline-flex w-full sm:w-auto items-center justify-center gap-2 rounded-full border border-white/30 bg-white/10 px-7 py-3.5 text-sm sm:text-base font-medium text-white hover:bg-white/20 transition-colors"
                 >
                   Coba Demo Gratis Dulu
-                </Link>
+                </DemoLoadingLink>
               </div>
             </div>
           </div>
         </section>
       </main>
+      </LandingScrollStage>
 
-      {/* Footer Responsif (2 Kolom Terstruktur di Mobile · 1 Baris Minimal di Desktop) */}
-      <footer className="border-t border-black/[0.06] bg-white px-5 pt-8 pb-[calc(2rem+env(safe-area-inset-bottom))] md:px-6 md:py-8">
-        <div className="mx-auto max-w-5xl space-y-6 md:space-y-0">
-          {/* Mobile & Tablet: Brand + 2 Kolom Terstruktur */}
+      {/* monday.com Footer: quiet white canvas with #dddfeb hairline divider */}
+      <footer className="border-t border-[#dddfeb] bg-white px-5 pt-10 pb-[calc(2.25rem+env(safe-area-inset-bottom))] md:px-6 md:py-10">
+        <div className="mx-auto max-w-6xl space-y-6 md:space-y-0">
           <div className="flex flex-col gap-6 md:flex-row md:items-center md:justify-between">
             <div className="space-y-2">
-              <div className="flex flex-wrap items-center gap-2.5 text-xs text-[#6B746F]">
+              <div className="flex flex-wrap items-center gap-2.5 text-xs text-[#535768]">
                 <NikahPlanLogo size="sm" />
-                <span className="hidden md:inline text-black/20">&middot;</span>
+                <span className="hidden md:inline text-[#dddfeb]">&middot;</span>
                 <span className="hidden md:inline">
                   &copy; {new Date().getFullYear()} NikahPlan
                 </span>
-                <span className="hidden lg:inline text-black/20">&middot;</span>
-                <span className="hidden lg:inline-flex items-center gap-1 text-[#727B88]">
-                  Dibuat dengan <Heart className="h-3 w-3 text-[#E09F3E]" />{" "}
+                <span className="hidden lg:inline text-[#dddfeb]">&middot;</span>
+                <span className="hidden lg:inline-flex items-center gap-1 text-[#808080]">
+                  Dibuat dengan <Heart className="h-3 w-3 text-[#ff7575] fill-current" />{" "}
                   untuk pasangan Indonesia
                 </span>
               </div>
-              <p className="inline-flex items-center gap-1 text-xs text-[#727B88] md:hidden">
-                Dibuat dengan <Heart className="h-3 w-3 text-[#E09F3E]" /> untuk
+              <p className="inline-flex items-center gap-1 text-xs text-[#808080] md:hidden">
+                Dibuat dengan <Heart className="h-3 w-3 text-[#ff7575] fill-current" /> untuk
                 pasangan Indonesia
               </p>
             </div>
@@ -242,34 +232,34 @@ export default async function LandingPage() {
             {/* Mobile 2-Column Structured Links */}
             <div className="grid grid-cols-2 gap-6 text-xs md:hidden">
               <div className="space-y-2.5">
-                <p className="text-[10.5px] font-bold uppercase tracking-wider text-[#8994A4]">
+                <p className="text-[11px] font-semibold uppercase tracking-wider text-[#808080]">
                   Eksplorasi
                 </p>
-                <nav className="flex flex-col gap-2 font-medium text-[#161917]">
-                  <Link href="/kalkulator-nikah" className="py-0.5 hover:text-sage">
+                <nav className="flex flex-col gap-2 text-[#535768]">
+                  <Link href="/kalkulator-nikah" className="py-0.5 hover:text-[#6161ff]">
                     Kalkulator Nikah
                   </Link>
-                  <Link href="/blog" className="py-0.5 hover:text-sage">
+                  <Link href="/blog" className="py-0.5 hover:text-[#6161ff]">
                     Blog Panduan
                   </Link>
-                  <Link href="/user-guide" className="py-0.5 hover:text-sage">
+                  <Link href="/user-guide" className="py-0.5 hover:text-[#6161ff]">
                     User Guide
                   </Link>
                 </nav>
               </div>
 
               <div className="space-y-2.5">
-                <p className="text-[10.5px] font-bold uppercase tracking-wider text-[#8994A4]">
+                <p className="text-[11px] font-semibold uppercase tracking-wider text-[#808080]">
                   Layanan
                 </p>
-                <nav className="flex flex-col gap-2 font-medium text-[#161917]">
-                  <Link href="/terms" className="py-0.5 hover:text-sage">
+                <nav className="flex flex-col gap-2 text-[#535768]">
+                  <Link href="/terms" className="py-0.5 hover:text-[#6161ff]">
                     Syarat &amp; Ketentuan
                   </Link>
-                  <Link href="/privacy" className="py-0.5 hover:text-sage">
+                  <Link href="/privacy" className="py-0.5 hover:text-[#6161ff]">
                     Kebijakan Privasi
                   </Link>
-                  <Link href="/login" className="py-0.5 hover:text-sage">
+                  <Link href="/login" className="py-0.5 hover:text-[#6161ff]">
                     Masuk Akun
                   </Link>
                 </nav>
@@ -277,30 +267,29 @@ export default async function LandingPage() {
             </div>
 
             {/* Desktop Inline Minimal Links */}
-            <nav className="hidden md:flex flex-wrap items-center gap-x-5 gap-y-2 text-xs font-medium text-[#161917]">
-              <Link href="/kalkulator-nikah" className="hover:text-sage">
+            <nav className="hidden md:flex flex-wrap items-center gap-x-6 gap-y-2 text-sm font-normal text-[#535768]">
+              <Link href="/kalkulator-nikah" className="hover:text-[#6161ff] transition-colors">
                 Kalkulator Nikah
               </Link>
-              <Link href="/blog" className="hover:text-sage">
+              <Link href="/blog" className="hover:text-[#6161ff] transition-colors">
                 Blog
               </Link>
-              <Link href="/user-guide" className="hover:text-sage">
+              <Link href="/user-guide" className="hover:text-[#6161ff] transition-colors">
                 Panduan
               </Link>
-              <Link href="/terms" className="hover:text-sage">
+              <Link href="/terms" className="hover:text-[#6161ff] transition-colors">
                 Syarat &amp; Ketentuan
               </Link>
-              <Link href="/privacy" className="hover:text-sage">
+              <Link href="/privacy" className="hover:text-[#6161ff] transition-colors">
                 Privasi
               </Link>
-              <Link href="/login" className="hover:text-sage">
+              <Link href="/login" className="font-medium text-[#6161ff] hover:underline">
                 Masuk
               </Link>
             </nav>
           </div>
 
-          {/* Mobile Bottom Copyright */}
-          <div className="border-t border-black/[0.06] pt-4 text-[11px] text-[#727B88] md:hidden">
+          <div className="border-t border-[#dddfeb] pt-4 text-xs font-light text-[#808080] md:hidden">
             &copy; {new Date().getFullYear()} NikahPlan. Hak cipta dilindungi.
           </div>
         </div>

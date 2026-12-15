@@ -15,9 +15,9 @@
   </mask>
 </defs>
 <g mask="url(#bm-light-ml)">
-  <circle cx="368" cy="478" r="152" fill="none" stroke="#161C32" stroke-width="36" />
-  <path d="M338 247H398L430 281L368 318L306 281Z" fill="none" stroke="#161C32" stroke-width="17" stroke-linejoin="miter" />
+  <circle cx="368" cy="478" r="152" fill="none" stroke="#323338" stroke-width="36" />
+  <path d="M338 247H398L430 281L368 318L306 281Z" fill="none" stroke="#323338" stroke-width="17" stroke-linejoin="miter" />
 </g>
 <g mask="url(#bm-light-mr)">
-  <circle cx="580" cy="478" r="152" fill="none" stroke="#3B6FF0" stroke-width="36" />
+  <circle cx="580" cy="478" r="152" fill="none" stroke="#6161FF" stroke-width="36" />
 </g></svg>

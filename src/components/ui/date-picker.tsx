@@ -359,7 +359,7 @@ export function DatePicker({
             onClick={() =>
               setPickerView((v) => (v === "years" ? "days" : "years"))
             }
-            className="text-[11px] font-semibold text-[#E09F3E] hover:underline"
+            className="text-[11px] font-bold text-[#6161ff] hover:underline"
           >
             {viewYear}
           </button>
@@ -378,7 +378,7 @@ export function DatePicker({
           type="button"
           onClick={handlePrev}
           aria-label="Sebelumnya"
-          className="flex h-8 w-8 items-center justify-center rounded-full text-[#5F6978] hover:bg-[#F4F5F7] hover:text-[#141618] transition-colors"
+          className="flex h-8 w-8 items-center justify-center rounded-full text-[#535768] hover:bg-[#f0f3ff] hover:text-[#323338] transition-colors"
         >
           <ChevronLeft className="h-4 w-4" />
         </button>
@@ -390,7 +390,7 @@ export function DatePicker({
               v === "days" ? "months" : v === "months" ? "years" : "days"
             )
           }
-          className="rounded-full px-3 py-1 text-xs font-bold text-[#141618] hover:bg-[#F4F5F7] transition-colors"
+          className="rounded-full px-3 py-1 text-xs font-bold text-[#323338] hover:bg-[#f0f3ff] transition-colors"
         >
           {pickerView === "days"
             ? `${MONTH_NAMES_ID[viewMonth]} ${viewYear}`
@@ -403,7 +403,7 @@ export function DatePicker({
           type="button"
           onClick={handleNext}
           aria-label="Berikutnya"
-          className="flex h-8 w-8 items-center justify-center rounded-full text-[#5F6978] hover:bg-[#F4F5F7] hover:text-[#141618] transition-colors"
+          className="flex h-8 w-8 items-center justify-center rounded-full text-[#535768] hover:bg-[#f0f3ff] hover:text-[#323338] transition-colors"
         >
           <ChevronRight className="h-4 w-4" />
         </button>
@@ -419,7 +419,7 @@ export function DatePicker({
                   key={dayLabel}
                   className={cn(
                     "py-1 text-center text-[10.5px] font-semibold",
-                    idx >= 5 ? "text-[#4F6BF6]" : "text-[#8994A4]"
+                    idx >= 5 ? "text-[#6161ff]" : "text-[#8994A4]"
                   )}
                 >
                   {dayLabel}
@@ -444,11 +444,11 @@ export function DatePicker({
                       isSelected
                         ? "bg-midnight-btn text-white font-bold shadow-sm"
                         : isToday
-                          ? "ring-1 ring-[#4F6BF6] bg-[#EEF2FF] text-[#4F6BF6] font-bold"
+                          ? "ring-1 ring-[#6161ff] bg-[#f0f3ff] text-[#6161ff] font-bold"
                           : cell.inCurrentMonth
                             ? cell.isWeekend
-                              ? "text-[#141618] font-semibold hover:bg-[#EEF2FF] hover:text-[#4F6BF6]"
-                              : "text-[#141618] hover:bg-[#F4F5F7]"
+                              ? "text-[#323338] font-semibold hover:bg-[#f0f3ff] hover:text-[#6161ff]"
+                              : "text-[#323338] hover:bg-[#f0f3ff]"
                             : "text-[#C2C8D1] hover:bg-[#F7F8FA]",
                       disabledCell && "opacity-30 cursor-not-allowed hover:bg-transparent"
                     )}
@@ -479,8 +479,8 @@ export function DatePicker({
                     active
                       ? "bg-midnight-btn text-white shadow-sm"
                       : idx === viewMonth
-                        ? "bg-[#EEF2FF] text-[#4F6BF6]"
-                        : "text-[#141618] hover:bg-[#F4F5F7]"
+                        ? "bg-[#f0f3ff] text-[#6161ff]"
+                        : "text-[#323338] hover:bg-[#f0f3ff]"
                   )}
                 >
                   {label}
@@ -507,8 +507,8 @@ export function DatePicker({
                     active
                       ? "bg-midnight-btn text-white shadow-sm"
                       : yr === viewYear
-                        ? "bg-[#EEF2FF] text-[#4F6BF6]"
-                        : "text-[#141618] hover:bg-[#F4F5F7]"
+                        ? "bg-[#f0f3ff] text-[#6161ff]"
+                        : "text-[#323338] hover:bg-[#f0f3ff]"
                   )}
                 >
                   {yr}
@@ -525,7 +525,7 @@ export function DatePicker({
           type="button"
           disabled={isDateDisabled(todayIso)}
           onClick={() => handleSelectIso(todayIso)}
-          className="rounded-full bg-[#EEF2FF] px-3 py-1 text-[11px] font-semibold text-[#4F6BF6] hover:bg-[#E0E7FF] disabled:opacity-40 transition-colors"
+          className="rounded-full bg-[#f0f3ff] px-3 py-1 text-[11px] font-semibold text-[#6161ff] hover:bg-[#E0E7FF] disabled:opacity-40 transition-colors"
         >
           Hari Ini
         </button>
@@ -538,7 +538,7 @@ export function DatePicker({
                 onChange("");
                 setOpen(false);
               }}
-              className="rounded-full px-2.5 py-1 text-[11px] font-semibold text-[#5F6978] hover:text-red-600 transition-colors"
+              className="rounded-full px-2.5 py-1 text-[11px] font-semibold text-[#535768] hover:text-red-600 transition-colors"
             >
               Hapus
             </button>
@@ -546,7 +546,7 @@ export function DatePicker({
           <button
             type="button"
             onClick={() => setOpen(false)}
-            className="rounded-full px-2.5 py-1 text-[11px] font-semibold text-[#141618] hover:bg-black/5 transition-colors"
+            className="rounded-full px-2.5 py-1 text-[11px] font-semibold text-[#323338] hover:bg-black/5 transition-colors"
           >
             Tutup
           </button>
@@ -566,17 +566,17 @@ export function DatePicker({
         aria-expanded={open}
         onClick={() => setOpen((prev) => !prev)}
         className={cn(
-          "flex h-10 w-full items-center gap-2 rounded-xl border border-black/10 bg-white px-3 text-left text-sm transition-all hover:border-black/25 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#4F6BF6]/30 disabled:cursor-not-allowed disabled:opacity-50",
+          "flex h-10 w-full items-center gap-2 rounded-xl border border-black/10 bg-white px-3 text-left text-sm transition-all hover:border-black/25 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#6161ff]/30 disabled:cursor-not-allowed disabled:opacity-50",
           clearable && value ? "pr-8" : "pr-3",
-          open && "border-[#4F6BF6] ring-2 ring-[#4F6BF6]/20",
+          open && "border-[#6161ff] ring-2 ring-[#6161ff]/20",
           className
         )}
       >
-        <CalendarIcon className="h-4 w-4 shrink-0 text-[#4F6BF6]" />
+        <CalendarIcon className="h-4 w-4 shrink-0 text-[#6161ff]" />
         <span
           className={cn(
             "truncate tabular-nums",
-            displayText ? "font-medium text-[#141618]" : "text-muted-foreground"
+            displayText ? "font-medium text-[#323338]" : "text-muted-foreground"
           )}
         >
           {displayText || placeholder}
@@ -591,7 +591,7 @@ export function DatePicker({
             onChange("");
           }}
           aria-label="Hapus tanggal"
-          className="absolute right-2 rounded-full p-1 text-[#8994A4] hover:bg-[#F4F5F7] hover:text-[#141618] transition-colors"
+          className="absolute right-2 rounded-full p-1 text-[#8994A4] hover:bg-[#f0f3ff] hover:text-[#323338] transition-colors"
         >
           <X className="h-3.5 w-3.5" />
         </button>
@@ -742,17 +742,17 @@ export function MonthPicker({
       aria-expanded={open}
       onClick={() => setOpen((prev) => !prev)}
       className={cn(
-        "flex h-10 w-full items-center gap-2 rounded-xl border border-black/10 bg-white px-3 text-left text-sm transition-all hover:border-black/25 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#4F6BF6]/30 disabled:cursor-not-allowed disabled:opacity-50",
-        open && "border-[#4F6BF6] ring-2 ring-[#4F6BF6]/20",
+        "flex h-10 w-full items-center gap-2 rounded-xl border border-black/10 bg-white px-3 text-left text-sm transition-all hover:border-black/25 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#6161ff]/30 disabled:cursor-not-allowed disabled:opacity-50",
+        open && "border-[#6161ff] ring-2 ring-[#6161ff]/20",
         className
       )}
     >
-      <CalendarIcon className="h-4 w-4 shrink-0 text-[#4F6BF6]" />
+      <CalendarIcon className="h-4 w-4 shrink-0 text-[#6161ff]" />
       <span
         className={cn(
           "truncate",
           displayLabel
-            ? "font-medium text-[#141618]"
+            ? "font-medium text-[#323338]"
             : "text-muted-foreground"
         )}
       >
@@ -800,7 +800,7 @@ export function MonthPicker({
                 "rounded-xl py-2 text-xs font-semibold transition-colors",
                 active
                   ? "bg-midnight-btn text-white shadow-sm"
-                  : "text-[#141618] hover:bg-[#EEF2FF] hover:text-[#4F6BF6]"
+                  : "text-[#323338] hover:bg-[#f0f3ff] hover:text-[#6161ff]"
               )}
             >
               {mLabel}

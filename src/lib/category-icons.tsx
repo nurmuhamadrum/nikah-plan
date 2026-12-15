@@ -155,7 +155,7 @@ export function CategoryIconBadge({
   const Icon = meta.icon;
   return (
     <span
-      className={`inline-flex items-center justify-center rounded-xl shrink-0 ${meta.bgClass} ${meta.textClass} ${className}`}
+      className={`inline-flex items-center justify-center rounded-full shrink-0 ${meta.bgClass} ${meta.textClass} ${className}`}
     >
       <Icon className="h-5 w-5" />
     </span>
@@ -166,26 +166,26 @@ export const FUNDING_SOURCE_META = {
   JOINT: {
     label: "Bersama",
     fullLabel: "Tabungan Bersama",
-    color: "#181C2E",
-    badgeClass: "bg-sage-50 text-sage-800 border-sage/20",
+    color: "#6161ff",
+    badgeClass: "bg-[#f0f3ff] text-[#323338] border-[#dddfeb]",
   },
   GROOM_FAMILY: {
     label: "Pria",
     fullLabel: "Pihak Pria",
-    color: "#4F6BF6",
-    badgeClass: "bg-terracotta-50 text-terracotta-800 border-terracotta/25",
+    color: "#0073ea",
+    badgeClass: "bg-[#edf1fc] text-[#0073ea] border-[#92c2f4]/60",
   },
   BRIDE_FAMILY: {
     label: "Wanita",
     fullLabel: "Pihak Wanita",
-    color: "#E09F3E",
-    badgeClass: "bg-amberwarm-light text-sage-900 border-amberwarm/40",
+    color: "#9d50dd",
+    badgeClass: "bg-[#fcd0f8]/45 text-[#323338] border-[#9d50dd]/25",
   },
   ANGPAO: {
     label: "Angpao",
     fullLabel: "Dana Angpao",
-    color: "#818CF8",
-    badgeClass: "bg-sage-100 text-sage-800 border-sage/25",
+    color: "#fdab3d",
+    badgeClass: "bg-[#fdab3d]/20 text-[#323338] border-[#fdab3d]/40",
   },
 } as const;
 

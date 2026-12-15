@@ -29,8 +29,8 @@ export function NikahPlanLogo({
       {showIcon && <LogoMark variant={variant} className={iconHeight} />}
       <span
         className={cn(
-          "font-display font-bold tracking-tight",
-          variant === "dark" ? "text-white" : "text-[#141618]",
+          "font-display font-semibold tracking-tight",
+          variant === "dark" ? "text-white" : "text-[#323338]",
           textSize
         )}
       >

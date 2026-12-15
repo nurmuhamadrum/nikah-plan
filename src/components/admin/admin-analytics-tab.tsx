@@ -167,11 +167,11 @@ export function AdminAnalyticsTab() {
       {/* Filter Bar */}
       <div className="flex flex-wrap items-center justify-between gap-3">
         <div>
-          <h2 className="font-display text-lg font-bold text-[#141618] flex items-center gap-2">
-            <BarChart3 className="h-5 w-5 text-[#4F6BF6]" />
+          <h2 className="font-display text-lg font-bold text-[#323338] flex items-center gap-2">
+            <BarChart3 className="h-5 w-5 text-[#6161ff]" />
             Analitik Pengunjung &amp; Klik Tombol
           </h2>
-          <p className="text-xs text-[#5F6978]">
+          <p className="text-xs text-[#535768]">
             Data first-party langsung dari database (tahan ad-blocker, tidak mencatat aktivitas admin).
           </p>
         </div>
@@ -183,10 +183,10 @@ export function AdminAnalyticsTab() {
                 key={opt.id}
                 type="button"
                 onClick={() => setRange(opt.id)}
-                className={`rounded-full px-3 py-1 text-xs font-semibold transition-colors ${
+                className={`rounded-[2px] px-3 py-1 text-xs font-bold transition-colors ${
                   range === opt.id
-                    ? "bg-[#141618] text-white"
-                    : "text-[#5F6978] hover:text-[#141618]"
+                    ? "bg-[#6161ff] text-white"
+                    : "text-[#535768] hover:text-[#323338]"
                 }`}
               >
                 {opt.label}
@@ -220,14 +220,14 @@ export function AdminAnalyticsTab() {
       <div className="grid grid-cols-2 lg:grid-cols-4 gap-3.5">
         <Card className="rounded-2xl border-black/[0.06]">
           <CardContent className="p-4 space-y-1">
-            <p className="text-[11px] font-semibold text-[#5F6978] flex items-center gap-1.5">
-              <Users className="h-3.5 w-3.5 text-[#4F6BF6]" />
+            <p className="text-[11px] font-semibold text-[#535768] flex items-center gap-1.5">
+              <Users className="h-3.5 w-3.5 text-[#6161ff]" />
               Pengunjung Unik
             </p>
-            <p className="font-display text-2xl font-bold tabular-nums text-[#141618]">
+            <p className="font-display text-2xl font-bold tabular-nums text-[#323338]">
               {summary.uniqueVisitors.toLocaleString("id-ID")}
             </p>
-            <p className="text-[11px] text-[#5F6978]">
+            <p className="text-[11px] text-[#535768]">
               {summary.pageViews.toLocaleString("id-ID")} total page views
             </p>
           </CardContent>
@@ -235,14 +235,14 @@ export function AdminAnalyticsTab() {
 
         <Card className="rounded-2xl border-black/[0.06]">
           <CardContent className="p-4 space-y-1">
-            <p className="text-[11px] font-semibold text-[#5F6978] flex items-center gap-1.5">
-              <MousePointerClick className="h-3.5 w-3.5 text-[#4F6BF6]" />
+            <p className="text-[11px] font-semibold text-[#535768] flex items-center gap-1.5">
+              <MousePointerClick className="h-3.5 w-3.5 text-[#6161ff]" />
               Total Klik Tombol
             </p>
-            <p className="font-display text-2xl font-bold tabular-nums text-[#141618]">
+            <p className="font-display text-2xl font-bold tabular-nums text-[#323338]">
               {summary.buttonClicks.toLocaleString("id-ID")}
             </p>
-            <p className="text-[11px] text-[#5F6978]">
+            <p className="text-[11px] text-[#535768]">
               Di semua halaman publik &amp; demo
             </p>
           </CardContent>
@@ -250,14 +250,14 @@ export function AdminAnalyticsTab() {
 
         <Card className="rounded-2xl border-black/[0.06]">
           <CardContent className="p-4 space-y-1">
-            <p className="text-[11px] font-semibold text-[#5F6978] flex items-center gap-1.5">
-              <Sparkles className="h-3.5 w-3.5 text-[#4F6BF6]" />
+            <p className="text-[11px] font-semibold text-[#535768] flex items-center gap-1.5">
+              <Sparkles className="h-3.5 w-3.5 text-[#6161ff]" />
               Pengunjung Coba Demo
             </p>
-            <p className="font-display text-2xl font-bold tabular-nums text-[#141618]">
+            <p className="font-display text-2xl font-bold tabular-nums text-[#323338]">
               {summary.demoVisitors.toLocaleString("id-ID")}
             </p>
-            <p className="text-[11px] text-[#5F6978]">
+            <p className="text-[11px] text-[#535768]">
               Membuka rute /demo/*
             </p>
           </CardContent>
@@ -265,17 +265,17 @@ export function AdminAnalyticsTab() {
 
         <Card className="rounded-2xl border-black/[0.06]">
           <CardContent className="p-4 space-y-1">
-            <p className="text-[11px] font-semibold text-[#5F6978] flex items-center gap-1.5">
+            <p className="text-[11px] font-semibold text-[#535768] flex items-center gap-1.5">
               <TrendingUp className="h-3.5 w-3.5 text-emerald-600" />
               Masuk Checkout
             </p>
-            <p className="font-display text-2xl font-bold tabular-nums text-[#141618]">
+            <p className="font-display text-2xl font-bold tabular-nums text-[#323338]">
               {summary.checkoutVisitors.toLocaleString("id-ID")}{" "}
-              <span className="text-xs font-semibold text-[#4F6BF6]">
+              <span className="text-xs font-semibold text-[#6161ff]">
                 ({checkoutConvPct}%)
               </span>
             </p>
-            <p className="text-[11px] text-[#5F6978]">
+            <p className="text-[11px] text-[#535768]">
               {summary.checkoutAttempts} klik bayar · {summary.paidOrders} lunas
             </p>
           </CardContent>
@@ -303,19 +303,19 @@ export function AdminAnalyticsTab() {
               return (
                 <div key={step.label} className="space-y-1">
                   <div className="flex items-center justify-between text-xs">
-                    <span className="font-medium text-[#141618]">
+                    <span className="font-medium text-[#323338]">
                       {idx + 1}. {step.label}
                     </span>
-                    <span className="font-bold tabular-nums text-[#141618]">
+                    <span className="font-bold tabular-nums text-[#323338]">
                       {step.count.toLocaleString("id-ID")}{" "}
-                      <span className="text-[11px] font-normal text-[#5F6978]">
+                      <span className="text-[11px] font-normal text-[#535768]">
                         ({pct}%)
                       </span>
                     </span>
                   </div>
                   <div className="h-2.5 w-full overflow-hidden rounded-full bg-[#F1F3F7]">
                     <div
-                      className="h-full rounded-full bg-gradient-to-r from-[#141726] to-[#4F6BF6] transition-all duration-500"
+                      className="h-full rounded-[2px] bg-gradient-to-r from-[#323338] to-[#6161ff] transition-all duration-500"
                       style={{ width: `${Math.max(step.count > 0 ? 4 : 0, pct)}%` }}
                     />
                   </div>
@@ -337,7 +337,7 @@ export function AdminAnalyticsTab() {
           </CardHeader>
           <CardContent>
             {topButtons.length === 0 ? (
-              <p className="py-8 text-center text-xs text-[#5F6978]">
+              <p className="py-8 text-center text-xs text-[#535768]">
                 Belum ada data klik tombol pada rentang waktu ini.
               </p>
             ) : (
@@ -354,31 +354,31 @@ export function AdminAnalyticsTab() {
                     >
                       <div className="flex items-start justify-between gap-2">
                         <div className="min-w-0">
-                          <p className="text-xs font-bold text-[#141618] truncate">
+                          <p className="text-xs font-bold text-[#323338] truncate">
                             {btn.buttonLabel}
                           </p>
-                          <div className="flex flex-wrap items-center gap-1.5 mt-0.5 text-[10.5px] text-[#5F6978]">
+                          <div className="flex flex-wrap items-center gap-1.5 mt-0.5 text-[10.5px] text-[#535768]">
                             <span className="font-mono">{btn.pagePath}</span>
                             <span>&bull;</span>
                             <span>seksi: {btn.section}</span>
                             <span>&bull;</span>
-                            <span className="font-mono text-[#4F6BF6]">
+                            <span className="font-mono text-[#6161ff]">
                               {btn.eventName}
                             </span>
                           </div>
                         </div>
                         <div className="text-right shrink-0">
-                          <p className="text-sm font-bold tabular-nums text-[#141618]">
+                          <p className="text-sm font-bold tabular-nums text-[#323338]">
                             {btn.clicks}×
                           </p>
-                          <p className="text-[10px] text-[#5F6978]">
+                          <p className="text-[10px] text-[#535768]">
                             {btn.uniqueSessions} user
                           </p>
                         </div>
                       </div>
                       <div className="h-1.5 w-full overflow-hidden rounded-full bg-[#E8ECF4]">
                         <div
-                          className="h-full rounded-full bg-[#4F6BF6]"
+                          className="h-full rounded-full bg-[#6161ff]"
                           style={{ width: `${barPct}%` }}
                         />
                       </div>
@@ -397,25 +397,25 @@ export function AdminAnalyticsTab() {
         <Card className="rounded-3xl border-black/[0.06]">
           <CardHeader className="pb-3">
             <CardTitle className="text-sm font-bold flex items-center gap-1.5">
-              <Eye className="h-4 w-4 text-[#4F6BF6]" />
+              <Eye className="h-4 w-4 text-[#6161ff]" />
               Halaman Terpopuler
             </CardTitle>
           </CardHeader>
           <CardContent className="space-y-2">
             {topPages.length === 0 ? (
-              <p className="text-xs text-[#5F6978]">Belum ada kunjungan.</p>
+              <p className="text-xs text-[#535768]">Belum ada kunjungan.</p>
             ) : (
               topPages.map((p) => (
                 <div
                   key={p.pagePath}
                   className="flex items-center justify-between gap-2 text-xs py-1 border-b border-black/[0.04] last:border-0"
                 >
-                  <span className="font-mono text-[#141618] truncate">
+                  <span className="font-mono text-[#323338] truncate">
                     {p.pagePath}
                   </span>
-                  <span className="shrink-0 font-semibold tabular-nums text-[#141618]">
+                  <span className="shrink-0 font-semibold tabular-nums text-[#323338]">
                     {p.views}{" "}
-                    <span className="text-[10px] font-normal text-[#5F6978]">
+                    <span className="text-[10px] font-normal text-[#535768]">
                       ({p.uniqueSessions}u)
                     </span>
                   </span>
@@ -429,20 +429,20 @@ export function AdminAnalyticsTab() {
         <Card className="rounded-3xl border-black/[0.06]">
           <CardHeader className="pb-3">
             <CardTitle className="text-sm font-bold flex items-center gap-1.5">
-              <Globe className="h-4 w-4 text-[#4F6BF6]" />
+              <Globe className="h-4 w-4 text-[#6161ff]" />
               Sumber Traffic (Referrer / UTM)
             </CardTitle>
           </CardHeader>
           <CardContent className="space-y-2">
             {sources.length === 0 ? (
-              <p className="text-xs text-[#5F6978]">Belum ada data sumber.</p>
+              <p className="text-xs text-[#535768]">Belum ada data sumber.</p>
             ) : (
               sources.map((s) => (
                 <div
                   key={s.source}
                   className="flex items-center justify-between gap-2 text-xs py-1 border-b border-black/[0.04] last:border-0"
                 >
-                  <span className="font-medium text-[#141618] truncate">
+                  <span className="font-medium text-[#323338] truncate">
                     {s.source}
                   </span>
                   <Badge variant="outline" className="text-[10.5px] tabular-nums">
@@ -458,7 +458,7 @@ export function AdminAnalyticsTab() {
         <Card className="rounded-3xl border-black/[0.06]">
           <CardHeader className="pb-3">
             <CardTitle className="text-sm font-bold flex items-center gap-1.5">
-              <Smartphone className="h-4 w-4 text-[#4F6BF6]" />
+              <Smartphone className="h-4 w-4 text-[#6161ff]" />
               Perangkat Pengunjung
             </CardTitle>
           </CardHeader>
@@ -473,8 +473,8 @@ export function AdminAnalyticsTab() {
               return (
                 <div key={d.label} className="space-y-1">
                   <div className="flex items-center justify-between text-xs">
-                    <span className="inline-flex items-center gap-1.5 font-medium text-[#141618]">
-                      <Icon className="h-3.5 w-3.5 text-[#5F6978]" />
+                    <span className="inline-flex items-center gap-1.5 font-medium text-[#323338]">
+                      <Icon className="h-3.5 w-3.5 text-[#535768]" />
                       {d.label}
                     </span>
                     <span className="font-bold tabular-nums">
@@ -483,7 +483,7 @@ export function AdminAnalyticsTab() {
                   </div>
                   <div className="h-1.5 w-full overflow-hidden rounded-full bg-[#F1F3F7]">
                     <div
-                      className="h-full rounded-full bg-[#141726]"
+                      className="h-full rounded-[2px] bg-[#6161ff]"
                       style={{ width: `${pct}%` }}
                     />
                   </div>
@@ -506,7 +506,7 @@ export function AdminAnalyticsTab() {
         </CardHeader>
         <CardContent>
           {recentClicks.length === 0 ? (
-            <p className="py-6 text-center text-xs text-[#5F6978]">
+            <p className="py-6 text-center text-xs text-[#535768]">
               Belum ada aktivitas klik tercatat.
             </p>
           ) : (
@@ -517,17 +517,17 @@ export function AdminAnalyticsTab() {
                   className="py-2.5 flex flex-col sm:flex-row sm:items-center justify-between gap-1 text-xs"
                 >
                   <div className="min-w-0">
-                    <span className="font-semibold text-[#141618]">
+                    <span className="font-semibold text-[#323338]">
                       {ev.buttonLabel}
                     </span>
-                    <span className="ml-2 font-mono text-[11px] text-[#4F6BF6]">
+                    <span className="ml-2 font-mono text-[11px] text-[#6161ff]">
                       {ev.pagePath}
                     </span>
-                    <span className="ml-1.5 text-[11px] text-[#5F6978]">
+                    <span className="ml-1.5 text-[11px] text-[#535768]">
                       ({ev.section})
                     </span>
                   </div>
-                  <div className="flex items-center gap-2 text-[11px] text-[#5F6978] shrink-0">
+                  <div className="flex items-center gap-2 text-[11px] text-[#535768] shrink-0">
                     <span>{ev.deviceType}</span>
                     <span>&bull;</span>
                     <span>{ev.source}</span>

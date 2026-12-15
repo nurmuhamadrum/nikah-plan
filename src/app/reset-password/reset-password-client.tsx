@@ -93,10 +93,10 @@ export function ResetPasswordClient() {
       <div className="relative z-10 mx-auto w-full max-w-md my-auto py-8">
         <Card className="rounded-3xl border border-black/[0.06] bg-white shadow-card">
           <CardHeader className="text-center pb-4">
-            <CardTitle className="font-display text-2xl font-bold text-[#141618]">
+            <CardTitle className="font-display text-2xl font-bold text-[#323338]">
               Atur Ulang Kata Sandi
             </CardTitle>
-            <CardDescription className="text-sm text-[#5F6978]">
+            <CardDescription className="text-sm text-[#535768]">
               Masukkan kata sandi baru untuk mengamankan akun NikahPlan Anda.
             </CardDescription>
           </CardHeader>

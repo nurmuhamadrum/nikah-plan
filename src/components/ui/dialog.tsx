@@ -17,7 +17,7 @@ const DialogOverlay = React.forwardRef<
   <DialogPrimitive.Overlay
     ref={ref}
     className={cn(
-      "fixed inset-0 z-50 bg-sage-900/45 backdrop-blur-[3px] duration-200 data-[state=open]:animate-in data-[state=closed]:animate-out data-[state=closed]:fade-out-0 data-[state=open]:fade-in-0",
+      "fixed inset-0 z-50 bg-[#323338]/50 backdrop-blur-[2px] duration-200 data-[state=open]:animate-in data-[state=closed]:animate-out data-[state=closed]:fade-out-0 data-[state=open]:fade-in-0",
       className
     )}
     {...props}
@@ -34,14 +34,15 @@ const DialogContent = React.forwardRef<
     <div className="pointer-events-none fixed inset-0 z-50 flex items-center justify-center p-4">
       <DialogPrimitive.Content
         ref={ref}
+        data-lenis-prevent
         className={cn(
-          "pointer-events-auto relative grid w-full max-w-lg max-h-[90dvh] overflow-y-auto overflow-x-hidden [&>*]:min-w-0 gap-4 rounded-3xl border border-sage/15 bg-white p-5 sm:p-6 shadow-lift duration-200 ease-out data-[state=open]:animate-in data-[state=closed]:animate-out data-[state=closed]:fade-out-0 data-[state=open]:fade-in-0 data-[state=closed]:zoom-out-95 data-[state=open]:zoom-in-95 data-[state=open]:slide-in-from-bottom-2 data-[state=closed]:slide-out-to-bottom-1 focus:outline-none",
+          "pointer-events-auto relative grid w-full max-w-lg max-h-[90dvh] overflow-y-auto overflow-x-hidden [&>*]:min-w-0 gap-4 rounded-[24px] border border-[#dddfeb] bg-white p-6 shadow-lift duration-200 ease-out data-[state=open]:animate-in data-[state=closed]:animate-out data-[state=closed]:fade-out-0 data-[state=open]:fade-in-0 data-[state=closed]:zoom-out-95 data-[state=open]:zoom-in-95 focus:outline-none",
           className
         )}
         {...props}
       >
         {children}
-        <DialogPrimitive.Close className="absolute right-4 top-4 rounded-full p-1.5 text-sage-500 opacity-80 ring-offset-background transition-colors hover:bg-cream-200 hover:text-sage-900 focus:outline-none focus:ring-2 focus:ring-sage">
+        <DialogPrimitive.Close className="absolute right-4 top-4 rounded-full p-1.5 text-[#535768] transition-colors hover:bg-[#f0f3ff] hover:text-[#323338] focus:outline-none focus:ring-2 focus:ring-[#6161ff]">
           <X className="h-4 w-4" />
           <span className="sr-only">Tutup</span>
         </DialogPrimitive.Close>
@@ -83,7 +84,7 @@ const DialogTitle = React.forwardRef<
   <DialogPrimitive.Title
     ref={ref}
     className={cn(
-      "font-display text-xl font-bold leading-snug text-sage-900",
+      "font-display text-xl font-semibold leading-snug tracking-[-0.02em] text-[#323338]",
       className
     )}
     {...props}
@@ -97,7 +98,7 @@ const DialogDescription = React.forwardRef<
 >(({ className, ...props }, ref) => (
   <DialogPrimitive.Description
     ref={ref}
-    className={cn("text-xs sm:text-sm text-sage-600", className)}
+    className={cn("text-xs sm:text-sm text-[#535768]", className)}
     {...props}
   />
 ));
