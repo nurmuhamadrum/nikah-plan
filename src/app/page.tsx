@@ -11,6 +11,8 @@ import { LandingShowcase } from "@/components/landing/landing-showcase";
 import { ScrollHeader } from "@/components/landing/scroll-header";
 import { PricingSection } from "@/components/landing/pricing-section";
 import { FaqSection } from "@/components/landing/faq-section";
+import { LandingScrollStage } from "@/components/motion/gsap-scroll-orchestrator";
+import { DemoLoadingLink } from "@/components/landing/demo-loading-link";
 
 export const revalidate = 60;
 
@@ -57,16 +59,18 @@ export default async function LandingPage() {
             <Tag className="h-3.5 w-3.5 shrink-0 text-[#fdab3d]" />
             <span>{announcement.text}</span>
             {announcement.promoCode && (
-              <Link
+              <DemoLoadingLink
                 href={`/checkout?promo=${encodeURIComponent(announcement.promoCode)}`}
                 data-track-btn="cta_announcement_promo"
                 data-track-section="announcement"
                 data-track-label={`Promo Bar: ${announcement.promoCode}`}
+                loadingLabel="Membuka..."
+                spinnerClassName="h-3 w-3"
+                trailingIcon={<ArrowUpRight className="h-3 w-3" />}
                 className="inline-flex items-center gap-1 rounded-full bg-[#dbdbff] px-3 py-0.5 font-mono text-[11px] font-semibold tracking-wider text-[#323338] hover:bg-white transition-colors"
               >
                 {announcement.promoCode}
-                <ArrowUpRight className="h-3 w-3" />
-              </Link>
+              </DemoLoadingLink>
             )}
           </div>
         </div>
@@ -80,12 +84,14 @@ export default async function LandingPage() {
           </Link>
 
           <nav className="hidden items-center gap-7 text-sm font-normal text-[#323338] md:flex">
-            <Link
+            <DemoLoadingLink
               href="/demo"
-              className="font-medium text-[#6161ff] transition-colors hover:text-[#5555df]"
+              loadingLabel="Membuka..."
+              spinnerClassName="h-3.5 w-3.5"
+              className="inline-flex items-center gap-1.5 font-medium text-[#6161ff] transition-colors hover:text-[#5555df]"
             >
               Demo Gratis
-            </Link>
+            </DemoLoadingLink>
             <a
               href="#tema"
               className="transition-colors hover:text-[#6161ff]"
@@ -113,39 +119,47 @@ export default async function LandingPage() {
           </nav>
 
           <div className="flex items-center gap-2.5">
-            <Link
+            <DemoLoadingLink
               href="/login"
-              className="inline-flex h-10 items-center justify-center rounded-[6px] border border-[#dddfeb] bg-white px-4 text-sm font-normal text-[#323338] hover:bg-[#f0f3ff] transition-colors"
+              loadingLabel="Masuk..."
+              spinnerClassName="h-3.5 w-3.5"
+              className="inline-flex h-10 items-center justify-center gap-1.5 rounded-[6px] border border-[#dddfeb] bg-white px-4 text-sm font-normal text-[#323338] hover:bg-[#f0f3ff] transition-colors"
             >
               Masuk
-            </Link>
-            <Link
+            </DemoLoadingLink>
+            <DemoLoadingLink
               href="/checkout"
+              loadingLabel="Membuka..."
+              spinnerClassName="h-3.5 w-3.5"
+              trailingIcon={<ArrowRight className="h-3.5 w-3.5 hidden sm:inline" />}
               className="inline-flex h-10 items-center justify-center gap-1.5 rounded-full bg-[#6161ff] px-5 text-sm font-medium text-white shadow-glow hover:bg-[#5555df] transition-colors"
             >
-              <span>Aktifkan</span>
-              <ArrowRight className="h-3.5 w-3.5 hidden sm:inline" />
-            </Link>
+              Aktifkan
+            </DemoLoadingLink>
           </div>
         </div>
       </ScrollHeader>
 
-      <main>
-        {/* 1. Bright White Hero + Pastel Mist Work-OS Interactive Board */}
-        <HeroSection hero={hero} lowestPriceLabel={formatIDR(lowestPrice)} />
+      <LandingScrollStage>
+        <main>
+          {/* 1. Bright White Hero + Pastel Mist Work-OS Interactive Board */}
+          <HeroSection hero={hero} lowestPriceLabel={formatIDR(lowestPrice)} />
 
-        {/* 2. 12 Tema Undangan + 3 Feature Cards + Dark-Ink Comparison */}
-        <LandingShowcase completePrice={plans.COMPLETE_PASS.price} />
+          {/* 2. 12 Tema Undangan + 3 Feature Cards + Dark-Ink Comparison */}
+          <LandingShowcase completePrice={plans.COMPLETE_PASS.price} />
 
-        {/* 3. Pricing Chapter on Pastel Mist (#f0f3ff) */}
-        <PricingSection plans={plans} />
+          {/* 3. Pricing Chapter on Pastel Mist (#f0f3ff) */}
+          <PricingSection plans={plans} />
 
-        {/* 4. FAQ Accordion */}
-        <FaqSection />
+          {/* 4. FAQ Accordion */}
+          <FaqSection />
 
-        {/* 5. Inverted Dark-Ink CTA Panel (monday.com feature-card-ink #323338, 24px radius) */}
-        <section className="bg-white px-4 pb-16 sm:px-6 sm:pb-24">
-          <div className="mx-auto max-w-6xl rounded-[24px] bg-[#323338] px-6 py-12 sm:px-14 sm:py-16 text-white">
+          {/* 5. Inverted Dark-Ink CTA Panel (monday.com feature-card-ink #323338, 24px radius) */}
+          <section className="bg-white px-4 pb-16 sm:px-6 sm:pb-24">
+            <div
+              data-gsap="scale-in"
+              className="mx-auto max-w-6xl rounded-[24px] bg-[#323338] px-6 py-12 sm:px-14 sm:py-16 text-white"
+            >
             <div className="mx-auto max-w-2xl text-center space-y-5">
               {/* Signature Work OS multi-status dots */}
               <div className="inline-flex items-center gap-2 rounded-full bg-white/10 px-4 py-1.5 text-xs font-medium text-[#dbdbff]">
@@ -166,28 +180,31 @@ export default async function LandingPage() {
                 berdua.
               </p>
               <div className="pt-2 flex flex-col sm:flex-row items-center justify-center gap-3">
-                <Link
+                <DemoLoadingLink
                   href="/checkout"
                   data-track-btn="cta_final_checkout"
                   data-track-section="final_cta"
+                  loadingLabel="Membuka Checkout..."
+                  trailingIcon={<ArrowRight className="h-4 w-4" />}
                   className="inline-flex w-full sm:w-auto items-center justify-center gap-2 rounded-full bg-[#6161ff] px-8 py-3.5 text-sm sm:text-base font-medium text-white shadow-glow hover:bg-[#5555df] transition-colors"
                 >
-                  <span>Aktifkan Sekarang</span>
-                  <ArrowRight className="h-4 w-4" />
-                </Link>
-                <Link
+                  Aktifkan Sekarang
+                </DemoLoadingLink>
+                <DemoLoadingLink
                   href="/demo"
                   data-track-btn="cta_final_demo"
                   data-track-section="final_cta"
-                  className="inline-flex w-full sm:w-auto items-center justify-center rounded-full border border-white/30 bg-white/10 px-7 py-3.5 text-sm sm:text-base font-medium text-white hover:bg-white/20 transition-colors"
+                  loadingLabel="Membuka Demo..."
+                  className="inline-flex w-full sm:w-auto items-center justify-center gap-2 rounded-full border border-white/30 bg-white/10 px-7 py-3.5 text-sm sm:text-base font-medium text-white hover:bg-white/20 transition-colors"
                 >
                   Coba Demo Gratis Dulu
-                </Link>
+                </DemoLoadingLink>
               </div>
             </div>
           </div>
         </section>
       </main>
+      </LandingScrollStage>
 
       {/* monday.com Footer: quiet white canvas with #dddfeb hairline divider */}
       <footer className="border-t border-[#dddfeb] bg-white px-5 pt-10 pb-[calc(2.25rem+env(safe-area-inset-bottom))] md:px-6 md:py-10">

@@ -1,7 +1,8 @@
-import Link from "next/link";
 import { ArrowRight, Check, Gift, Mail, Wallet, X } from "lucide-react";
 import { formatIDR } from "@/lib/utils";
 import { InvitationThemeShowcase } from "@/components/landing/invitation-theme-showcase";
+import { MotionLiftCard } from "@/components/motion/interactive-primitives";
+import { DemoLoadingLink } from "./demo-loading-link";
 
 const CORE_PILLARS = [
   {
@@ -45,7 +46,10 @@ export function LandingShowcase({
 
       {/* 2. 3 Feature Cards (24px radius, hairline #dddfeb) + Dark-Ink Comparison Panel */}
       <section id="fitur" className="scroll-mt-20 mx-auto max-w-6xl space-y-10">
-        <div className="mx-auto max-w-2xl text-center space-y-3">
+        <div
+          data-gsap="reveal"
+          className="mx-auto max-w-2xl text-center space-y-3"
+        >
           <span className="inline-flex items-center rounded-full bg-[#edf1fc] px-3.5 py-1 text-xs font-medium text-[#323338]">
             Semua dalam 1 Workspace
           </span>
@@ -59,38 +63,48 @@ export function LandingShowcase({
         </div>
 
         {/* 3 Canonical monday.com feature-cards (24px radius, hairline #dddfeb) */}
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-5">
+        <div
+          data-gsap="stagger"
+          className="grid grid-cols-1 md:grid-cols-3 gap-5"
+        >
           {CORE_PILLARS.map((item) => {
             const Icon = item.icon;
             return (
-              <div
-                key={item.title}
-                className="rounded-[24px] border border-[#dddfeb] bg-white p-6 space-y-4 shadow-soft"
-              >
-                <div className="flex items-center justify-between gap-2">
-                  <span
-                    className={`flex h-12 w-12 items-center justify-center rounded-full ${item.pastelBg} text-[#323338]`}
-                  >
-                    <Icon className="h-5 w-5" />
-                  </span>
-                  <span className="rounded-[6px] border border-[#cacbcd] px-2.5 py-1 text-xs font-normal text-[#333333]">
-                    {item.badge}
-                  </span>
-                </div>
-                <h3 className="font-display text-xl font-semibold tracking-[-0.02em] text-[#323338] leading-snug">
-                  {item.title}
-                </h3>
-                <p className="text-sm font-normal leading-relaxed text-[#535768]">
-                  {item.desc}
-                </p>
+              <div key={item.title} data-gsap="stagger-item">
+                <MotionLiftCard className="h-full">
+                  <div className="h-full rounded-[24px] border border-[#dddfeb] bg-white p-6 space-y-4 shadow-soft hover:border-[#6161ff]/45 hover:shadow-card transition-colors">
+                    <div className="flex items-center justify-between gap-2">
+                      <span
+                        className={`flex h-12 w-12 items-center justify-center rounded-full ${item.pastelBg} text-[#323338]`}
+                      >
+                        <Icon className="h-5 w-5" />
+                      </span>
+                      <span className="rounded-[6px] border border-[#cacbcd] px-2.5 py-1 text-xs font-normal text-[#333333]">
+                        {item.badge}
+                      </span>
+                    </div>
+                    <h3 className="font-display text-xl font-semibold tracking-[-0.02em] text-[#323338] leading-snug">
+                      {item.title}
+                    </h3>
+                    <p className="text-sm font-normal leading-relaxed text-[#535768]">
+                      {item.desc}
+                    </p>
+                  </div>
+                </MotionLiftCard>
               </div>
             );
           })}
         </div>
 
         {/* Perbandingan Hemat: White Hairline Card + Inverted Dark-Ink feature-card-ink (#323338) */}
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 items-stretch">
-          <div className="lg:col-span-6 flex flex-col justify-between rounded-[24px] border border-[#dddfeb] bg-white p-6 sm:p-8 shadow-soft">
+        <div
+          data-gsap="stagger"
+          className="grid grid-cols-1 lg:grid-cols-12 gap-5 items-stretch"
+        >
+          <div
+            data-gsap="stagger-item"
+            className="lg:col-span-6 flex flex-col justify-between rounded-[24px] border border-[#dddfeb] bg-white p-6 sm:p-8 shadow-soft"
+          >
             <div>
               <span className="inline-block rounded-full bg-[#ff7575]/15 px-3 py-1 text-xs font-medium text-[#323338] mb-4">
                 Jika Beli Terpisah di Luar
@@ -124,7 +138,10 @@ export function LandingShowcase({
           </div>
 
           {/* Inverted feature-card-ink (#323338) + Electric Indigo Pill CTA */}
-          <div className="lg:col-span-6 flex flex-col justify-between rounded-[24px] bg-[#323338] p-6 sm:p-8 text-white space-y-6">
+          <div
+            data-gsap="stagger-item"
+            className="lg:col-span-6 flex flex-col justify-between rounded-[24px] bg-[#323338] p-6 sm:p-8 text-white space-y-6"
+          >
             <div className="space-y-4">
               <span className="inline-block rounded-full bg-[#dbdbff] px-3.5 py-1 text-xs font-semibold text-[#323338]">
                 Dengan NikahPlan All-in-One
@@ -160,15 +177,16 @@ export function LandingShowcase({
                   {formatIDR(completePrice)}
                 </p>
               </div>
-              <Link
+              <DemoLoadingLink
                 href="/checkout?plan=COMPLETE_PASS"
                 data-track-btn="cta_compare_complete"
                 data-track-section="comparison"
+                loadingLabel="Membuka Checkout..."
+                trailingIcon={<ArrowRight className="h-4 w-4" />}
                 className="inline-flex w-full sm:w-auto items-center justify-center gap-2 rounded-full bg-[#6161ff] px-6 py-3 text-sm font-medium text-white shadow-glow hover:bg-[#5555df] transition-colors shrink-0"
               >
-                <span>Ambil Paket Lengkap</span>
-                <ArrowRight className="h-4 w-4" />
-              </Link>
+                Ambil Paket Lengkap
+              </DemoLoadingLink>
             </div>
           </div>
         </div>

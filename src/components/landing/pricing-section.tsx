@@ -1,8 +1,9 @@
-import Link from "next/link";
 import { ArrowRight, ArrowUpRight, Check, Minus } from "lucide-react";
 import { PLANS, type PlanDefinition } from "@/lib/plans";
 import type { PlanType } from "@/types/database";
 import { formatIDR } from "@/lib/utils";
+import { MotionLiftCard } from "@/components/motion/interactive-primitives";
+import { DemoLoadingLink } from "./demo-loading-link";
 
 export function PricingSection({
   plans = PLANS,
@@ -17,7 +18,10 @@ export function PricingSection({
       className="scroll-mt-16 bg-[#f0f3ff] px-4 py-16 sm:px-6 sm:py-24"
     >
       <div className="mx-auto max-w-5xl">
-        <div className="mx-auto mb-12 max-w-2xl text-center space-y-3">
+        <div
+          data-gsap="reveal"
+          className="mx-auto mb-12 max-w-2xl text-center space-y-3"
+        >
           <span className="inline-flex items-center rounded-full bg-[#dbdbff] px-4 py-1 text-xs font-medium text-[#323338]">
             Harga Transparan · Tanpa Langganan Bulanan
           </span>
@@ -29,18 +33,22 @@ export function PricingSection({
           </p>
         </div>
 
-        <div className="grid grid-cols-1 items-stretch gap-6 md:grid-cols-2">
+        <div
+          data-gsap="stagger"
+          className="grid grid-cols-1 items-stretch gap-6 md:grid-cols-2"
+        >
           {planList.map((plan) => {
             const isPrimary = Boolean(plan.recommended);
             return (
-              <div
-                key={plan.id}
-                className={`relative overflow-hidden flex flex-col justify-between rounded-[24px] bg-white p-6 sm:p-8 text-[#323338] ${
-                  isPrimary
-                    ? "border-2 border-[#6161ff] shadow-elevated"
-                    : "border border-[#dddfeb] shadow-soft"
-                }`}
-              >
+              <div key={plan.id} data-gsap="stagger-item" className="h-full">
+                <MotionLiftCard className="h-full" liftY={isPrimary ? -6 : -4}>
+                  <div
+                    className={`relative h-full overflow-hidden flex flex-col justify-between rounded-[24px] bg-white p-6 sm:p-8 text-[#323338] ${
+                      isPrimary
+                        ? "border-2 border-[#6161ff] shadow-elevated"
+                        : "border border-[#dddfeb] shadow-soft"
+                    }`}
+                  >
                 <div>
                   <div className="flex items-start justify-between gap-3">
                     <div>
@@ -108,21 +116,24 @@ export function PricingSection({
                 </div>
 
                 <div className="mt-8">
-                  <Link
+                  <DemoLoadingLink
                     href={`/checkout?plan=${plan.id}`}
                     data-track-btn={`cta_pricing_${plan.id.toLowerCase()}`}
                     data-track-section="pricing"
                     data-track-label={`Pilih ${plan.name}`}
+                    loadingLabel="Membuka Checkout..."
+                    trailingIcon={<ArrowRight className="h-4 w-4" />}
                     className={`flex w-full items-center justify-center gap-2 rounded-full px-6 py-3.5 text-sm sm:text-base font-medium transition-colors ${
                       isPrimary
                         ? "bg-[#6161ff] text-white shadow-glow hover:bg-[#5555df]"
                         : "border border-[#6161ff] bg-white text-[#6161ff] hover:bg-[#f0f3ff]"
                     }`}
                   >
-                    <span>Pilih {plan.name}</span>
-                    <ArrowRight className="h-4 w-4" />
-                  </Link>
+                    Pilih {plan.name}
+                  </DemoLoadingLink>
                 </div>
+                  </div>
+                </MotionLiftCard>
               </div>
             );
           })}
@@ -139,13 +150,15 @@ export function PricingSection({
               Garansi 7 Hari Uang Kembali
             </strong>
           </p>
-          <Link
+          <DemoLoadingLink
             href="/demo"
-            className="inline-flex items-center gap-1 font-medium text-[#5034ff] hover:underline shrink-0"
+            loadingLabel="Membuka Demo..."
+            spinnerClassName="h-3.5 w-3.5"
+            trailingIcon={<ArrowUpRight className="h-3.5 w-3.5" />}
+            className="inline-flex items-center gap-1.5 font-medium text-[#5034ff] hover:underline shrink-0"
           >
             Masih ragu? Coba Demo Gratis dulu
-            <ArrowUpRight className="h-3.5 w-3.5" />
-          </Link>
+          </DemoLoadingLink>
         </div>
       </div>
     </section>

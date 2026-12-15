@@ -33,7 +33,7 @@ export function FaqSection() {
   return (
     <section id="faq" className="bg-white py-16 sm:py-24 px-4 sm:px-6">
       <div className="mx-auto max-w-4xl">
-        <div className="text-center mb-10 space-y-3">
+        <div data-gsap="reveal" className="text-center mb-10 space-y-3">
           <span className="inline-flex items-center rounded-full bg-[#edf1fc] px-3.5 py-1 text-xs font-medium text-[#323338]">
             Pertanyaan Umum
           </span>
@@ -45,7 +45,10 @@ export function FaqSection() {
           </p>
         </div>
 
-        <div className="divide-y divide-[#dddfeb] rounded-[24px] border border-[#dddfeb] bg-white shadow-soft overflow-hidden">
+        <div
+          data-gsap="reveal"
+          className="divide-y divide-[#dddfeb] rounded-[24px] border border-[#dddfeb] bg-white shadow-soft overflow-hidden"
+        >
           {FAQ_ITEMS.map((item, idx) => {
             const isOpen = openIndex === idx;
             return (

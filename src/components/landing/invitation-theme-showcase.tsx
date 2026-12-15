@@ -2,7 +2,7 @@
 
 import { useEffect, useMemo, useRef, useState } from "react";
 import { createPortal } from "react-dom";
-import Link from "next/link";
+import { AnimatePresence, motion } from "motion/react";
 import {
   ArrowUpRight,
   Check,
@@ -28,6 +28,7 @@ import {
   type InvitationThemeConfig,
 } from "@/lib/invitation-themes";
 import { DEMO_WORKSPACE_ID } from "@/lib/demo-workspace";
+import { DemoLoadingLink } from "./demo-loading-link";
 import { BotanicalCorner } from "@/components/brand/botanical-accent";
 import { InvitationRenderer } from "@/components/invitations/invitation-renderer";
 import {
@@ -404,7 +405,10 @@ export function InvitationThemeShowcase() {
   return (
     <section id="tema" className="scroll-mt-20 mx-auto max-w-6xl space-y-6">
       {/* Header */}
-      <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
+      <div
+        data-gsap="reveal"
+        className="flex flex-col sm:flex-row sm:items-end justify-between gap-4"
+      >
         <div className="space-y-2">
           <span className="inline-flex items-center gap-1.5 rounded-full bg-[#dbdbff] px-3.5 py-1 text-xs font-medium text-[#323338]">
             <Sparkles className="h-3.5 w-3.5 text-[#6161ff]" />
@@ -419,15 +423,16 @@ export function InvitationThemeShowcase() {
             halaman.
           </p>
         </div>
-        <Link
+        <DemoLoadingLink
           href="/demo/undangan"
           data-track-btn="cta_open_studio_demo"
           data-track-section="tema_undangan"
+          loadingLabel="Membuka Studio..."
+          trailingIcon={<ArrowUpRight className="h-4 w-4" />}
           className="inline-flex items-center gap-1.5 text-sm font-medium text-[#5034ff] hover:underline shrink-0"
         >
           Edit &amp; Kustomisasi di Studio Demo
-          <ArrowUpRight className="h-4 w-4" />
-        </Link>
+        </DemoLoadingLink>
       </div>
 
       {/* Category Filter Tabs (shared across Desktop & Mobile) */}
@@ -448,16 +453,23 @@ export function InvitationThemeShowcase() {
                 onClick={() => handleSelectCategory(cat.id)}
                 data-track-btn={`filter_theme_${cat.id}`}
                 data-track-section="tema_undangan"
-                className={`rounded-full px-4 py-1.5 text-xs font-medium transition-colors whitespace-nowrap ${
+                className={`relative rounded-full px-4 py-1.5 text-xs font-medium transition-colors whitespace-nowrap ${
                   isSelected
-                    ? "bg-[#6161ff] text-white"
+                    ? "text-white"
                     : "text-[#535768] hover:text-[#323338]"
                 }`}
               >
-                <span className="sm:hidden">{cat.shortLabel}</span>
-                <span className="hidden sm:inline">{cat.label}</span>
+                {isSelected && (
+                  <motion.span
+                    layoutId="theme-category-pill"
+                    transition={{ type: "spring", stiffness: 420, damping: 30 }}
+                    className="absolute inset-0 rounded-full bg-[#6161ff]"
+                  />
+                )}
+                <span className="relative z-10 sm:hidden">{cat.shortLabel}</span>
+                <span className="relative z-10 hidden sm:inline">{cat.label}</span>
                 <span
-                  className={`ml-1.5 text-[10px] ${
+                  className={`relative z-10 ml-1.5 text-[10px] ${
                     isSelected ? "text-white/80" : "text-[#808080]"
                   }`}
                 >
@@ -475,16 +487,22 @@ export function InvitationThemeShowcase() {
       </div>
 
       {/* DESKTOP VIEW (md+): Interactive 2-Column Split Stage (feature-card-elevated 24px) */}
-      <div className="hidden md:grid md:grid-cols-12 gap-6 rounded-[24px] border border-[#dddfeb] bg-white p-6 lg:p-7 shadow-elevated items-stretch">
+      <div
+        data-gsap="reveal"
+        className="hidden md:grid md:grid-cols-12 gap-6 rounded-[24px] border border-[#dddfeb] bg-white p-6 lg:p-7 shadow-elevated items-stretch"
+      >
         {/* Left Column: 4 Curated Theme Selector Cards (2x2) + Actions */}
         <div className="md:col-span-7 flex flex-col justify-between gap-5">
           <div className="grid grid-cols-2 gap-3.5">
             {categoryThemes.map((theme) => {
               const isSelected = theme.id === activeTheme.id;
               return (
-                <button
+                <motion.button
                   key={theme.id}
                   type="button"
+                  whileHover={{ y: -3 }}
+                  whileTap={{ scale: 0.98 }}
+                  transition={{ type: "spring", stiffness: 420, damping: 28 }}
                   onClick={() => handleSelectTheme(theme.id)}
                   data-track-btn={`preview_theme_${theme.id.toLowerCase()}`}
                   data-track-section="tema_undangan"
@@ -540,7 +558,7 @@ export function InvitationThemeShowcase() {
                       {theme.tagline}
                     </p>
                   </div>
-                </button>
+                </motion.button>
               );
             })}
           </div>
@@ -576,16 +594,17 @@ export function InvitationThemeShowcase() {
                 <MailOpen className="h-4 w-4" />
                 Buka Undangan di Sini
               </button>
-              <Link
+              <DemoLoadingLink
                 href={`/demo/undangan?theme=${activeTheme.id}`}
                 data-track-btn={`cta_theme_${activeTheme.id.toLowerCase()}`}
                 data-track-section="tema_undangan"
                 data-track-label={`Edit Demo: ${activeTheme.name}`}
+                loadingLabel="Membuka Studio..."
+                trailingIcon={<ArrowUpRight className="h-4 w-4" />}
                 className="inline-flex items-center justify-center gap-1.5 rounded-full border border-[#6161ff] bg-white px-5 py-2.5 text-sm font-medium text-[#6161ff] hover:bg-[#edf1fc] transition-colors whitespace-nowrap shrink-0"
               >
                 Edit di Studio
-                <ArrowUpRight className="h-4 w-4" />
-              </Link>
+              </DemoLoadingLink>
             </div>
           </div>
         </div>
@@ -598,26 +617,40 @@ export function InvitationThemeShowcase() {
               <button
                 type="button"
                 onClick={() => setPhoneOpened(false)}
-                className={`inline-flex items-center justify-center gap-1 rounded-full py-1 text-[11px] font-medium transition-colors ${
+                className={`relative inline-flex items-center justify-center gap-1 rounded-full py-1 text-[11px] font-medium transition-colors ${
                   !phoneOpened
-                    ? "bg-[#6161ff] text-white"
+                    ? "text-white"
                     : "text-[#535768] hover:text-[#323338]"
                 }`}
               >
-                <MailOpen className="h-3 w-3" />
-                Sampul
+                {!phoneOpened && (
+                  <motion.span
+                    layoutId="phone-toggle-pill"
+                    transition={{ type: "spring", stiffness: 420, damping: 30 }}
+                    className="absolute inset-0 rounded-full bg-[#6161ff]"
+                  />
+                )}
+                <MailOpen className="relative z-10 h-3 w-3" />
+                <span className="relative z-10">Sampul</span>
               </button>
               <button
                 type="button"
                 onClick={() => setPhoneOpened(true)}
-                className={`inline-flex items-center justify-center gap-1 rounded-full py-1 text-[11px] font-medium transition-colors ${
+                className={`relative inline-flex items-center justify-center gap-1 rounded-full py-1 text-[11px] font-medium transition-colors ${
                   phoneOpened
-                    ? "bg-[#6161ff] text-white"
+                    ? "text-white"
                     : "text-[#535768] hover:text-[#323338]"
                 }`}
               >
-                <Eye className="h-3 w-3" />
-                Isi Undangan
+                {phoneOpened && (
+                  <motion.span
+                    layoutId="phone-toggle-pill"
+                    transition={{ type: "spring", stiffness: 420, damping: 30 }}
+                    className="absolute inset-0 rounded-full bg-[#6161ff]"
+                  />
+                )}
+                <Eye className="relative z-10 h-3 w-3" />
+                <span className="relative z-10">Isi Undangan</span>
               </button>
             </div>
 
@@ -647,6 +680,7 @@ export function InvitationThemeShowcase() {
             <div className="relative overflow-hidden rounded-b-[1.95rem] bg-white">
               <div
                 ref={phoneScrollRef}
+                data-lenis-prevent
                 className={`relative h-[472px] w-full ${
                   phoneOpened ? "overflow-y-auto" : "overflow-hidden"
                 }`}
@@ -746,20 +780,31 @@ export function InvitationThemeShowcase() {
         </div>
       </div>
 
-      {/* FULL INTERACTIVE INVITATION PREVIEW MODAL (Portal ke document.body — surface-ink #323338) */}
-      {modalOpen &&
-        typeof document !== "undefined" &&
+      {/* FULL INTERACTIVE INVITATION PREVIEW MODAL (Portal ke document.body — surface-ink #323338 + Motion spring) */}
+      {typeof document !== "undefined" &&
         createPortal(
-          <div
-            role="dialog"
-            aria-modal="true"
-            aria-label={`Pratinjau Undangan ${activeTheme.name}`}
-            className="fixed inset-0 z-[100] flex items-center justify-center bg-[#323338]/75 backdrop-blur-sm p-0 sm:p-4"
-            onClick={(e) => {
-              if (e.target === e.currentTarget) setModalOpen(false);
-            }}
-          >
-            <div className="relative flex h-full w-full sm:h-[90vh] sm:max-h-[820px] sm:max-w-[440px] flex-col overflow-hidden bg-[#323338] sm:rounded-[24px] sm:border sm:border-white/15 shadow-lift">
+          <AnimatePresence>
+            {modalOpen && (
+              <motion.div
+                role="dialog"
+                aria-modal="true"
+                aria-label={`Pratinjau Undangan ${activeTheme.name}`}
+                initial={{ opacity: 0 }}
+                animate={{ opacity: 1 }}
+                exit={{ opacity: 0 }}
+                transition={{ duration: 0.2 }}
+                className="fixed inset-0 z-[100] flex items-center justify-center bg-[#323338]/75 backdrop-blur-sm p-0 sm:p-4"
+                onClick={(e) => {
+                  if (e.target === e.currentTarget) setModalOpen(false);
+                }}
+              >
+                <motion.div
+                  initial={{ opacity: 0, scale: 0.96, y: 16 }}
+                  animate={{ opacity: 1, scale: 1, y: 0 }}
+                  exit={{ opacity: 0, scale: 0.96, y: 12 }}
+                  transition={{ type: "spring", stiffness: 360, damping: 30 }}
+                  className="relative flex h-full w-full sm:h-[90vh] sm:max-h-[820px] sm:max-w-[440px] flex-col overflow-hidden bg-[#323338] sm:rounded-[24px] sm:border sm:border-white/15 shadow-lift"
+                >
               {/* Sticky Preview Modal Top Bar (Surface Ink #323338) */}
               <div className="flex items-center justify-between gap-2 bg-[#323338] px-3.5 pt-[max(0.625rem,env(safe-area-inset-top))] pb-2.5 text-white border-b border-white/10 shrink-0">
                 <div className="flex items-center gap-1.5 min-w-0">
@@ -791,15 +836,17 @@ export function InvitationThemeShowcase() {
                 </div>
 
                 <div className="flex items-center gap-1.5 shrink-0">
-                  <Link
+                  <DemoLoadingLink
                     href={`/demo/undangan?theme=${activeTheme.id}`}
                     data-track-btn={`cta_theme_modal_${activeTheme.id.toLowerCase()}`}
                     data-track-section="tema_undangan"
+                    loadingLabel="Membuka..."
+                    spinnerClassName="h-3 w-3"
+                    trailingIcon={<ArrowUpRight className="h-3 w-3" />}
                     className="inline-flex items-center gap-1 rounded-full bg-[#6161ff] px-3.5 py-1.5 text-[11px] font-medium text-white hover:bg-[#5555df] transition-colors"
                   >
                     Edit
-                    <ArrowUpRight className="h-3 w-3" />
-                  </Link>
+                  </DemoLoadingLink>
                   <button
                     type="button"
                     onClick={() => setModalOpen(false)}
@@ -814,6 +861,7 @@ export function InvitationThemeShowcase() {
               {/* Real Embedded Invitation Viewport */}
               <div
                 ref={modalScrollRef}
+                data-lenis-prevent
                 className={`relative min-h-0 flex-1 bg-white ${
                   modalOpened ? "overflow-y-auto" : "overflow-hidden"
                 }`}
@@ -855,18 +903,22 @@ export function InvitationThemeShowcase() {
                     Isi Undangan
                   </button>
                 </div>
-                <Link
+                <DemoLoadingLink
                   href="/checkout?plan=COMPLETE_PASS"
                   data-track-btn="cta_modal_checkout"
                   data-track-section="tema_undangan"
+                  loadingLabel="Membuka..."
+                  spinnerClassName="h-3 w-3"
+                  trailingIcon={<ArrowUpRight className="h-3 w-3" />}
                   className="inline-flex items-center gap-1 text-[11px] font-medium text-[#dbdbff] hover:underline"
                 >
                   Pakai tema ini
-                  <ArrowUpRight className="h-3 w-3" />
-                </Link>
+                </DemoLoadingLink>
               </div>
-            </div>
-          </div>,
+            </motion.div>
+          </motion.div>
+            )}
+          </AnimatePresence>,
           document.body
         )}
     </section>

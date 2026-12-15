@@ -8,6 +8,7 @@ import { flushSyncQueue, refreshQueuedCount } from "@/lib/offline/sync-engine";
 import { ToastProvider, useToast } from "@/components/providers/toast-provider";
 import { ConfirmProvider } from "@/components/providers/confirm-provider";
 import { PwaSplashScreen } from "@/components/pwa/pwa-splash-screen";
+import { SmoothScrollProvider } from "@/components/motion/smooth-scroll-provider";
 import { initPwaInstallListener } from "@/hooks/use-pwa-install";
 
 function OfflineSyncWatcher({ queryClient }: { queryClient: QueryClient }) {
@@ -105,6 +106,7 @@ export function AppProviders({ children }: { children: React.ReactNode }) {
         <ToastProvider>
           <ConfirmProvider>
             <PwaSplashScreen />
+            <SmoothScrollProvider />
             <OfflineSyncWatcher queryClient={queryClient} />
             {children}
           </ConfirmProvider>
