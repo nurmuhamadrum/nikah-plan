@@ -45,7 +45,8 @@ next-env.d.ts
 /.video-venv/
 /.video-tools/
 
-# Video promo (aset & hasil render, tidak untuk repo aplikasi)
+# Video promo & Remotion workspace (aset & hasil render, tidak untuk repo aplikasi)
+/video/
 /video-promo-nikahplan/
 
 # Berkas media render/cache dari toolchain video

@@ -11,7 +11,10 @@ export function ScrollHeader({ children }: { children: React.ReactNode }) {
   const [scrolled, setScrolled] = useState(false);
 
   useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 10);
+    const onScroll = () => {
+      const next = window.scrollY > 10;
+      setScrolled((prev) => (prev === next ? prev : next));
+    };
     onScroll();
     window.addEventListener("scroll", onScroll, { passive: true });
     return () => window.removeEventListener("scroll", onScroll);
@@ -20,7 +23,7 @@ export function ScrollHeader({ children }: { children: React.ReactNode }) {
   return (
     <header
       className={cn(
-        "sticky top-0 z-50 w-full bg-white/95 backdrop-blur-md border-b transition-all duration-150",
+        "sticky top-0 z-50 w-full bg-white border-b transition-[box-shadow,border-color] duration-150",
         scrolled ? "border-[#dddfeb] shadow-soft" : "border-[#dddfeb]/70"
       )}
     >
