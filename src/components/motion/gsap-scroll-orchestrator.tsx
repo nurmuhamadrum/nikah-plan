@@ -32,7 +32,7 @@ export function LandingScrollStage({
 
     mm.add("(prefers-reduced-motion: no-preference)", () => {
       const ctx = gsap.context(() => {
-        // 1. Scroll progress bar di puncak layar (scrub: true karena Lenis sudah menghaluskan scroll)
+        // 1. Scroll progress bar di puncak layar (scrub: true mengikuti native scroll secara instan)
         if (progressBarRef.current) {
           gsap.fromTo(
             progressBarRef.current,
