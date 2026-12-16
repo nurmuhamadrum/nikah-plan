@@ -49,24 +49,6 @@
     overflow-x: clip;
   }
 
-  /* Aturan standar Lenis agar smooth wheel tidak bentrok dengan scroll-behavior CSS maupun modal */
-  html.lenis,
-  html.lenis body {
-    height: auto;
-  }
-
-  .lenis.lenis-smooth {
-    scroll-behavior: auto !important;
-  }
-
-  .lenis.lenis-smooth [data-lenis-prevent] {
-    overscroll-behavior: contain;
-  }
-
-  .lenis.lenis-stopped {
-    overflow: clip;
-  }
-
   body {
     @apply text-[#535768] font-sans antialiased selection:bg-[#dbdbff] selection:text-[#323338];
     min-height: 100dvh;
