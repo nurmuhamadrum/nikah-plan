@@ -488,19 +488,19 @@ export function InvitationThemeShowcase() {
         </p>
       </div>
 
-      {/* DESKTOP VIEW (md+): Interactive 2-Column Split Stage with Head-Peek Mascot on Top Edge */}
+      {/* DESKTOP VIEW (md+): Interactive 2-Column Split Stage with Bride Head-Peek Mascot on Top Edge */}
       <div className="hidden md:block relative">
         <div className="pointer-events-none relative z-20 -mb-3.5 flex justify-end pr-8">
           <MascotFigure
-            src="/images/mascot/mascot-peek-wow.webp"
-            alt="Maskot NikahPlan mengintip kagum melihat 12 tema undangan digital"
-            width={539}
-            height={590}
+            src="/images/mascot/mascot-bride-peek-wow.webp"
+            alt="Maskot wanita NikahPlan mengintip kagum melihat 12 tema undangan digital"
+            width={508}
+            height={570}
             float={false}
             dropShadow={false}
-            speech="Wah, 12 tema siap kirim WA!"
+            speech="Wah, 12 temanya cantik semua!"
             speechAlign="right"
-            imageClassName="w-[126px] lg:w-[144px]"
+            imageClassName="w-[122px] lg:w-[140px]"
           />
         </div>
         <div className="grid md:grid-cols-12 gap-6 rounded-[24px] border border-[#dddfeb] bg-white p-6 lg:p-7 shadow-elevated items-stretch">
@@ -759,13 +759,13 @@ export function InvitationThemeShowcase() {
             Geser &amp; tap tema untuk langsung membuka undangannya di sini &rarr;
           </p>
           <MascotFigure
-            src="/images/mascot/mascot-peek-wow.webp"
-            alt="Maskot NikahPlan mengintip kagum melihat 12 tema undangan digital"
-            width={539}
-            height={590}
+            src="/images/mascot/mascot-bride-peek-wow.webp"
+            alt="Maskot wanita NikahPlan mengintip kagum melihat 12 tema undangan digital"
+            width={508}
+            height={570}
             float={false}
             dropShadow={false}
-            imageClassName="w-[88px] shrink-0 -mb-2"
+            imageClassName="w-[86px] shrink-0 -mb-2"
           />
         </div>
 

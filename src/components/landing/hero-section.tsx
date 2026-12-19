@@ -275,52 +275,12 @@ export function HeroSection({
   const activeScene = STORY_SCENES[sceneIdx];
 
   return (
-    <section className="bg-white px-4 pt-10 pb-8 sm:px-6 sm:pt-16 sm:pb-12">
-      <div className="mx-auto max-w-6xl space-y-6 sm:space-y-8">
-        {/* Centered Bright White Hero with Large Left & Right Mascots (xl+) */}
-        <div className="relative mx-auto max-w-7xl">
-          {/* Left Flank: Large Half-Body Excited Pointing Mascot (Desktop XL+) */}
-          <div className="pointer-events-none hidden xl:flex absolute -left-8 2xl:-left-16 top-10 z-10">
-            <MascotFigure
-              src="/images/mascot/mascot-hero-excited.webp"
-              alt="Maskot NikahPlan antusias menunjuk headline persiapan pernikahan"
-              width={488}
-              height={600}
-              priority
-              speech="Anti ribet & overbudget!"
-              speechAlign="left"
-              imageClassName="w-[205px] 2xl:w-[228px]"
-            />
-          </div>
-
-          {/* Right Flank: Large Full-Body Waving Mascot (Desktop XL+) */}
-          <div className="pointer-events-none hidden xl:flex absolute -right-8 2xl:-right-16 top-4 z-10">
-            <MascotFigure
-              src="/images/mascot/mascot-wave.webp"
-              alt="Maskot NikahPlan melambai menyambut persiapan pernikahan"
-              width={414}
-              height={668}
-              priority
-              speech="Yuk atur nikah tanpa drama!"
-              speechAlign="right"
-              imageClassName="w-[195px] 2xl:w-[218px]"
-            />
-          </div>
-
-          <div className="mx-auto max-w-[680px] text-center space-y-5">
-            {/* Compact Waving Mascot — Mobile & Tablet (< xl) */}
-            <div className="flex justify-center xl:hidden">
-              <MascotFigure
-                src="/images/mascot/mascot-wave.webp"
-                alt="Maskot NikahPlan melambai menyambut persiapan pernikahan"
-                width={414}
-                height={668}
-                priority
-                speech="Yuk atur nikah tanpa drama!"
-                imageClassName="w-[116px] sm:w-[136px]"
-              />
-            </div>
-
+    <section className="bg-white px-4 pt-8 pb-8 sm:px-6 sm:pt-12 lg:pt-14 sm:pb-12">
+      <div className="mx-auto max-w-6xl space-y-10 sm:space-y-12">
+        {/* 2-Column Editorial Split Hero: Copy & CTAs Left (7/12) + Couple Visual Stage Right (5/12) */}
+        <div className="grid grid-cols-1 lg:grid-cols-12 items-center gap-8 lg:gap-10">
+          {/* Left Column: Clean Typography, Kinetic Headline & Pill CTAs */}
+          <div className="lg:col-span-7 text-center lg:text-left space-y-5">
             {/* Pastel Lavender Hero Pill with Breathing monday.com Status Dots */}
             <motion.div
               initial={{ opacity: 0, y: 8 }}
@@ -359,7 +319,7 @@ export function HeroSection({
               1× Bayar Seumur Hidup · Untuk 2 Akun Pasangan
             </motion.div>
 
-            <h1 className="font-display text-[2.25rem] font-semibold leading-[1.2] tracking-[-0.025em] text-[#323338] sm:text-[3.25rem] lg:text-[3.75rem]">
+            <h1 className="font-display text-[2.15rem] font-semibold leading-[1.18] tracking-[-0.025em] text-[#323338] sm:text-[3rem] lg:text-[3.35rem]">
               <MaskedWordReveal text={hero.headline} />{" "}
               <RotatingAccentText
                 phrases={accentPhrases}
@@ -373,7 +333,7 @@ export function HeroSection({
               initial={{ opacity: 0, y: 12 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.48, delay: 0.24, ease: EASE }}
-              className="mx-auto max-w-2xl text-base sm:text-xl font-normal leading-[1.55] tracking-[-0.01em] text-[#535768]"
+              className="mx-auto lg:mx-0 max-w-xl text-base sm:text-lg font-normal leading-[1.6] tracking-[-0.01em] text-[#535768]"
             >
               Atur budget nikah, jadwal DP vendor, pembagian biaya dua keluarga,{" "}
               <strong className="font-semibold text-[#323338] decoration-[#6161ff]/40 underline decoration-2 underline-offset-4">
@@ -388,7 +348,7 @@ export function HeroSection({
               initial={{ opacity: 0, y: 10 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.45, delay: 0.32, ease: EASE }}
-              className="flex flex-col sm:flex-row items-center justify-center gap-3 pt-2"
+              className="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-3 pt-1"
             >
               <motion.div
                 whileHover={prefersReducedMotion ? undefined : { y: -2, scale: 1.015 }}
@@ -436,7 +396,7 @@ export function HeroSection({
               initial={{ opacity: 0 }}
               animate={{ opacity: 1 }}
               transition={{ duration: 0.45, delay: 0.38 }}
-              className="flex flex-wrap items-center justify-center gap-x-5 gap-y-1.5 pt-1 text-xs font-light text-[#808080]"
+              className="flex flex-wrap items-center justify-center lg:justify-start gap-x-5 gap-y-1.5 pt-1 text-xs font-light text-[#808080]"
             >
               <span className="inline-flex items-center gap-1.5">
                 <CheckCircle2 className="h-3.5 w-3.5 text-[#2a5c4e]" />
@@ -452,33 +412,66 @@ export function HeroSection({
               </span>
             </motion.div>
           </div>
+
+          {/* Right Column: Grounded Pastel Mist Stage with Unified Couple Mascot (#6161FF) */}
+          <motion.div
+            initial={prefersReducedMotion ? false : { opacity: 0, y: 14, scale: 0.98 }}
+            animate={{ opacity: 1, y: 0, scale: 1 }}
+            transition={{ duration: 0.52, delay: 0.16, ease: EASE }}
+            className="lg:col-span-5"
+          >
+            <div className="relative overflow-hidden rounded-[28px] border border-[#dddfeb] bg-[#f0f3ff] px-5 pt-5 pb-5 sm:px-6 sm:pt-6 sm:pb-6 shadow-soft">
+              {/* Subtle Pastel Lavender Halo Backdrop */}
+              <div
+                aria-hidden="true"
+                className="pointer-events-none absolute left-1/2 top-1/2 h-64 w-64 -translate-x-1/2 -translate-y-1/2 rounded-full bg-[#dbdbff]/60"
+              />
+
+              {/* Top Status Chips — Grounded inside card corners, never covering faces */}
+              <div className="relative z-10 flex items-center justify-between gap-2 pb-3">
+                <span className="inline-flex items-center gap-1.5 rounded-full border border-[#dddfeb] bg-white px-3 py-1 text-[11px] sm:text-xs font-medium text-[#323338] shadow-soft">
+                  <span className="h-2 w-2 rounded-full bg-[#6161ff]" />
+                  2 Akun Tersinkron
+                </span>
+                <span className="inline-flex items-center gap-1.5 rounded-full border border-[#dddfeb] bg-white px-3 py-1 text-[11px] sm:text-xs font-medium text-[#323338] shadow-soft">
+                  <span className="h-2 w-2 rounded-full bg-[#2a5c4e]" />
+                  Budget Aman
+                </span>
+              </div>
+
+              {/* Unified Indonesian Couple Mascot Illustration */}
+              <div className="relative z-10 flex justify-center py-1">
+                <MascotFigure
+                  src="/images/mascot/mascot-couple-hero.webp"
+                  alt="Pasangan Maskot NikahPlan mengenakan busana Electric Indigo dengan pose ceria siap merencanakan pernikahan berdua"
+                  width={780}
+                  height={771}
+                  priority
+                  float={true}
+                  imageClassName="w-full max-w-[300px] sm:max-w-[355px] lg:max-w-[375px]"
+                />
+              </div>
+
+              {/* Bottom Feature Summary Pill */}
+              <div className="relative z-10 pt-3 flex justify-center">
+                <span className="inline-flex items-center gap-2 rounded-full border border-[#dddfeb] bg-white/95 px-3.5 py-1.5 text-[11px] sm:text-xs font-medium text-[#323338] shadow-soft">
+                  <span className="h-2 w-2 rounded-full bg-[#fdab3d] shrink-0" />
+                  Budget · 12 Tema Undangan · Angpao &amp; Honeymoon
+                </span>
+              </div>
+            </div>
+          </motion.div>
         </div>
 
-        {/* Pastel Mist Cushion (#f0f3ff) with Playful Lying-on-Stomach (Tengkurap) Mascot Perched on Top Edge */}
-        <div className="relative pt-2">
-          <div className="pointer-events-none relative z-20 -mb-6 sm:-mb-8 flex justify-center lg:justify-end lg:pr-12">
-            <MascotFigure
-              src="/images/mascot/mascot-hero-lounging.webp"
-              alt="Maskot NikahPlan tengkurap santai di atas papan rencana pernikahan"
-              width={740}
-              height={651}
-              priority
-              float={false}
-              dropShadow={false}
-              speech="Santai, budget & termin aman!"
-              speechAlign="right"
-              imageClassName="w-[215px] sm:w-[255px] lg:w-[290px]"
-            />
-          </div>
-
-          <motion.div
-            initial={{ opacity: 0, y: 18 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.55, delay: 0.22, ease: EASE }}
-            onMouseEnter={() => setIsPaused(true)}
-            onMouseLeave={() => setIsPaused(false)}
-            className="rounded-[24px] bg-[#f0f3ff] p-4 sm:p-7 space-y-6"
-          >
+        {/* Clean Pastel Mist Cushion (#f0f3ff) wrapping Elevated Wedding Work-OS Board + 4 Demo Tiles */}
+        <motion.div
+          initial={{ opacity: 0, y: 18 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.55, delay: 0.26, ease: EASE }}
+          onMouseEnter={() => setIsPaused(true)}
+          onMouseLeave={() => setIsPaused(false)}
+          className="rounded-[24px] bg-[#f0f3ff] p-4 sm:p-7 space-y-6"
+        >
             {/* Elevated White Board Card (feature-card-elevated: 24px radius + diffuse blue-tinted shadow) */}
             <div className="overflow-hidden rounded-[24px] border border-[#dddfeb] bg-white shadow-elevated">
               {/* Board Top Bar */}
@@ -714,7 +707,6 @@ export function HeroSection({
               </div>
             </div>
           </motion.div>
-        </div>
       </div>
     </section>
   );

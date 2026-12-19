@@ -162,7 +162,7 @@ export default async function LandingPage() {
               className="mx-auto max-w-6xl rounded-[24px] bg-[#323338] px-6 py-12 sm:px-14 sm:py-16 text-white"
             >
               <div className="grid grid-cols-1 md:grid-cols-12 items-center gap-8 md:gap-10">
-                <div className="md:col-span-8 text-center md:text-left space-y-5">
+                <div className="md:col-span-7 text-center md:text-left space-y-5">
                   {/* Signature Work OS multi-status dots */}
                   <div className="inline-flex items-center gap-2 rounded-full bg-white/10 px-4 py-1.5 text-xs font-medium text-[#dbdbff]">
                     <span className="flex items-center gap-1">
@@ -204,15 +204,15 @@ export default async function LandingPage() {
                   </div>
                 </div>
 
-                <div className="md:col-span-4 flex justify-center">
+                <div className="md:col-span-5 flex justify-center">
                   <MascotFigure
-                    src="/images/mascot/mascot-celebrate.webp"
-                    alt="Maskot NikahPlan merayakan hari bahagia dengan buket bunga dan confetti"
-                    width={519}
-                    height={668}
+                    src="/images/mascot/mascot-couple-celebrate.webp"
+                    alt="Pasangan Maskot NikahPlan merayakan hari bahagia berdua dengan buket bunga dan confetti"
+                    width={760}
+                    height={614}
                     tone="dark"
-                    speech="Siap menuju hari H!"
-                    imageClassName="w-[190px] sm:w-[230px]"
+                    speech="Siap menuju hari H berdua!"
+                    imageClassName="w-[245px] sm:w-[295px] lg:w-[320px]"
                   />
                 </div>
               </div>

@@ -46,11 +46,11 @@ export function PricingSection({
                   {isPrimary && (
                     <div className="pointer-events-none absolute -top-11 right-4 sm:-top-12 sm:right-6 z-20">
                       <MascotFigure
-                        src="/images/mascot/mascot-head-love.webp"
-                        alt="Maskot NikahPlan bermata hati merekomendasikan Paket Lengkap"
-                        width={407}
+                        src="/images/mascot/mascot-bride-head-love.webp"
+                        alt="Maskot wanita NikahPlan bermata hati merekomendasikan Paket Lengkap"
+                        width={386}
                         height={440}
-                        imageClassName="w-[82px] sm:w-[96px]"
+                        imageClassName="w-[84px] sm:w-[98px]"
                       />
                     </div>
                   )}
