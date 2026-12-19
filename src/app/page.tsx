@@ -13,6 +13,7 @@ import { PricingSection } from "@/components/landing/pricing-section";
 import { FaqSection } from "@/components/landing/faq-section";
 import { LandingScrollStage } from "@/components/motion/gsap-scroll-orchestrator";
 import { DemoLoadingLink } from "@/components/landing/demo-loading-link";
+import { MascotFigure } from "@/components/landing/mascot-figure";
 
 export const revalidate = 60;
 
@@ -160,49 +161,63 @@ export default async function LandingPage() {
               data-gsap="scale-in"
               className="mx-auto max-w-6xl rounded-[24px] bg-[#323338] px-6 py-12 sm:px-14 sm:py-16 text-white"
             >
-            <div className="mx-auto max-w-2xl text-center space-y-5">
-              {/* Signature Work OS multi-status dots */}
-              <div className="inline-flex items-center gap-2 rounded-full bg-white/10 px-4 py-1.5 text-xs font-medium text-[#dbdbff]">
-                <span className="flex items-center gap-1">
-                  <span className="h-2 w-2 rounded-full bg-[#ff7575]" />
-                  <span className="h-2 w-2 rounded-full bg-[#fdab3d]" />
-                  <span className="h-2 w-2 rounded-full bg-[#2a5c4e]" />
-                </span>
-                1× Bayar Seumur Hidup · Untuk 2 Akun Pasangan
-              </div>
+              <div className="grid grid-cols-1 md:grid-cols-12 items-center gap-8 md:gap-10">
+                <div className="md:col-span-7 text-center md:text-left space-y-5">
+                  {/* Signature Work OS multi-status dots */}
+                  <div className="inline-flex items-center gap-2 rounded-full bg-white/10 px-4 py-1.5 text-xs font-medium text-[#dbdbff]">
+                    <span className="flex items-center gap-1">
+                      <span className="h-2 w-2 rounded-full bg-[#ff7575]" />
+                      <span className="h-2 w-2 rounded-full bg-[#fdab3d]" />
+                      <span className="h-2 w-2 rounded-full bg-[#2a5c4e]" />
+                    </span>
+                    1× Bayar Seumur Hidup · Untuk 2 Akun Pasangan
+                  </div>
 
-              <h2 className="font-display text-3xl sm:text-5xl font-semibold leading-[1.2] tracking-[-0.02em] text-white">
-                Siap merencanakan hari bahagia kalian dengan tenang?
-              </h2>
-              <p className="text-sm sm:text-lg font-normal text-white/75 leading-relaxed">
-                Satukan anggaran pernikahan, jadwal termin vendor, 12 tema undangan
-                digital, rekap angpao, dan dompet bulan madu dalam satu ruang kerja
-                berdua.
-              </p>
-              <div className="pt-2 flex flex-col sm:flex-row items-center justify-center gap-3">
-                <DemoLoadingLink
-                  href="/checkout"
-                  data-track-btn="cta_final_checkout"
-                  data-track-section="final_cta"
-                  loadingLabel="Membuka Checkout..."
-                  trailingIcon={<ArrowRight className="h-4 w-4" />}
-                  className="inline-flex w-full sm:w-auto items-center justify-center gap-2 rounded-full bg-[#6161ff] px-8 py-3.5 text-sm sm:text-base font-medium text-white shadow-glow hover:bg-[#5555df] transition-colors"
-                >
-                  Aktifkan Sekarang
-                </DemoLoadingLink>
-                <DemoLoadingLink
-                  href="/demo"
-                  data-track-btn="cta_final_demo"
-                  data-track-section="final_cta"
-                  loadingLabel="Membuka Demo..."
-                  className="inline-flex w-full sm:w-auto items-center justify-center gap-2 rounded-full border border-white/30 bg-white/10 px-7 py-3.5 text-sm sm:text-base font-medium text-white hover:bg-white/20 transition-colors"
-                >
-                  Coba Demo Gratis Dulu
-                </DemoLoadingLink>
+                  <h2 className="font-display text-3xl sm:text-5xl font-semibold leading-[1.2] tracking-[-0.02em] text-white">
+                    Siap merencanakan hari bahagia kalian dengan tenang?
+                  </h2>
+                  <p className="text-sm sm:text-lg font-normal text-white/75 leading-relaxed max-w-2xl mx-auto md:mx-0">
+                    Satukan anggaran pernikahan, jadwal termin vendor, 12 tema undangan
+                    digital, rekap angpao, dan dompet bulan madu dalam satu ruang kerja
+                    berdua.
+                  </p>
+                  <div className="pt-2 flex flex-col sm:flex-row items-center justify-center md:justify-start gap-3">
+                    <DemoLoadingLink
+                      href="/checkout"
+                      data-track-btn="cta_final_checkout"
+                      data-track-section="final_cta"
+                      loadingLabel="Membuka Checkout..."
+                      trailingIcon={<ArrowRight className="h-4 w-4" />}
+                      className="inline-flex w-full sm:w-auto items-center justify-center gap-2 rounded-full bg-[#6161ff] px-8 py-3.5 text-sm sm:text-base font-medium text-white shadow-glow hover:bg-[#5555df] transition-colors"
+                    >
+                      Aktifkan Sekarang
+                    </DemoLoadingLink>
+                    <DemoLoadingLink
+                      href="/demo"
+                      data-track-btn="cta_final_demo"
+                      data-track-section="final_cta"
+                      loadingLabel="Membuka Demo..."
+                      className="inline-flex w-full sm:w-auto items-center justify-center gap-2 rounded-full border border-white/30 bg-white/10 px-7 py-3.5 text-sm sm:text-base font-medium text-white hover:bg-white/20 transition-colors"
+                    >
+                      Coba Demo Gratis Dulu
+                    </DemoLoadingLink>
+                  </div>
+                </div>
+
+                <div className="md:col-span-5 flex justify-center">
+                  <MascotFigure
+                    src="/images/mascot/mascot-couple-celebrate.webp"
+                    alt="Pasangan Maskot NikahPlan merayakan hari bahagia berdua dengan buket bunga dan confetti"
+                    width={760}
+                    height={614}
+                    tone="dark"
+                    speech="Siap menuju hari H berdua!"
+                    imageClassName="w-[245px] sm:w-[295px] lg:w-[320px]"
+                  />
+                </div>
               </div>
             </div>
-          </div>
-        </section>
+          </section>
       </main>
       </LandingScrollStage>
 
