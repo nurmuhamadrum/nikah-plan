@@ -29,6 +29,7 @@ import {
 } from "@/lib/invitation-themes";
 import { DEMO_WORKSPACE_ID } from "@/lib/demo-workspace";
 import { DemoLoadingLink } from "./demo-loading-link";
+import { MascotFigure } from "./mascot-figure";
 import { BotanicalCorner } from "@/components/brand/botanical-accent";
 import { InvitationRenderer } from "@/components/invitations/invitation-renderer";
 import {
@@ -409,7 +410,7 @@ export function InvitationThemeShowcase() {
         data-gsap="reveal"
         className="flex flex-col sm:flex-row sm:items-end justify-between gap-4"
       >
-        <div className="space-y-2">
+        <div className="space-y-2 max-w-2xl">
           <span className="inline-flex items-center gap-1.5 rounded-full bg-[#dbdbff] px-3.5 py-1 text-xs font-medium text-[#323338]">
             <Sparkles className="h-3.5 w-3.5 text-[#6161ff]" />
             12 Desain Siap Pakai (Termasuk 4 Tema Anak Muda Baru)
@@ -423,6 +424,7 @@ export function InvitationThemeShowcase() {
             halaman.
           </p>
         </div>
+
         <DemoLoadingLink
           href="/demo/undangan"
           data-track-btn="cta_open_studio_demo"
@@ -486,8 +488,22 @@ export function InvitationThemeShowcase() {
         </p>
       </div>
 
-      {/* DESKTOP VIEW (md+): Interactive 2-Column Split Stage (feature-card-elevated 24px) */}
-      <div className="hidden md:grid md:grid-cols-12 gap-6 rounded-[24px] border border-[#dddfeb] bg-white p-6 lg:p-7 shadow-elevated items-stretch">
+      {/* DESKTOP VIEW (md+): Interactive 2-Column Split Stage with Head-Peek Mascot on Top Edge */}
+      <div className="hidden md:block relative">
+        <div className="pointer-events-none relative z-20 -mb-3.5 flex justify-end pr-8">
+          <MascotFigure
+            src="/images/mascot/mascot-peek-wow.webp"
+            alt="Maskot NikahPlan mengintip kagum melihat 12 tema undangan digital"
+            width={539}
+            height={590}
+            float={false}
+            dropShadow={false}
+            speech="Wah, 12 tema siap kirim WA!"
+            speechAlign="right"
+            imageClassName="w-[126px] lg:w-[144px]"
+          />
+        </div>
+        <div className="grid md:grid-cols-12 gap-6 rounded-[24px] border border-[#dddfeb] bg-white p-6 lg:p-7 shadow-elevated items-stretch">
         {/* Left Column: 4 Curated Theme Selector Cards (2x2) + Actions */}
         <div className="md:col-span-7 flex flex-col justify-between gap-5">
           <div className="grid grid-cols-2 gap-3.5">
@@ -734,12 +750,24 @@ export function InvitationThemeShowcase() {
           </div>
         </div>
       </div>
+      </div>
 
       {/* MOBILE VIEW (< md): Compact Horizontal Snap-Carousel — Opens Full Invitation Directly In-Page */}
       <div className="md:hidden space-y-2.5">
-        <p className="text-xs font-light text-[#808080]">
-          Geser &amp; tap tema untuk langsung membuka undangannya di sini &rarr;
-        </p>
+        <div className="flex items-end justify-between gap-2">
+          <p className="text-xs font-light text-[#808080]">
+            Geser &amp; tap tema untuk langsung membuka undangannya di sini &rarr;
+          </p>
+          <MascotFigure
+            src="/images/mascot/mascot-peek-wow.webp"
+            alt="Maskot NikahPlan mengintip kagum melihat 12 tema undangan digital"
+            width={539}
+            height={590}
+            float={false}
+            dropShadow={false}
+            imageClassName="w-[88px] shrink-0 -mb-2"
+          />
+        </div>
 
         <div className="flex overflow-x-auto snap-x snap-mandatory no-scrollbar gap-3 -mx-4 px-4 pb-2">
           {categoryThemes.map((theme) => (

@@ -3,6 +3,7 @@ import { formatIDR } from "@/lib/utils";
 import { InvitationThemeShowcase } from "@/components/landing/invitation-theme-showcase";
 import { MotionLiftCard } from "@/components/motion/interactive-primitives";
 import { DemoLoadingLink } from "./demo-loading-link";
+import { MascotFigure } from "./mascot-figure";
 
 const CORE_PILLARS = [
   {
@@ -142,30 +143,45 @@ export function LandingShowcase({
             data-gsap="stagger-item"
             className="lg:col-span-6 flex flex-col justify-between rounded-[24px] bg-[#323338] p-6 sm:p-8 text-white space-y-6"
           >
-            <div className="space-y-4">
-              <span className="inline-block rounded-full bg-[#dbdbff] px-3.5 py-1 text-xs font-semibold text-[#323338]">
-                Dengan NikahPlan All-in-One
-              </span>
-              <ul className="space-y-3 text-sm text-white/90">
-                <li className="flex items-start gap-2.5 leading-snug">
-                  <span className="mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-[#2a5c4e] text-white">
-                    <Check className="h-3 w-3" />
-                  </span>
-                  <span>Undangan Digital 12 Tema + Musik + Kirim WA Massal + RSVP</span>
-                </li>
-                <li className="flex items-start gap-2.5 leading-snug">
-                  <span className="mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-[#2a5c4e] text-white">
-                    <Check className="h-3 w-3" />
-                  </span>
-                  <span>Aplikasi Budget, Vendor, Termin &amp; Split Dana Keluarga</span>
-                </li>
-                <li className="flex items-start gap-2.5 leading-snug">
-                  <span className="mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-[#2a5c4e] text-white">
-                    <Check className="h-3 w-3" />
-                  </span>
-                  <span>Angpao Tracker, Dompet Honeymoon &amp; 2 Akun Pasangan</span>
-                </li>
-              </ul>
+            <div className="flex flex-col sm:flex-row sm:items-start justify-between gap-4">
+              <div className="space-y-4 flex-1">
+                <span className="inline-block rounded-full bg-[#dbdbff] px-3.5 py-1 text-xs font-semibold text-[#323338]">
+                  Dengan NikahPlan All-in-One
+                </span>
+                <ul className="space-y-3 text-sm text-white/90">
+                  <li className="flex items-start gap-2.5 leading-snug">
+                    <span className="mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-[#2a5c4e] text-white">
+                      <Check className="h-3 w-3" />
+                    </span>
+                    <span>Undangan Digital 12 Tema + Musik + Kirim WA Massal + RSVP</span>
+                  </li>
+                  <li className="flex items-start gap-2.5 leading-snug">
+                    <span className="mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-[#2a5c4e] text-white">
+                      <Check className="h-3 w-3" />
+                    </span>
+                    <span>Aplikasi Budget, Vendor, Termin &amp; Split Dana Keluarga</span>
+                  </li>
+                  <li className="flex items-start gap-2.5 leading-snug">
+                    <span className="mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-[#2a5c4e] text-white">
+                      <Check className="h-3 w-3" />
+                    </span>
+                    <span>Angpao Tracker, Dompet Honeymoon &amp; 2 Akun Pasangan</span>
+                  </li>
+                </ul>
+              </div>
+
+              <div className="flex justify-center sm:justify-end shrink-0 pt-1">
+                <MascotFigure
+                  src="/images/mascot/mascot-half-saving.webp"
+                  alt="Maskot NikahPlan mengacungkan jempol dengan kalkulator hemat"
+                  width={451}
+                  height={580}
+                  tone="dark"
+                  speech="Jauh lebih hemat!"
+                  speechAlign="right"
+                  imageClassName="w-[138px] sm:w-[154px]"
+                />
+              </div>
             </div>
 
             <div className="border-t border-white/15 pt-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4">

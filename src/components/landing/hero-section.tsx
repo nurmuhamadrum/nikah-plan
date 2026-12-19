@@ -22,6 +22,7 @@ import {
   type AccentPhrase,
 } from "./hero-text-effects";
 import { DemoLoadingLink } from "./demo-loading-link";
+import { MascotFigure } from "./mascot-figure";
 
 const EASE = [0.22, 1, 0.36, 1] as const;
 const SCENE_DURATION_MS = 5000;
@@ -275,10 +276,51 @@ export function HeroSection({
 
   return (
     <section className="bg-white px-4 pt-10 pb-8 sm:px-6 sm:pt-16 sm:pb-12">
-      <div className="mx-auto max-w-6xl space-y-10 sm:space-y-12">
-        {/* Centered Bright White Hero (Heavy Poppins + Tight Negative Tracking + Electric Indigo Pill CTA) */}
-        <div className="relative mx-auto max-w-5xl">
-          <div className="mx-auto max-w-3xl text-center space-y-5">
+      <div className="mx-auto max-w-6xl space-y-6 sm:space-y-8">
+        {/* Centered Bright White Hero with Large Left & Right Mascots (xl+) */}
+        <div className="relative mx-auto max-w-7xl">
+          {/* Left Flank: Large Half-Body Excited Pointing Mascot (Desktop XL+) */}
+          <div className="pointer-events-none hidden xl:flex absolute -left-8 2xl:-left-16 top-10 z-10">
+            <MascotFigure
+              src="/images/mascot/mascot-hero-excited.webp"
+              alt="Maskot NikahPlan antusias menunjuk headline persiapan pernikahan"
+              width={488}
+              height={600}
+              priority
+              speech="Anti ribet & overbudget!"
+              speechAlign="left"
+              imageClassName="w-[205px] 2xl:w-[228px]"
+            />
+          </div>
+
+          {/* Right Flank: Large Full-Body Waving Mascot (Desktop XL+) */}
+          <div className="pointer-events-none hidden xl:flex absolute -right-8 2xl:-right-16 top-4 z-10">
+            <MascotFigure
+              src="/images/mascot/mascot-wave.webp"
+              alt="Maskot NikahPlan melambai menyambut persiapan pernikahan"
+              width={414}
+              height={668}
+              priority
+              speech="Yuk atur nikah tanpa drama!"
+              speechAlign="right"
+              imageClassName="w-[195px] 2xl:w-[218px]"
+            />
+          </div>
+
+          <div className="mx-auto max-w-[680px] text-center space-y-5">
+            {/* Compact Waving Mascot — Mobile & Tablet (< xl) */}
+            <div className="flex justify-center xl:hidden">
+              <MascotFigure
+                src="/images/mascot/mascot-wave.webp"
+                alt="Maskot NikahPlan melambai menyambut persiapan pernikahan"
+                width={414}
+                height={668}
+                priority
+                speech="Yuk atur nikah tanpa drama!"
+                imageClassName="w-[116px] sm:w-[136px]"
+              />
+            </div>
+
             {/* Pastel Lavender Hero Pill with Breathing monday.com Status Dots */}
             <motion.div
               initial={{ opacity: 0, y: 8 }}
@@ -412,15 +454,31 @@ export function HeroSection({
           </div>
         </div>
 
-        {/* Pastel Mist Cushion (#f0f3ff) wrapping Elevated Wedding Work-OS Board + 4 Demo Tiles */}
-        <motion.div
-          initial={{ opacity: 0, y: 18 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.55, delay: 0.22, ease: EASE }}
-          onMouseEnter={() => setIsPaused(true)}
-          onMouseLeave={() => setIsPaused(false)}
-          className="rounded-[24px] bg-[#f0f3ff] p-4 sm:p-7 space-y-6"
-        >
+        {/* Pastel Mist Cushion (#f0f3ff) with Playful Lying-on-Stomach (Tengkurap) Mascot Perched on Top Edge */}
+        <div className="relative pt-2">
+          <div className="pointer-events-none relative z-20 -mb-6 sm:-mb-8 flex justify-center lg:justify-end lg:pr-12">
+            <MascotFigure
+              src="/images/mascot/mascot-hero-lounging.webp"
+              alt="Maskot NikahPlan tengkurap santai di atas papan rencana pernikahan"
+              width={740}
+              height={651}
+              priority
+              float={false}
+              dropShadow={false}
+              speech="Santai, budget & termin aman!"
+              speechAlign="right"
+              imageClassName="w-[215px] sm:w-[255px] lg:w-[290px]"
+            />
+          </div>
+
+          <motion.div
+            initial={{ opacity: 0, y: 18 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.55, delay: 0.22, ease: EASE }}
+            onMouseEnter={() => setIsPaused(true)}
+            onMouseLeave={() => setIsPaused(false)}
+            className="rounded-[24px] bg-[#f0f3ff] p-4 sm:p-7 space-y-6"
+          >
             {/* Elevated White Board Card (feature-card-elevated: 24px radius + diffuse blue-tinted shadow) */}
             <div className="overflow-hidden rounded-[24px] border border-[#dddfeb] bg-white shadow-elevated">
               {/* Board Top Bar */}
@@ -656,6 +714,7 @@ export function HeroSection({
               </div>
             </div>
           </motion.div>
+        </div>
       </div>
     </section>
   );

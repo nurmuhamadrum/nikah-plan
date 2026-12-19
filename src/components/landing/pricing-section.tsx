@@ -4,6 +4,7 @@ import type { PlanType } from "@/types/database";
 import { formatIDR } from "@/lib/utils";
 import { MotionLiftCard } from "@/components/motion/interactive-primitives";
 import { DemoLoadingLink } from "./demo-loading-link";
+import { MascotFigure } from "./mascot-figure";
 
 export function PricingSection({
   plans = PLANS,
@@ -35,13 +36,24 @@ export function PricingSection({
 
         <div
           data-gsap="stagger"
-          className="grid grid-cols-1 items-stretch gap-6 md:grid-cols-2"
+          className="grid grid-cols-1 items-stretch gap-8 md:gap-6 md:grid-cols-2 pt-6"
         >
           {planList.map((plan) => {
             const isPrimary = Boolean(plan.recommended);
             return (
-              <div key={plan.id} data-gsap="stagger-item" className="h-full">
-                <MotionLiftCard className="h-full" liftY={isPrimary ? -6 : -4}>
+              <div key={plan.id} data-gsap="stagger-item" className="relative h-full">
+                <MotionLiftCard className="relative h-full" liftY={isPrimary ? -6 : -4}>
+                  {isPrimary && (
+                    <div className="pointer-events-none absolute -top-11 right-4 sm:-top-12 sm:right-6 z-20">
+                      <MascotFigure
+                        src="/images/mascot/mascot-head-love.webp"
+                        alt="Maskot NikahPlan bermata hati merekomendasikan Paket Lengkap"
+                        width={407}
+                        height={440}
+                        imageClassName="w-[82px] sm:w-[96px]"
+                      />
+                    </div>
+                  )}
                   <div
                     className={`relative h-full overflow-hidden flex flex-col justify-between rounded-[24px] bg-white p-6 sm:p-8 text-[#323338] ${
                       isPrimary
