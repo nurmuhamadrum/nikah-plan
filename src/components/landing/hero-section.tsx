@@ -22,7 +22,6 @@ import {
   type AccentPhrase,
 } from "./hero-text-effects";
 import { DemoLoadingLink } from "./demo-loading-link";
-import { MascotFigure } from "./mascot-figure";
 
 const EASE = [0.22, 1, 0.36, 1] as const;
 const SCENE_DURATION_MS = 5000;
@@ -275,191 +274,290 @@ export function HeroSection({
   const activeScene = STORY_SCENES[sceneIdx];
 
   return (
-    <section className="bg-white px-4 pt-8 pb-8 sm:px-6 sm:pt-12 lg:pt-14 sm:pb-12">
+    <section className="overflow-x-clip bg-white px-4 pt-9 pb-8 sm:px-6 sm:pt-14 sm:pb-12">
       <div className="mx-auto max-w-6xl space-y-10 sm:space-y-12">
-        {/* 2-Column Editorial Split Hero: Copy & CTAs Left (7/12) + Couple Visual Stage Right (5/12) */}
-        <div className="grid grid-cols-1 lg:grid-cols-12 items-center gap-8 lg:gap-10">
-          {/* Left Column: Clean Typography, Kinetic Headline & Pill CTAs */}
-          <div className="lg:col-span-7 text-center lg:text-left space-y-5">
-            {/* Pastel Lavender Hero Pill with Breathing monday.com Status Dots */}
-            <motion.div
-              initial={{ opacity: 0, y: 8 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.4, ease: EASE }}
-              className="inline-flex items-center gap-2 rounded-full bg-[#f0f3ff] border border-[#dddfeb] px-4 py-1.5 text-xs font-medium text-[#323338]"
-            >
-              <span className="flex items-center gap-1" aria-hidden="true">
-                {[
-                  { color: "#ff7575", delay: 0 },
-                  { color: "#fdab3d", delay: 0.35 },
-                  { color: "#2a5c4e", delay: 0.7 },
-                ].map((dot) => (
-                  <motion.span
-                    key={dot.color}
-                    className="h-2 w-2 rounded-full"
-                    style={{ backgroundColor: dot.color }}
-                    animate={
-                      prefersReducedMotion
-                        ? undefined
-                        : { scale: [1, 1.35, 1], opacity: [0.75, 1, 0.75] }
-                    }
-                    transition={
-                      prefersReducedMotion
-                        ? undefined
-                        : {
-                          duration: 2.2,
-                          delay: dot.delay,
-                          repeat: Infinity,
-                          ease: "easeInOut",
-                        }
+        {/* Centered Editorial Hero with Gripping Groom (Left) & Bride (Right) Holding the Headline Stage */}
+        <div className="mx-auto max-w-5xl text-center space-y-6">
+          {/* Pastel Lavender Hero Pill with Breathing monday.com Status Dots */}
+          <motion.div
+            initial={{ opacity: 0, y: 8 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.4, ease: EASE }}
+            className="inline-flex items-center gap-2 rounded-full bg-[#f0f3ff] border border-[#dddfeb] px-4 py-1.5 text-xs font-medium text-[#323338]"
+          >
+            <span className="flex items-center gap-1" aria-hidden="true">
+              {[
+                { color: "#ff7575", delay: 0 },
+                { color: "#fdab3d", delay: 0.35 },
+                { color: "#2a5c4e", delay: 0.7 },
+              ].map((dot) => (
+                <motion.span
+                  key={dot.color}
+                  className="h-2 w-2 rounded-full"
+                  style={{ backgroundColor: dot.color }}
+                  animate={
+                    prefersReducedMotion
+                      ? undefined
+                      : { scale: [1, 1.35, 1], opacity: [0.75, 1, 0.75] }
+                  }
+                  transition={
+                    prefersReducedMotion
+                      ? undefined
+                      : {
+                        duration: 2.2,
+                        delay: dot.delay,
+                        repeat: Infinity,
+                        ease: "easeInOut",
+                      }
+                  }
+                />
+              ))}
+            </span>
+            1× Bayar Seumur Hidup · Untuk 2 Akun Pasangan
+          </motion.div>
+
+          {/* Headline Wording Stage — 3-Layer Depth Sandwich (Waving Groom + Bouquet Bride + 2 Inner Gripping Paws) */}
+          <div className="pt-[92px] sm:pt-[128px] lg:pt-[156px] px-1.5 sm:px-4">
+            <div className="relative mx-auto max-w-3xl">
+              {/* LAYER 1 (z-0): Waving Groom Bust (-6°) with Original #6161FF Beskap — Hover glides & leans RIGHT */}
+              <motion.div
+                initial={
+                  prefersReducedMotion
+                    ? false
+                    : { opacity: 0, y: 30, x: 8, rotate: -2 }
+                }
+                animate={{ opacity: 1, y: 0, x: 0, rotate: -6 }}
+                transition={{
+                  type: "spring",
+                  stiffness: 250,
+                  damping: 20,
+                  delay: 0.28,
+                }}
+                className="absolute -top-[108px] -left-[10px] sm:-top-[152px] sm:-left-[18px] lg:-top-[184px] lg:-left-[24px] z-0 h-[132px] sm:h-[186px] lg:h-[224px] w-auto select-none"
+              >
+                <motion.div
+                  initial="rest"
+                  animate="rest"
+                  whileHover={prefersReducedMotion ? undefined : "hover"}
+                  className="h-full w-auto cursor-pointer"
+                >
+                  <motion.div
+                    variants={{
+                      rest: { x: 0, y: 0, rotate: 0 },
+                      hover: { x: 10, y: -3, rotate: 7 },
+                    }}
+                    transition={{ type: "spring", stiffness: 360, damping: 20 }}
+                    className="h-full w-auto origin-bottom"
+                  >
+                    {/* eslint-disable-next-line @next/next/no-img-element */}
+                    <img
+                      src="/images/mascot/mascot-head-groom.webp?v=8"
+                      alt="Maskot pria NikahPlan melambai ceria mengenakan beskap Electric Indigo di sudut kiri atas judul"
+                      width={435}
+                      height={504}
+                      loading="eager"
+                      fetchPriority="high"
+                      decoding="async"
+                      className="block h-full w-auto object-contain"
+                    />
+                  </motion.div>
+                </motion.div>
+              </motion.div>
+
+              {/* LAYER 1 (z-0): Bouquet-Holding Hijabi Bride Bust (+6°) with Original #6161FF Kebaya — Hover glides & leans LEFT */}
+              <motion.div
+                initial={
+                  prefersReducedMotion
+                    ? false
+                    : { opacity: 0, y: 30, x: -8, rotate: 2 }
+                }
+                animate={{ opacity: 1, y: 0, x: 0, rotate: 6 }}
+                transition={{
+                  type: "spring",
+                  stiffness: 250,
+                  damping: 20,
+                  delay: 0.34,
+                }}
+                className="absolute -top-[102px] -right-[10px] sm:-top-[144px] sm:-right-[18px] lg:-top-[174px] lg:-right-[24px] z-0 h-[120px] sm:h-[168px] lg:h-[203px] w-auto select-none"
+              >
+                <motion.div
+                  initial="rest"
+                  animate="rest"
+                  whileHover={prefersReducedMotion ? undefined : "hover"}
+                  className="h-full w-auto cursor-pointer"
+                >
+                  <motion.div
+                    variants={{
+                      rest: { x: 0, y: 0, rotate: 0 },
+                      hover: { x: -10, y: -3, rotate: -7 },
+                    }}
+                    transition={{ type: "spring", stiffness: 360, damping: 20 }}
+                    className="h-full w-auto origin-bottom"
+                  >
+                    {/* eslint-disable-next-line @next/next/no-img-element */}
+                    <img
+                      src="/images/mascot/mascot-head-bride.webp?v=7"
+                      alt="Maskot wanita NikahPlan mengangkat buket pengantin dengan senyum bahagia mengenakan kebaya Electric Indigo di sudut kanan atas judul"
+                      width={442}
+                      height={456}
+                      loading="eager"
+                      fetchPriority="high"
+                      decoding="async"
+                      className="block h-full w-auto object-contain"
+                    />
+                  </motion.div>
+                </motion.div>
+              </motion.div>
+
+              {/* LAYER 2 (z-10): Solid Pastel Mist Display Wording Frame */}
+              <div className="relative z-10 rounded-[22px] sm:rounded-[28px] border-2 border-[#dddfeb] bg-[#f0f3ff] px-5 py-5 sm:px-10 sm:py-7 lg:px-12 lg:py-8 shadow-soft">
+                <h1 className="font-display text-[1.95rem] font-semibold leading-[1.2] tracking-[-0.025em] text-[#323338] sm:text-[2.95rem] lg:text-[3.5rem]">
+                  <MaskedWordReveal text={hero.headline} />{" "}
+                  <RotatingAccentText
+                    phrases={accentPhrases}
+                    initialDelay={
+                      0.04 +
+                      hero.headline.trim().split(/\s+/).filter(Boolean).length *
+                        0.055
                     }
                   />
-                ))}
-              </span>
-              1× Bayar Seumur Hidup · Untuk 2 Akun Pasangan
-            </motion.div>
+                </h1>
+              </div>
 
-            <h1 className="font-display text-[2.15rem] font-semibold leading-[1.18] tracking-[-0.025em] text-[#323338] sm:text-[3rem] lg:text-[3.35rem]">
-              <MaskedWordReveal text={hero.headline} />{" "}
-              <RotatingAccentText
-                phrases={accentPhrases}
-                initialDelay={
-                  0.04 + hero.headline.trim().split(/\s+/).filter(Boolean).length * 0.055
-                }
-              />
-            </h1>
-
-            <motion.p
-              initial={{ opacity: 0, y: 12 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.48, delay: 0.24, ease: EASE }}
-              className="mx-auto lg:mx-0 max-w-xl text-base sm:text-lg font-normal leading-[1.6] tracking-[-0.01em] text-[#535768]"
-            >
-              Atur budget nikah, jadwal DP vendor, pembagian biaya dua keluarga,{" "}
-              <strong className="font-semibold text-[#323338] decoration-[#6161ff]/40 underline decoration-2 underline-offset-4">
-                undangan digital 12 tema
-              </strong>
-              , hingga angpao &amp; dana honeymoon — semua dalam satu ruang kerja
-              berdua.
-            </motion.p>
-
-            {/* Monogamous Electric Indigo Pill CTA + Outline Indigo Pill */}
-            <motion.div
-              initial={{ opacity: 0, y: 10 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.45, delay: 0.32, ease: EASE }}
-              className="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-3 pt-1"
-            >
+              {/* LAYER 3 (z-20): 2 Inner Gripping Paws Resting Flush on Top Edge Beside Each Character's Shoulder */}
+              {/* Groom Inner Hand (0° flush on top border beside beskap) */}
               <motion.div
-                whileHover={prefersReducedMotion ? undefined : { y: -2, scale: 1.015 }}
-                whileTap={prefersReducedMotion ? undefined : { scale: 0.98 }}
-                transition={{ type: "spring", stiffness: 420, damping: 26 }}
-                className="w-full sm:w-auto"
+                aria-hidden="true"
+                initial={prefersReducedMotion ? false : { opacity: 0, scale: 0.7 }}
+                animate={{ opacity: 1, scale: 1 }}
+                transition={{
+                  type: "spring",
+                  stiffness: 340,
+                  damping: 22,
+                  delay: 0.36,
+                }}
+                className="pointer-events-none absolute -top-[7px] left-[74px] sm:-top-[8px] sm:left-[103px] lg:-top-[10px] lg:left-[124px] z-20 w-[22px] sm:w-[27px] lg:w-[32px] select-none"
               >
-                <DemoLoadingLink
-                  href="/checkout"
-                  data-track-btn="cta_hero_checkout"
-                  data-track-section="hero"
-                  loadingLabel="Membuka Checkout..."
-                  trailingIcon={
-                    <ArrowRight className="h-4 w-4 transition-transform duration-200 group-hover:translate-x-1" />
-                  }
-                  className="group inline-flex w-full sm:w-auto items-center justify-center gap-2 rounded-full bg-[#6161ff] px-8 py-3.5 text-base font-medium text-white shadow-glow hover:bg-[#5555df] transition-colors"
-                >
-                  {hero.primaryCta || "Aktifkan Sekarang"}
-                </DemoLoadingLink>
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img
+                  src="/images/mascot/mascot-paw-grip.webp"
+                  alt=""
+                  width={123}
+                  height={91}
+                  loading="eager"
+                  decoding="async"
+                  className="block h-auto w-full -scale-x-100 object-contain"
+                />
               </motion.div>
 
+              {/* Bride Inner Hand (0° flush on top border beside kebaya) */}
               <motion.div
-                whileHover={prefersReducedMotion ? undefined : { y: -2, scale: 1.015 }}
-                whileTap={prefersReducedMotion ? undefined : { scale: 0.98 }}
-                transition={{ type: "spring", stiffness: 420, damping: 26 }}
-                className="w-full sm:w-auto"
+                aria-hidden="true"
+                initial={prefersReducedMotion ? false : { opacity: 0, scale: 0.7 }}
+                animate={{ opacity: 1, scale: 1 }}
+                transition={{
+                  type: "spring",
+                  stiffness: 340,
+                  damping: 22,
+                  delay: 0.42,
+                }}
+                className="pointer-events-none absolute -top-[7px] right-[76px] sm:-top-[8px] sm:right-[104px] lg:-top-[10px] lg:right-[126px] z-20 w-[22px] sm:w-[27px] lg:w-[32px] select-none"
               >
-                <DemoLoadingLink
-                  href="/demo"
-                  data-track-btn="cta_hero_demo"
-                  data-track-section="hero"
-                  loadingLabel="Membuka Demo..."
-                  leadingIcon={
-                    <Play className="h-4 w-4 fill-current transition-transform duration-200 group-hover:scale-110" />
-                  }
-                  className="group inline-flex w-full sm:w-auto items-center justify-center gap-2 rounded-full border border-[#6161ff] bg-white px-7 py-3.5 text-base font-medium text-[#6161ff] hover:bg-[#f0f3ff] transition-colors"
-                >
-                  Coba Demo Gratis
-                </DemoLoadingLink>
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img
+                  src="/images/mascot/mascot-paw-grip.webp"
+                  alt=""
+                  width={123}
+                  height={91}
+                  loading="eager"
+                  decoding="async"
+                  className="block h-auto w-full object-contain"
+                />
               </motion.div>
-            </motion.div>
-
-            {/* Calm Micro Trust Row */}
-            <motion.div
-              initial={{ opacity: 0 }}
-              animate={{ opacity: 1 }}
-              transition={{ duration: 0.45, delay: 0.38 }}
-              className="flex flex-wrap items-center justify-center lg:justify-start gap-x-5 gap-y-1.5 pt-1 text-xs font-light text-[#808080]"
-            >
-              <span className="inline-flex items-center gap-1.5">
-                <CheckCircle2 className="h-3.5 w-3.5 text-[#2a5c4e]" />
-                Mulai <strong className="font-medium text-[#323338]">{lowestPriceLabel}</strong>
-              </span>
-              <span className="inline-flex items-center gap-1.5">
-                <ShieldCheck className="h-3.5 w-3.5 text-[#6161ff]" />
-                QRIS, VA Bank &amp; GoPay
-              </span>
-              <span className="inline-flex items-center gap-1.5">
-                <CheckCircle2 className="h-3.5 w-3.5 text-[#2a5c4e]" />
-                Garansi 7 Hari Uang Kembali
-              </span>
-            </motion.div>
+            </div>
           </div>
 
-          {/* Right Column: Grounded Pastel Mist Stage with Unified Couple Mascot (#6161FF) */}
-          <motion.div
-            initial={prefersReducedMotion ? false : { opacity: 0, y: 14, scale: 0.98 }}
-            animate={{ opacity: 1, y: 0, scale: 1 }}
-            transition={{ duration: 0.52, delay: 0.16, ease: EASE }}
-            className="lg:col-span-5"
+          <motion.p
+            initial={{ opacity: 0, y: 12 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.48, delay: 0.24, ease: EASE }}
+            className="mx-auto max-w-2xl text-base sm:text-xl font-normal leading-[1.55] tracking-[-0.01em] text-[#535768]"
           >
-            <div className="relative overflow-hidden rounded-[28px] border border-[#dddfeb] bg-[#f0f3ff] px-5 pt-5 pb-5 sm:px-6 sm:pt-6 sm:pb-6 shadow-soft">
-              {/* Subtle Pastel Lavender Halo Backdrop */}
-              <div
-                aria-hidden="true"
-                className="pointer-events-none absolute left-1/2 top-1/2 h-64 w-64 -translate-x-1/2 -translate-y-1/2 rounded-full bg-[#dbdbff]/60"
-              />
+            Atur budget nikah, jadwal DP vendor, pembagian biaya dua keluarga,{" "}
+            <strong className="font-semibold text-[#323338] decoration-[#6161ff]/40 underline decoration-2 underline-offset-4">
+              undangan digital 12 tema
+            </strong>
+            , hingga angpao &amp; dana honeymoon — semua dalam satu ruang kerja
+            berdua.
+          </motion.p>
 
-              {/* Top Status Chips — Grounded inside card corners, never covering faces */}
-              <div className="relative z-10 flex items-center justify-between gap-2 pb-3">
-                <span className="inline-flex items-center gap-1.5 rounded-full border border-[#dddfeb] bg-white px-3 py-1 text-[11px] sm:text-xs font-medium text-[#323338] shadow-soft">
-                  <span className="h-2 w-2 rounded-full bg-[#6161ff]" />
-                  2 Akun Tersinkron
-                </span>
-                <span className="inline-flex items-center gap-1.5 rounded-full border border-[#dddfeb] bg-white px-3 py-1 text-[11px] sm:text-xs font-medium text-[#323338] shadow-soft">
-                  <span className="h-2 w-2 rounded-full bg-[#2a5c4e]" />
-                  Budget Aman
-                </span>
-              </div>
+          {/* Monogamous Electric Indigo Pill CTA + Outline Indigo Pill */}
+          <motion.div
+            initial={{ opacity: 0, y: 10 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.45, delay: 0.32, ease: EASE }}
+            className="flex flex-col sm:flex-row items-center justify-center gap-3 pt-1"
+          >
+            <motion.div
+              whileHover={prefersReducedMotion ? undefined : { y: -2, scale: 1.015 }}
+              whileTap={prefersReducedMotion ? undefined : { scale: 0.98 }}
+              transition={{ type: "spring", stiffness: 420, damping: 26 }}
+              className="w-full sm:w-auto"
+            >
+              <DemoLoadingLink
+                href="/checkout"
+                data-track-btn="cta_hero_checkout"
+                data-track-section="hero"
+                loadingLabel="Membuka Checkout..."
+                trailingIcon={
+                  <ArrowRight className="h-4 w-4 transition-transform duration-200 group-hover:translate-x-1" />
+                }
+                className="group inline-flex w-full sm:w-auto items-center justify-center gap-2 rounded-full bg-[#6161ff] px-8 py-3.5 text-base font-medium text-white shadow-glow hover:bg-[#5555df] transition-colors"
+              >
+                {hero.primaryCta || "Aktifkan Sekarang"}
+              </DemoLoadingLink>
+            </motion.div>
 
-              {/* Unified Indonesian Couple Mascot Illustration */}
-              <div className="relative z-10 flex justify-center py-1">
-                <MascotFigure
-                  src="/images/mascot/mascot-couple-hero.webp"
-                  alt="Pasangan Maskot NikahPlan mengenakan busana Electric Indigo dengan pose ceria siap merencanakan pernikahan berdua"
-                  width={780}
-                  height={771}
-                  priority
-                  float={true}
-                  imageClassName="w-full max-w-[300px] sm:max-w-[355px] lg:max-w-[375px]"
-                />
-              </div>
+            <motion.div
+              whileHover={prefersReducedMotion ? undefined : { y: -2, scale: 1.015 }}
+              whileTap={prefersReducedMotion ? undefined : { scale: 0.98 }}
+              transition={{ type: "spring", stiffness: 420, damping: 26 }}
+              className="w-full sm:w-auto"
+            >
+              <DemoLoadingLink
+                href="/demo"
+                data-track-btn="cta_hero_demo"
+                data-track-section="hero"
+                loadingLabel="Membuka Demo..."
+                leadingIcon={
+                  <Play className="h-4 w-4 fill-current transition-transform duration-200 group-hover:scale-110" />
+                }
+                className="group inline-flex w-full sm:w-auto items-center justify-center gap-2 rounded-full border border-[#6161ff] bg-white px-7 py-3.5 text-base font-medium text-[#6161ff] hover:bg-[#f0f3ff] transition-colors"
+              >
+                Coba Demo Gratis
+              </DemoLoadingLink>
+            </motion.div>
+          </motion.div>
 
-              {/* Bottom Feature Summary Pill */}
-              <div className="relative z-10 pt-3 flex justify-center">
-                <span className="inline-flex items-center gap-2 rounded-full border border-[#dddfeb] bg-white/95 px-3.5 py-1.5 text-[11px] sm:text-xs font-medium text-[#323338] shadow-soft">
-                  <span className="h-2 w-2 rounded-full bg-[#fdab3d] shrink-0" />
-                  Budget · 12 Tema Undangan · Angpao &amp; Honeymoon
-                </span>
-              </div>
-            </div>
+          {/* Calm Micro Trust Row */}
+          <motion.div
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            transition={{ duration: 0.45, delay: 0.38 }}
+            className="flex flex-wrap items-center justify-center gap-x-5 gap-y-1.5 pt-1 text-xs font-light text-[#808080]"
+          >
+            <span className="inline-flex items-center gap-1.5">
+              <CheckCircle2 className="h-3.5 w-3.5 text-[#2a5c4e]" />
+              Mulai <strong className="font-medium text-[#323338]">{lowestPriceLabel}</strong>
+            </span>
+            <span className="inline-flex items-center gap-1.5">
+              <ShieldCheck className="h-3.5 w-3.5 text-[#6161ff]" />
+              QRIS, VA Bank &amp; GoPay
+            </span>
+            <span className="inline-flex items-center gap-1.5">
+              <CheckCircle2 className="h-3.5 w-3.5 text-[#2a5c4e]" />
+              Garansi 7 Hari Uang Kembali
+            </span>
           </motion.div>
         </div>
 
