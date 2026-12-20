@@ -3,7 +3,6 @@
 import { useState } from "react";
 import { AnimatePresence, motion } from "motion/react";
 import { ChevronDown } from "lucide-react";
-import { MascotFigure } from "./mascot-figure";
 
 const FAQ_ITEMS = [
   {
@@ -33,43 +32,23 @@ export function FaqSection() {
 
   return (
     <section id="faq" className="bg-white py-16 sm:py-24 px-4 sm:px-6">
-      <div className="mx-auto max-w-6xl">
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-start">
-          {/* Left Column: Header + Friendly Thinking FAQ Mascot */}
-          <div
-            data-gsap="reveal"
-            className="lg:col-span-4 text-center lg:text-left space-y-5"
-          >
-            <div className="space-y-3">
-              <span className="inline-flex items-center rounded-full bg-[#edf1fc] px-3.5 py-1 text-xs font-medium text-[#323338]">
-                Pertanyaan Umum
-              </span>
-              <h2 className="font-display text-3xl sm:text-4xl font-semibold leading-[1.25] tracking-[-0.02em] text-[#323338]">
-                Sering ditanyakan sebelum memulai
-              </h2>
-              <p className="text-sm sm:text-base font-normal text-[#535768] max-w-xl mx-auto lg:mx-0">
-                Transparan sejak awal, tanpa biaya tersembunyi.
-              </p>
-            </div>
+      <div className="mx-auto max-w-4xl">
+        <div data-gsap="reveal" className="text-center mb-10 space-y-3">
+          <span className="inline-flex items-center rounded-full bg-[#edf1fc] px-3.5 py-1 text-xs font-medium text-[#323338]">
+            Pertanyaan Umum
+          </span>
+          <h2 className="font-display text-3xl sm:text-4xl font-semibold leading-[1.25] tracking-[-0.02em] text-[#323338]">
+            Sering ditanyakan sebelum memulai
+          </h2>
+          <p className="text-sm sm:text-base font-normal text-[#535768] max-w-xl mx-auto">
+            Transparan sejak awal, tanpa biaya tersembunyi.
+          </p>
+        </div>
 
-            <div className="flex justify-center lg:justify-start pt-1">
-              <MascotFigure
-                src="/images/mascot/mascot-half-faq.webp"
-                alt="Maskot NikahPlan memegang buku panduan siap menjawab pertanyaan"
-                width={404}
-                height={580}
-                speech="Masih bingung? Cek di sini ya!"
-                speechAlign="left"
-                imageClassName="w-[152px] sm:w-[178px]"
-              />
-            </div>
-          </div>
-
-          {/* Right Column: FAQ Accordion */}
-          <div
-            data-gsap="reveal"
-            className="lg:col-span-8 divide-y divide-[#dddfeb] rounded-[24px] border border-[#dddfeb] bg-white shadow-soft overflow-hidden"
-          >
+        <div
+          data-gsap="reveal"
+          className="divide-y divide-[#dddfeb] rounded-[24px] border border-[#dddfeb] bg-white shadow-soft overflow-hidden"
+        >
           {FAQ_ITEMS.map((item, idx) => {
             const isOpen = openIndex === idx;
             return (
@@ -109,7 +88,6 @@ export function FaqSection() {
               </div>
             );
           })}
-          </div>
         </div>
       </div>
     </section>
