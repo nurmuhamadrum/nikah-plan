@@ -1,8 +1,8 @@
 "use client";
 
-import { useEffect, useMemo, useState } from "react";
+import { useMemo, useState } from "react";
 import Link from "next/link";
-import { AnimatePresence, motion, useReducedMotion } from "motion/react";
+import { motion, useReducedMotion } from "motion/react";
 import {
   ArrowRight,
   ArrowUpRight,
@@ -24,176 +24,6 @@ import {
 import { DemoLoadingLink } from "./demo-loading-link";
 
 const EASE = [0.22, 1, 0.36, 1] as const;
-const SCENE_DURATION_MS = 5000;
-
-interface BoardRow {
-  item: string;
-  owner: string;
-  ownerBg: string;
-  statusLabel: string;
-  statusBg: string;
-  statusText: string;
-  amount: string;
-}
-
-interface StoryScene {
-  id: "budget" | "invitation" | "honeymoon";
-  tabLabel: string;
-  boardTitle: string;
-  boardAccent: string;
-  summaryPill: string;
-  ctaLabel: string;
-  ctaHref: string;
-  trackId: string;
-  rows: BoardRow[];
-}
-
-const STORY_SCENES: StoryScene[] = [
-  {
-    id: "budget",
-    tabLabel: "Budget & Termin",
-    boardTitle: "Papan Rencana Nikah · Dimas & Nadya",
-    boardAccent: "#6161ff",
-    summaryPill: "Sisa Budget Rp 94.000.000",
-    ctaLabel: "Coba Beranda Demo",
-    ctaHref: "/demo",
-    trackId: "cta_story_budget",
-    rows: [
-      {
-        item: "Gedung & Katering (600 pax)",
-        owner: "D & N",
-        ownerBg: "#dbdbff",
-        statusLabel: "Lunas",
-        statusBg: "#2a5c4e",
-        statusText: "#ffffff",
-        amount: "Rp 54.000.000",
-      },
-      {
-        item: "Dekorasi, Lighting & Foto",
-        owner: "Pria",
-        ownerBg: "#92c2f4",
-        statusLabel: "DP 50%",
-        statusBg: "#fdab3d",
-        statusText: "#323338",
-        amount: "Rp 22.000.000",
-      },
-      {
-        item: "Busana Pengantin & MUA",
-        owner: "Wanita",
-        ownerBg: "#fcd0f8",
-        statusLabel: "Jadwal H-14",
-        statusBg: "#ffcc00",
-        statusText: "#323338",
-        amount: "Rp 14.500.000",
-      },
-      {
-        item: "WO, Seserahan & KUA",
-        owner: "D & N",
-        ownerBg: "#edf1fc",
-        statusLabel: "Hemat 4 jt",
-        statusBg: "#9d50dd",
-        statusText: "#ffffff",
-        amount: "Rp 11.500.000",
-      },
-    ],
-  },
-  {
-    id: "invitation",
-    tabLabel: "12 Tema Undangan",
-    boardTitle: "Studio Undangan Digital · 12 Tema Siap Pakai",
-    boardAccent: "#9d50dd",
-    summaryPill: "84 Tamu Konfirmasi Hadir",
-    ctaLabel: "Lihat 12 Tema Undangan",
-    ctaHref: "#tema",
-    trackId: "cta_story_invitation",
-    rows: [
-      {
-        item: "The Wedding Times (Koran Indie)",
-        owner: "Baru",
-        ownerBg: "#dbdbff",
-        statusLabel: "Live · Publik",
-        statusBg: "#2a5c4e",
-        statusText: "#ffffff",
-        amount: "Musik Piano",
-      },
-      {
-        item: "Aura Glass (Pastel Y2K)",
-        owner: "Baru",
-        ownerBg: "#fcd0f8",
-        statusLabel: "Gen-Z Favorit",
-        statusBg: "#9d50dd",
-        statusText: "#ffffff",
-        amount: "Kirim WA",
-      },
-      {
-        item: "Rizky & Dinda (Grup Kuliah)",
-        owner: "2 pax",
-        ownerBg: "#92c2f4",
-        statusLabel: "Hadir",
-        statusBg: "#0073ea",
-        statusText: "#ffffff",
-        amount: "RSVP Masuk",
-      },
-      {
-        item: "Budi Santoso & Keluarga",
-        owner: "2 pax",
-        ownerBg: "#edf1fc",
-        statusLabel: "Menunggu",
-        statusBg: "#fdab3d",
-        statusText: "#323338",
-        amount: "Kirim Pengingat",
-      },
-    ],
-  },
-  {
-    id: "honeymoon",
-    tabLabel: "Angpao & Honeymoon",
-    boardTitle: "Jembatan Angpao → Dompet Honeymoon Bali",
-    boardAccent: "#0073ea",
-    summaryPill: "100% Terdanai · Rp 18,5 jt",
-    ctaLabel: "Coba Angpao & Honeymoon",
-    ctaHref: "/demo/angpao",
-    trackId: "cta_story_honeymoon",
-    rows: [
-      {
-        item: "Rekap Amplop Tunai & Transfer",
-        owner: "Resepsi",
-        ownerBg: "#dbdbff",
-        statusLabel: "Tercatat",
-        statusBg: "#2a5c4e",
-        statusText: "#ffffff",
-        amount: "+Rp 24.500.000",
-      },
-      {
-        item: "Tiket Pesawat PP & Villa Ubud",
-        owner: "Bali",
-        ownerBg: "#92c2f4",
-        statusLabel: "Siap Berangkat",
-        statusBg: "#0073ea",
-        statusText: "#ffffff",
-        amount: "Rp 11.000.000",
-      },
-      {
-        item: "Kuliner, Spa & Wisata Harian",
-        owner: "IDR/USD",
-        ownerBg: "#fcd0f8",
-        statusLabel: "Teralokasi",
-        statusBg: "#9d50dd",
-        statusText: "#ffffff",
-        amount: "Rp 7.500.000",
-      },
-      {
-        item: "Cadangan Dana Rumah Tangga",
-        owner: "D & N",
-        ownerBg: "#edf1fc",
-        statusLabel: "Saldo Aman",
-        statusBg: "#fdab3d",
-        statusText: "#323338",
-        amount: "Rp 6.000.000",
-      },
-    ],
-  },
-];
 
 const DEMO_MODULES = [
   {
@@ -241,8 +71,6 @@ export function HeroSection({
   hero: HeroContent;
   lowestPriceLabel: string;
 }) {
-  const [sceneIdx, setSceneIdx] = useState(0);
-  const [isPaused, setIsPaused] = useState(false);
   const [loadingModuleHref, setLoadingModuleHref] = useState<string | null>(null);
   const prefersReducedMotion = useReducedMotion();
 
@@ -262,16 +90,6 @@ export function HeroSection({
       return true;
     });
   }, [hero.headlineAccent]);
-
-  useEffect(() => {
-    if (isPaused) return;
-    const timer = window.setInterval(() => {
-      setSceneIdx((prev) => (prev + 1) % STORY_SCENES.length);
-    }, SCENE_DURATION_MS);
-    return () => window.clearInterval(timer);
-  }, [isPaused]);
-
-  const activeScene = STORY_SCENES[sceneIdx];
 
   return (
     <section className="overflow-x-clip bg-white px-4 pt-9 pb-8 sm:px-6 sm:pt-14 sm:pb-12">
@@ -409,9 +227,34 @@ export function HeroSection({
                 </motion.div>
               </motion.div>
 
-              {/* LAYER 2 (z-10): Solid Pastel Mist Display Wording Frame */}
-              <div className="relative z-10 rounded-[22px] sm:rounded-[28px] border-2 border-[#dddfeb] bg-[#f0f3ff] px-5 py-5 sm:px-10 sm:py-7 lg:px-12 lg:py-8 shadow-soft">
-                <h1 className="font-display text-[1.95rem] font-semibold leading-[1.2] tracking-[-0.025em] text-[#323338] sm:text-[2.95rem] lg:text-[3.5rem]">
+              {/* LAYER 2 (z-10): Compact Textured Work-OS Display Wording Card */}
+              <div className="relative z-10 overflow-hidden rounded-[22px] sm:rounded-[26px] border-2 border-[#dddfeb] bg-gradient-to-b from-white via-[#f0f3ff] to-[#edf1fc] px-5 py-4 sm:px-9 sm:py-5 lg:px-10 lg:py-6 shadow-elevated ring-1 ring-inset ring-white/80">
+                {/* Top monday.com tri-color accent hairline */}
+                <div
+                  aria-hidden="true"
+                  className="pointer-events-none absolute inset-x-0 top-0 h-[3px] bg-gradient-to-r from-[#6161ff] via-[#9d50dd] to-[#2a5c4e]"
+                />
+                {/* Subtle Work OS dot-grid texture */}
+                <div
+                  aria-hidden="true"
+                  className="pointer-events-none absolute inset-0 opacity-60"
+                  style={{
+                    backgroundImage:
+                      "radial-gradient(rgba(97, 97, 255, 0.14) 1px, transparent 1px)",
+                    backgroundSize: "18px 18px",
+                  }}
+                />
+                {/* Soft pastel ambient corner glows */}
+                <div
+                  aria-hidden="true"
+                  className="pointer-events-none absolute -top-10 -left-10 h-28 w-28 rounded-full bg-[#dbdbff]/60 blur-2xl"
+                />
+                <div
+                  aria-hidden="true"
+                  className="pointer-events-none absolute -bottom-10 -right-10 h-28 w-28 rounded-full bg-[#fcd0f8]/40 blur-2xl"
+                />
+
+                <h1 className="relative z-10 font-display text-[1.6rem] font-semibold leading-[1.2] tracking-[-0.025em] text-[#323338] sm:text-[2.3rem] lg:text-[2.7rem]">
                   <MaskedWordReveal text={hero.headline} />{" "}
                   <RotatingAccentText
                     phrases={accentPhrases}
@@ -561,164 +404,41 @@ export function HeroSection({
           </motion.div>
         </div>
 
-        {/* Clean Pastel Mist Cushion (#f0f3ff) wrapping Elevated Wedding Work-OS Board + 4 Demo Tiles */}
+        {/* Clean Pastel Mist Cushion (#f0f3ff) wrapping SaaS App Preview Image + 4 Demo Tiles */}
         <motion.div
           initial={{ opacity: 0, y: 18 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.55, delay: 0.26, ease: EASE }}
-          onMouseEnter={() => setIsPaused(true)}
-          onMouseLeave={() => setIsPaused(false)}
           className="rounded-[24px] bg-[#f0f3ff] p-4 sm:p-7 space-y-6"
         >
-            {/* Elevated White Board Card (feature-card-elevated: 24px radius + diffuse blue-tinted shadow) */}
-            <div className="overflow-hidden rounded-[24px] border border-[#dddfeb] bg-white shadow-elevated">
-              {/* Board Top Bar */}
-              <div className="relative flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-[#dddfeb] px-5 py-4 sm:px-6">
-                <div className="flex items-center gap-3 min-w-0">
-                  <span
-                    className="h-3 w-3 rounded-[3px] shrink-0 transition-colors"
-                    style={{ backgroundColor: activeScene.boardAccent }}
-                  />
-                  <p className="font-display text-sm sm:text-base font-semibold tracking-[-0.015em] text-[#323338] truncate">
-                    {activeScene.boardTitle}
-                  </p>
-                </div>
-
-                {/* Tab Switcher */}
-                <div
-                  role="tablist"
-                  aria-label="Tampilan papan NikahPlan"
-                  className="inline-flex items-center gap-1 rounded-full bg-[#edf1fc] p-1 self-start sm:self-auto overflow-x-auto no-scrollbar max-w-full"
-                >
-                  {STORY_SCENES.map((scene, idx) => {
-                    const isActive = idx === sceneIdx;
-                    return (
-                      <button
-                        key={scene.id}
-                        type="button"
-                        role="tab"
-                        aria-selected={isActive}
-                        onClick={() => setSceneIdx(idx)}
-                        className={`relative rounded-full px-3.5 py-1.5 text-xs font-medium transition-colors whitespace-nowrap ${isActive
-                          ? "text-white"
-                          : "text-[#535768] hover:text-[#323338]"
-                          }`}
-                      >
-                        {isActive && (
-                          <motion.span
-                            layoutId="hero-board-tab"
-                            transition={{ type: "spring", stiffness: 420, damping: 30 }}
-                            className="absolute inset-0 rounded-full bg-[#6161ff]"
-                          />
-                        )}
-                        <span className="relative z-10">{scene.tabLabel}</span>
-                      </button>
-                    );
-                  })}
-                </div>
-
-                {/* Auto-Play Scene Progress Line */}
-                {!isPaused && !prefersReducedMotion && (
-                  <motion.span
-                    key={`progress-${activeScene.id}-${sceneIdx}`}
-                    aria-hidden="true"
-                    initial={{ scaleX: 0 }}
-                    animate={{ scaleX: 1 }}
-                    transition={{ duration: SCENE_DURATION_MS / 1000, ease: "linear" }}
-                    style={{ backgroundColor: activeScene.boardAccent }}
-                    className="pointer-events-none absolute bottom-0 left-0 right-0 h-[2px] origin-left opacity-80"
-                  />
-                )}
-              </div>
-
-              {/* Interactive Board Table Rows with Authentic monday.com Multi-Status Cells */}
-              <div className="p-4 sm:p-6">
-                <AnimatePresence mode="wait">
-                  <motion.div
-                    key={activeScene.id}
-                    initial={{ opacity: 0, y: 6 }}
-                    animate={{ opacity: 1, y: 0 }}
-                    exit={{ opacity: 0, y: -4 }}
-                    transition={{ duration: 0.25, ease: EASE }}
-                    className="space-y-4"
-                  >
-                    {/* Column Header (Desktop) */}
-                    <div className="hidden sm:grid sm:grid-cols-12 gap-3 px-3 pb-1 text-xs font-light text-[#808080]">
-                      <span className="col-span-5">Item Rencana</span>
-                      <span className="col-span-2 text-center">Porsi / Info</span>
-                      <span className="col-span-3 text-center">Status</span>
-                      <span className="col-span-2 text-right">Nominal / Detail</span>
-                    </div>
-
-                    {/* Board Rows */}
-                    <div className="divide-y divide-[#dddfeb] rounded-[12px] border border-[#dddfeb] overflow-hidden">
-                      {activeScene.rows.map((row, rowIdx) => (
-                        <motion.div
-                          key={row.item}
-                          initial={{ opacity: 0, x: -8 }}
-                          animate={{ opacity: 1, x: 0 }}
-                          transition={{ duration: 0.28, delay: rowIdx * 0.045, ease: EASE }}
-                          className="grid grid-cols-1 sm:grid-cols-12 items-center gap-2 sm:gap-3 bg-white px-3.5 py-3 text-sm hover:bg-[#f0f3ff]/45 transition-colors"
-                        >
-                          <div className="sm:col-span-5 flex items-center gap-2.5 min-w-0">
-                            <span
-                              className="h-2.5 w-2.5 rounded-[3px] shrink-0"
-                              style={{ backgroundColor: row.statusBg }}
-                            />
-                            <span className="font-medium text-[#323338] truncate">
-                              {row.item}
-                            </span>
-                          </div>
-
-                          <div className="sm:col-span-2 flex items-center sm:justify-center">
-                            <span
-                              className="rounded-full px-2.5 py-0.5 text-xs font-medium text-[#323338]"
-                              style={{ backgroundColor: row.ownerBg }}
-                            >
-                              {row.owner}
-                            </span>
-                          </div>
-
-                          <div className="sm:col-span-3 flex items-center sm:justify-center">
-                            <span
-                              className="inline-flex w-full sm:w-36 items-center justify-center rounded-[6px] px-3 py-1.5 text-xs font-medium"
-                              style={{
-                                backgroundColor: row.statusBg,
-                                color: row.statusText,
-                              }}
-                            >
-                              {row.statusLabel}
-                            </span>
-                          </div>
-
-                          <div className="sm:col-span-2 text-left sm:text-right font-semibold tabular-nums text-[#323338] text-xs sm:text-sm">
-                            {row.amount}
-                          </div>
-                        </motion.div>
-                      ))}
-                    </div>
-
-                    {/* Board Footer Bar */}
-                    <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pt-1">
-                      <span className="inline-flex items-center gap-2 self-start rounded-full bg-[#dbdbff] px-3.5 py-1 text-xs font-semibold text-[#323338]">
-                        {activeScene.summaryPill}
-                      </span>
-
-                      <DemoLoadingLink
-                        href={activeScene.ctaHref}
-                        data-track-btn={activeScene.trackId}
-                        data-track-section="hero_story"
-                        loadingLabel="Membuka Demo..."
-                        trailingIcon={<ArrowUpRight className="h-4 w-4" />}
-                        className="inline-flex items-center gap-1.5 text-sm font-medium text-[#5034ff] hover:underline"
-                      >
-                        {activeScene.ctaLabel}
-                      </DemoLoadingLink>
-                    </div>
-                  </motion.div>
-                </AnimatePresence>
-              </div>
-            </div>
+          {/* Elevated SaaS App Preview Image (inspired by clean dashboard showcase) */}
+          <DemoLoadingLink
+            href="/demo"
+            data-track-btn="cta_hero_app_preview"
+            data-track-section="hero"
+            loadingLabel="Membuka Demo..."
+            className="group relative block overflow-hidden rounded-[20px] sm:rounded-[24px] border border-[#dddfeb] bg-white shadow-elevated transition-shadow hover:shadow-lift"
+          >
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img
+              src="/images/hero-app-preview.webp"
+              alt="Pratinjau aplikasi NikahPlan: dashboard anggaran pernikahan Dimas & Nadya, pembagian biaya keluarga, dan status termin"
+              width={1920}
+              height={1185}
+              loading="eager"
+              decoding="async"
+              className="block h-auto w-full object-cover object-top transition-transform duration-500 group-hover:scale-[1.01]"
+            />
+            <div
+              aria-hidden="true"
+              className="pointer-events-none absolute inset-x-0 bottom-0 h-16 sm:h-24 bg-gradient-to-t from-white via-white/65 to-transparent"
+            />
+            <span className="pointer-events-none absolute bottom-3.5 left-1/2 -translate-x-1/2 inline-flex items-center gap-1.5 rounded-full border border-[#dddfeb] bg-white/95 px-4 py-1.5 text-xs font-medium text-[#323338] shadow-soft backdrop-blur-sm transition-colors group-hover:border-[#6161ff] group-hover:text-[#6161ff] whitespace-nowrap">
+              <Play className="h-3 w-3 fill-current text-[#6161ff]" />
+              Klik untuk Coba Demo Interaktif
+              <ArrowUpRight className="h-3.5 w-3.5" />
+            </span>
+          </DemoLoadingLink>
 
             {/* 4 Interactive Demo Module Cards inside the Pastel Mist Band */}
             <div className="space-y-3">
