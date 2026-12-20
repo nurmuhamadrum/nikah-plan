@@ -1,18 +1,12 @@
 "use client";
 
-import { useMemo, useState } from "react";
-import Link from "next/link";
+import { useMemo } from "react";
 import { motion, useReducedMotion } from "motion/react";
 import {
   ArrowRight,
   ArrowUpRight,
   CheckCircle2,
-  Gift,
-  LayoutDashboard,
-  Loader2,
-  Mail,
   Play,
-  ReceiptText,
   ShieldCheck,
 } from "lucide-react";
 import type { HeroContent } from "@/lib/dynamic-config";
@@ -25,45 +19,6 @@ import { DemoLoadingLink } from "./demo-loading-link";
 
 const EASE = [0.22, 1, 0.36, 1] as const;
 
-const DEMO_MODULES = [
-  {
-    href: "/demo",
-    icon: LayoutDashboard,
-    label: "Beranda & Budget",
-    desc: "Sisa dana & bagi biaya 2 keluarga",
-    pastelBg: "bg-[#dbdbff]",
-    iconColor: "text-[#323338]",
-    trackId: "cta_hero_mod_dashboard",
-  },
-  {
-    href: "/demo/vendors",
-    icon: ReceiptText,
-    label: "Vendor & Termin",
-    desc: "Jadwal DP, pelunasan & pengingat",
-    pastelBg: "bg-[#fdab3d]/25",
-    iconColor: "text-[#323338]",
-    trackId: "cta_hero_mod_vendors",
-  },
-  {
-    href: "/demo/undangan",
-    icon: Mail,
-    label: "12 Tema Undangan",
-    desc: "Edit nama, musik & kirim WA tamu",
-    pastelBg: "bg-[#fcd0f8]",
-    iconColor: "text-[#323338]",
-    trackId: "cta_hero_mod_undangan",
-  },
-  {
-    href: "/demo/angpao",
-    icon: Gift,
-    label: "Angpao & Honeymoon",
-    desc: "Ubah amplop jadi dana bulan madu",
-    pastelBg: "bg-[#92c2f4]/40",
-    iconColor: "text-[#323338]",
-    trackId: "cta_hero_mod_angpao",
-  },
-];
-
 export function HeroSection({
   hero,
   lowestPriceLabel,
@@ -71,7 +26,6 @@ export function HeroSection({
   hero: HeroContent;
   lowestPriceLabel: string;
 }) {
-  const [loadingModuleHref, setLoadingModuleHref] = useState<string | null>(null);
   const prefersReducedMotion = useReducedMotion();
 
   const accentPhrases = useMemo<AccentPhrase[]>(() => {
@@ -404,12 +358,12 @@ export function HeroSection({
           </motion.div>
         </div>
 
-        {/* Clean Pastel Mist Cushion (#f0f3ff) wrapping SaaS App Preview Image + 4 Demo Tiles */}
+        {/* Clean Pastel Mist Cushion (#f0f3ff) wrapping SaaS App Preview Image */}
         <motion.div
           initial={{ opacity: 0, y: 18 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.55, delay: 0.26, ease: EASE }}
-          className="rounded-[24px] bg-[#f0f3ff] p-4 sm:p-7 space-y-6"
+          className="rounded-[24px] bg-[#f0f3ff] p-4 sm:p-7"
         >
           {/* Elevated SaaS App Preview Image (inspired by clean dashboard showcase) */}
           <DemoLoadingLink
@@ -439,92 +393,7 @@ export function HeroSection({
               <ArrowUpRight className="h-3.5 w-3.5" />
             </span>
           </DemoLoadingLink>
-
-            {/* 4 Interactive Demo Module Cards inside the Pastel Mist Band */}
-            <div className="space-y-3">
-              <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 px-1">
-                <p className="text-sm font-medium text-[#323338]">
-                  Coba langsung modul asli aplikasinya secara gratis{" "}
-                  <span className="font-light text-[#535768]">
-                    (tanpa daftar &amp; data tidak disimpan ke server)
-                  </span>
-                </p>
-                <DemoLoadingLink
-                  href="/demo"
-                  data-track-btn="cta_hero_demo_full"
-                  data-track-section="hero"
-                  loadingLabel="Membuka Demo..."
-                  trailingIcon={<ArrowUpRight className="h-4 w-4" />}
-                  className="inline-flex items-center gap-1.5 text-sm font-medium text-[#5034ff] hover:underline shrink-0"
-                >
-                  Buka Demo Penuh
-                </DemoLoadingLink>
-              </div>
-
-              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
-                {DEMO_MODULES.map((mod) => {
-                  const Icon = mod.icon;
-                  const isCardLoading = loadingModuleHref === mod.href;
-                  return (
-                    <div key={mod.href}>
-                      <motion.div
-                        whileHover={{ y: -4 }}
-                        whileTap={{ scale: 0.98 }}
-                        transition={{ type: "spring", stiffness: 400, damping: 26 }}
-                        className="h-full"
-                      >
-                        <Link
-                          href={mod.href}
-                          prefetch
-                          aria-busy={isCardLoading || undefined}
-                          onClick={(e) => {
-                            if (
-                              e.metaKey ||
-                              e.ctrlKey ||
-                              e.shiftKey ||
-                              e.altKey ||
-                              e.button !== 0
-                            ) {
-                              return;
-                            }
-                            setLoadingModuleHref(mod.href);
-                          }}
-                          data-track-btn={mod.trackId}
-                          data-track-section="hero"
-                          className={`group flex h-full flex-col justify-between gap-3 rounded-[16px] border bg-white p-4 transition-colors hover:border-[#6161ff] hover:shadow-card ${
-                            isCardLoading
-                              ? "border-[#6161ff] pointer-events-none opacity-85 cursor-wait"
-                              : "border-[#dddfeb]"
-                          }`}
-                        >
-                          <div className="flex items-start justify-between">
-                            <span
-                              className={`flex h-10 w-10 items-center justify-center rounded-full ${mod.pastelBg} ${mod.iconColor}`}
-                            >
-                              <Icon className="h-5 w-5" />
-                            </span>
-                            {isCardLoading ? (
-                              <Loader2 className="h-4 w-4 animate-spin text-[#6161ff]" />
-                            ) : (
-                              <ArrowUpRight className="h-4 w-4 text-[#808080] group-hover:text-[#6161ff] transition-colors" />
-                            )}
-                          </div>
-                          <div>
-                            <p className="font-display text-sm font-semibold text-[#323338] group-hover:text-[#6161ff] transition-colors">
-                              {isCardLoading ? "Membuka modul..." : mod.label}
-                            </p>
-                            <p className="mt-0.5 text-xs font-light text-[#535768] leading-snug">
-                              {mod.desc}
-                            </p>
-                          </div>
-                        </Link>
-                      </motion.div>
-                    </div>
-                  );
-                })}
-              </div>
-            </div>
-          </motion.div>
+        </motion.div>
       </div>
     </section>
   );
