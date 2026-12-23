@@ -7,25 +7,19 @@ on:
   workflow_dispatch:
 
 jobs:
-  ping-supabase:
+  ping-health:
     runs-on: ubuntu-latest
     steps:
-      - name: Ping Supabase REST API
-        env:
-          SUPABASE_URL: ${{ secrets.NEXT_PUBLIC_SUPABASE_URL }}
-          SUPABASE_KEY: ${{ secrets.NEXT_PUBLIC_SUPABASE_ANON_KEY }}
+      - name: Ping NikahPlan Health Endpoint
         run: |
-          if [ -z "$SUPABASE_URL" ] || [ -z "$SUPABASE_KEY" ]; then
-            echo "Missing NEXT_PUBLIC_SUPABASE_URL or NEXT_PUBLIC_SUPABASE_ANON_KEY secret."
-            exit 1
-          fi
+          URL="${{ vars.HEALTH_CHECK_URL || 'https://nikahplan.id/api/health' }}"
+          response=$(curl -sS -w "\n%{http_code}" "$URL")
+          status=$(echo "$response" | tail -n1)
+          body=$(echo "$response" | sed '$d')
 
-          status=$(curl -s -o /dev/null -w "%{http_code}" \
-            "${SUPABASE_URL}/rest/v1/pricing_plans?select=id&limit=1" \
-            -H "apikey: ${SUPABASE_KEY}" \
-            -H "Authorization: Bearer ${SUPABASE_KEY}")
+          echo "HTTP Status: $status"
+          echo "Response: $body"
 
-          echo "Supabase HTTP Status: $status"
           if [ "$status" -lt 200 ] || [ "$status" -ge 300 ]; then
             echo "Keep-alive ping failed with status $status"
             exit 1
