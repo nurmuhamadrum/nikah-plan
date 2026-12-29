@@ -78,9 +78,14 @@ export default async function LandingPage() {
 
       {/* monday.com nav-bar: white surface, hairline base, Poppins ink links, Electric Indigo pill CTA */}
       <ScrollHeader>
-        <div className="mx-auto flex h-16 max-w-6xl items-center justify-between px-4 sm:px-6">
-          <Link href="/" aria-label="NikahPlan Beranda">
-            <NikahPlanLogo size="md" />
+        <div className="mx-auto flex h-16 max-w-6xl items-center justify-between gap-2 px-4 sm:gap-4 sm:px-6">
+          <Link href="/" aria-label="NikahPlan Beranda" className="shrink-0">
+            <span className="sm:hidden">
+              <NikahPlanLogo size="sm" />
+            </span>
+            <span className="hidden sm:inline-flex">
+              <NikahPlanLogo size="md" />
+            </span>
           </Link>
 
           <nav className="hidden items-center gap-7 text-sm font-normal text-[#323338] md:flex">
@@ -118,12 +123,12 @@ export default async function LandingPage() {
             </Link>
           </nav>
 
-          <div className="flex items-center gap-2.5">
+          <div className="flex shrink-0 items-center gap-1.5 sm:gap-2.5">
             <DemoLoadingLink
               href="/login"
               loadingLabel="Masuk..."
               spinnerClassName="h-3.5 w-3.5"
-              className="inline-flex h-10 items-center justify-center gap-1.5 rounded-[6px] border border-[#dddfeb] bg-white px-4 text-sm font-normal text-[#323338] hover:bg-[#f0f3ff] transition-colors"
+              className="inline-flex h-9 items-center justify-center gap-1.5 whitespace-nowrap rounded-[6px] border border-[#dddfeb] bg-white px-3 text-xs font-normal text-[#323338] transition-colors hover:bg-[#f0f3ff] sm:h-10 sm:px-4 sm:text-sm"
             >
               Masuk
             </DemoLoadingLink>
@@ -132,7 +137,7 @@ export default async function LandingPage() {
               loadingLabel="Membuka..."
               spinnerClassName="h-3.5 w-3.5"
               trailingIcon={<ArrowRight className="h-3.5 w-3.5 hidden sm:inline" />}
-              className="inline-flex h-10 items-center justify-center gap-1.5 rounded-full bg-[#6161ff] px-5 text-sm font-medium text-white shadow-glow hover:bg-[#5555df] transition-colors"
+              className="inline-flex h-9 items-center justify-center gap-1.5 whitespace-nowrap rounded-full bg-[#6161ff] px-3.5 text-xs font-medium text-white shadow-glow transition-colors hover:bg-[#5555df] sm:h-10 sm:px-5 sm:text-sm"
             >
               Aktifkan
             </DemoLoadingLink>

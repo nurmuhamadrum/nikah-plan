@@ -653,28 +653,34 @@ export function AdminClient({
     <div className="min-h-screen pb-16">
       {/* Admin Header */}
       <header className="sticky top-0 z-30 border-b border-black/[0.06] bg-white/95 backdrop-blur-md">
-        <div className="mx-auto flex h-16 max-w-6xl items-center justify-between px-4 gap-3">
-          <div className="flex items-center gap-3">
-            <NikahPlanLogo size="sm" />
-            <Badge variant="default" className="text-[11px]">
+        <div className="mx-auto flex h-16 max-w-6xl items-center justify-between gap-2 px-4 sm:gap-3">
+          <div className="flex min-w-0 items-center gap-2 sm:gap-3">
+            <span className="shrink-0">
+              <NikahPlanLogo size="sm" />
+            </span>
+            <Badge variant="default" className="shrink-0 px-2 py-0.5 text-[10px] sm:px-2.5 sm:text-[11px]">
               <ShieldCheck className="h-3 w-3" />
-              Admin CMS
+              <span className="sm:hidden">Admin</span>
+              <span className="hidden sm:inline">Admin CMS</span>
             </Badge>
           </div>
 
-          <div className="flex items-center gap-2">
+          <div className="flex shrink-0 items-center gap-1.5 sm:gap-2">
             <span className="hidden sm:inline text-xs text-sage-600">
               {adminEmail}
             </span>
-            <Button asChild variant="outline" size="sm">
-              <Link href="/">Lihat Landing</Link>
+            <Button asChild variant="outline" size="sm" className="h-8 px-2.5 text-xs sm:h-9 sm:px-4">
+              <Link href="/">
+                <span className="sm:hidden">Landing</span>
+                <span className="hidden sm:inline">Lihat Landing</span>
+              </Link>
             </Button>
             <SignOutButton
               label="Keluar"
               variant="ghost"
               size="sm"
               redirectTo="/admin/login"
-              className="text-red-600 hover:text-red-700 hover:bg-red-50"
+              className="h-8 px-2.5 text-xs text-red-600 hover:bg-red-50 hover:text-red-700 sm:h-9 sm:px-3"
               formClassName=""
             />
           </div>

@@ -438,22 +438,30 @@ export function CheckoutClient({
 
         <div className="relative z-10 mx-auto max-w-4xl">
           {/* Top Bar */}
-          <div className="flex items-center justify-between mb-8">
-            <div className="flex items-center gap-3">
+          <div className="mb-8 flex items-center justify-between gap-3">
+            <div className="flex min-w-0 items-center gap-2 sm:gap-3">
               {isUpgrade && (
-                <Button asChild variant="ghost" size="sm">
+                <Button asChild variant="ghost" size="sm" className="shrink-0">
                   <Link href="/dashboard">
                     <ArrowLeft className="h-4 w-4" />
-                    Dashboard
+                    <span className="hidden sm:inline">Dashboard</span>
                   </Link>
                 </Button>
               )}
-              <NikahPlanLogo size="md" />
+              <span className="shrink-0 sm:hidden">
+                <NikahPlanLogo size="sm" />
+              </span>
+              <span className="hidden shrink-0 sm:inline-flex">
+                <NikahPlanLogo size="md" />
+              </span>
             </div>
-            <div className="flex items-center gap-3">
+            <div className="flex shrink-0 items-center gap-3">
               {isGuest ? (
                 <Button asChild variant="outline" size="sm">
-                  <Link href="/login">Sudah punya akun? Masuk</Link>
+                  <Link href="/login">
+                    <span className="sm:hidden">Masuk</span>
+                    <span className="hidden sm:inline">Sudah punya akun? Masuk</span>
+                  </Link>
                 </Button>
               ) : (
                 <>
