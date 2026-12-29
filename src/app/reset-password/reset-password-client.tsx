@@ -79,15 +79,17 @@ export function ResetPasswordClient() {
     <div className="min-h-screen relative flex flex-col justify-between px-4 py-8 sm:py-12 overflow-x-clip">
       <div className="pointer-events-none fixed inset-x-0 top-0 h-72 bg-gradient-to-b from-[#E5EAF8]/80 to-transparent" />
 
-      <div className="relative z-10 mx-auto w-full max-w-md flex items-center justify-between">
+      <div className="relative z-10 mx-auto w-full max-w-md flex items-center justify-between gap-2">
         <Link
           href="/login"
-          className="inline-flex items-center gap-1.5 text-sm font-medium text-sage-700 hover:text-sage-900 transition-colors"
+          className="inline-flex items-center gap-1.5 whitespace-nowrap text-xs sm:text-sm font-medium text-sage-700 hover:text-sage-900 transition-colors"
         >
-          <ArrowLeft className="h-4 w-4" />
+          <ArrowLeft className="h-4 w-4 shrink-0" />
           Kembali ke Masuk
         </Link>
-        <NikahPlanLogo size="sm" />
+        <span className="shrink-0">
+          <NikahPlanLogo size="sm" />
+        </span>
       </div>
 
       <div className="relative z-10 mx-auto w-full max-w-md my-auto py-8">

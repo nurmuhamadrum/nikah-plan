@@ -82,11 +82,11 @@ export default async function BlogDetailPage({
       />
 
       <header className="sticky top-0 z-30 border-b border-black/[0.06] bg-white/85 backdrop-blur-xl">
-        <div className="mx-auto flex h-16 max-w-4xl items-center justify-between px-4 sm:px-6">
-          <Link href="/" className="inline-flex items-center gap-2">
+        <div className="mx-auto flex h-16 max-w-4xl items-center justify-between gap-2 px-4 sm:gap-4 sm:px-6">
+          <Link href="/" className="inline-flex shrink-0 items-center gap-2">
             <NikahPlanLogo size="sm" />
           </Link>
-          <div className="flex items-center gap-3 text-xs font-semibold">
+          <div className="flex shrink-0 items-center gap-3 text-xs font-semibold">
             <Link
               href="/kalkulator-nikah"
               className="hidden sm:inline text-[#535768] hover:text-[#323338]"
@@ -95,10 +95,10 @@ export default async function BlogDetailPage({
             </Link>
             <Link
               href="/checkout"
-              className="inline-flex items-center gap-1.5 rounded-full bg-midnight-btn px-4 py-2 text-white hover:opacity-90 transition-opacity"
+              className="inline-flex items-center gap-1.5 whitespace-nowrap rounded-full bg-midnight-btn px-3 py-1.5 text-white transition-opacity hover:opacity-90 sm:px-4 sm:py-2"
             >
               Coba NikahPlan
-              <ArrowUpRight className="h-3.5 w-3.5 text-[#fdab3d]" />
+              <ArrowUpRight className="h-3.5 w-3.5 shrink-0 text-[#fdab3d]" />
             </Link>
           </div>
         </div>
