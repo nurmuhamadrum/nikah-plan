@@ -845,7 +845,7 @@ export function AdminClient({
             <Card className="rounded-3xl">
               <CardHeader>
                 <CardTitle className="font-display text-xl">
-                  Transaksi Midtrans Terbaru
+                  Transaksi Fintar Terbaru
                 </CardTitle>
                 <CardDescription>
                   15 transaksi pembelian &amp; upgrade Couple Pass terakhir.
@@ -926,7 +926,7 @@ export function AdminClient({
             <div className="rounded-2xl border border-sage/15 bg-sage-50/80 px-4 py-3 text-xs text-sage-800 flex flex-wrap items-center justify-between gap-2">
               <span>
                 Perubahan harga langsung aktif di <strong>Landing Page</strong>,{" "}
-                <strong>Checkout Midtrans</strong>, dan harga{" "}
+                <strong>Checkout Fintar</strong>, dan harga{" "}
                 <strong>Upgrade In-App</strong>.
               </span>
               <Badge variant="default">

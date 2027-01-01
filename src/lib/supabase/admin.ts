@@ -3,7 +3,7 @@ import type { Database } from "@/types/database";
 
 /**
  * Service-Role Supabase Client — HANYA digunakan di server-side route handlers
- * (webhook pembayaran Midtrans, aktivasi akun, dan validasi undangan pasangan).
+ * (webhook pembayaran Fintar, aktivasi akun, dan validasi undangan pasangan).
  * Jangan pernah mengimpor file ini di Client Component.
  */
 export function createAdminClient() {

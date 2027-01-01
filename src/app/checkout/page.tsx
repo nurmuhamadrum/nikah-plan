@@ -1,7 +1,6 @@
 import type { Metadata } from "next";
 import { redirect } from "next/navigation";
 import { createClient } from "@/lib/supabase/server";
-import { MIDTRANS_SNAP_JS_URL } from "@/lib/midtrans";
 import {
   calculateUpgradePrice,
   getDynamicPricingPlans,
@@ -13,7 +12,7 @@ import { CheckoutClient } from "./checkout-client";
 export const metadata: Metadata = {
   title: "Aktivasi & Upgrade Couple Pass",
   description:
-    "Pilih atau upgrade paket NikahPlan dan selesaikan pembayaran aman via Midtrans Snap.",
+    "Pilih atau upgrade paket NikahPlan dan selesaikan pembayaran aman via Fintar (QRIS & Virtual Account).",
 };
 
 export default async function CheckoutPage({
@@ -96,8 +95,6 @@ export default async function CheckoutPage({
       plans={plans}
       isUpgrade={isUpgradeRequested && Boolean(profile?.has_paid)}
       upgradePrice={upgradePrice}
-      snapJsUrl={MIDTRANS_SNAP_JS_URL}
-      midtransClientKey={process.env.MIDTRANS_PUBLIC_MIDTRANS_CLIENT_KEY || ""}
       callbackOrderId={params.order_id}
       callbackClaimToken={params.claim_token}
       initialReferralCode={params.promo || params.ref}

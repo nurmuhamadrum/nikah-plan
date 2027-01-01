@@ -29,7 +29,7 @@ export function PricingSection({
             Sekali bayar untuk 2 akun pasangan.
           </h2>
           <p className="text-sm sm:text-base font-normal text-[#535768]">
-            Pilih paket sesuai kebutuhan kalian. Aktivasi instan otomatis via Midtrans.
+            Pilih paket sesuai kebutuhan kalian. Aktivasi instan otomatis via Fintar (QRIS &amp; Virtual Account).
           </p>
         </div>
 

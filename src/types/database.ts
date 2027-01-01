@@ -98,6 +98,9 @@ export type Subscription = {
   status: PaymentStatus;
   payment_method: string | null;
   snap_token: string | null;
+  payment_gateway?: string | null;
+  gateway_transaction_id?: string | null;
+  checkout_url?: string | null;
   guest_email?: string | null;
   guest_name?: string | null;
   guest_whatsapp?: string | null;

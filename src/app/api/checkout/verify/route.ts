@@ -4,11 +4,15 @@ import { z } from "zod";
 import { createClient } from "@/lib/supabase/server";
 import { createAdminClient } from "@/lib/supabase/admin";
 import {
+  getFintarTransactionStatus,
+  isFintarPaymentExpired,
+  isFintarPaymentFailed,
+  isFintarPaymentPaid,
+} from "@/lib/fintar";
+import {
   activatePaidSubscription,
   claimPaidSubscriptionForUser,
-  getMidtransTransactionStatus,
-  isMidtransPaymentSettled,
-} from "@/lib/midtrans";
+} from "@/lib/subscription-activation";
 
 const verifySchema = z.object({
   orderId: z.string().trim().min(5).max(100),
@@ -23,8 +27,8 @@ function timingSafeMatch(a: string, b: string): boolean {
 }
 
 /**
- * Endpoint verifikasi server-to-server status order Midtrans
- * setelah modal Snap selesai/ditutup (pelengkap webhook agar UX instan).
+ * Endpoint verifikasi server-to-server status transaksi Fintar
+ * setelah user kembali dari Fintar Hosted Checkout (`return_url`).
  * Mendukung user login maupun Guest Checkout (diverifikasi via orderId + claimToken).
  */
 export async function POST(request: Request) {
@@ -43,7 +47,7 @@ export async function POST(request: Request) {
     const admin = createAdminClient();
     const { data: subscription } = await admin
       .from("subscriptions")
-      .select("id, user_id, order_id, status, claim_token, claimed_at, payment_method")
+      .select("*")
       .eq("order_id", parsed.data.orderId)
       .maybeSingle();
 
@@ -70,8 +74,6 @@ export async function POST(request: Request) {
     }
 
     const buildPaidResponse = async () => {
-      // Jika transaksi guest (punya claim_token) dan user belum login di browser ini,
-      // arahkan ke /claim-account untuk 1 langkah "Buat Password"
       if (!user && subscription.claim_token && !subscription.claimed_at) {
         return NextResponse.json({
           status: "PAID",
@@ -98,24 +100,27 @@ export async function POST(request: Request) {
       return await buildPaidResponse();
     }
 
-    // Verifikasi status langsung ke Midtrans Core API
-    const midtransStatus = await getMidtransTransactionStatus(subscription.order_id);
+    const gatewayTxId =
+      subscription.gateway_transaction_id || subscription.snap_token;
+    if (!gatewayTxId) {
+      return NextResponse.json({
+        status: "PENDING",
+      });
+    }
 
-    if (
-      isMidtransPaymentSettled(
-        midtransStatus.transaction_status,
-        midtransStatus.fraud_status
-      )
-    ) {
+    // Verifikasi status langsung ke Fintar API (`GET /v1/transactions/:id`)
+    const fintarStatus = await getFintarTransactionStatus(gatewayTxId);
+
+    if (isFintarPaymentPaid(fintarStatus.status)) {
       await activatePaidSubscription({
         orderId: subscription.order_id,
-        paymentMethod: midtransStatus.payment_type ?? null,
+        paymentMethod: fintarStatus.payment_method ?? null,
       });
 
       return await buildPaidResponse();
     }
 
-    if (midtransStatus.transaction_status === "expire") {
+    if (isFintarPaymentExpired(fintarStatus.status)) {
       await admin
         .from("subscriptions")
         .update({ status: "EXPIRED" })
@@ -123,9 +128,7 @@ export async function POST(request: Request) {
       return NextResponse.json({ status: "EXPIRED" });
     }
 
-    if (
-      ["deny", "cancel", "failure"].includes(midtransStatus.transaction_status)
-    ) {
+    if (isFintarPaymentFailed(fintarStatus.status)) {
       await admin
         .from("subscriptions")
         .update({ status: "FAILED" })
@@ -135,7 +138,7 @@ export async function POST(request: Request) {
 
     return NextResponse.json({
       status: "PENDING",
-      midtransStatus: midtransStatus.transaction_status,
+      gatewayStatus: fintarStatus.status,
     });
   } catch (err) {
     console.error("[API /api/checkout/verify] Error:", err);

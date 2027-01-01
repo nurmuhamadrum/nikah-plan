@@ -253,7 +253,7 @@ export async function GET(request: Request) {
     { label: "Klik Tombol / CTA", count: clickedSessions.size },
     { label: "Masuk Demo Gratis (/demo)", count: demoSessions.size },
     { label: "Buka Halaman Checkout", count: checkoutPageSessions.size },
-    { label: "Klik Bayar (Midtrans)", count: beginCheckoutSessions.size },
+    { label: "Klik Bayar (Fintar)", count: beginCheckoutSessions.size },
     { label: "Pembayaran Lunas (PAID)", count: paidOrders },
   ];
 

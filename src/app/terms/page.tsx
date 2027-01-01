@@ -9,7 +9,7 @@ export const revalidate = 300;
 export const metadata: Metadata = {
   title: "Syarat & Ketentuan",
   description:
-    "Syarat dan ketentuan penggunaan layanan NikahPlan Couple Pass, kebijakan pembayaran Midtrans, serta kebijakan pengembalian dana.",
+    "Syarat dan ketentuan penggunaan layanan NikahPlan Couple Pass, kebijakan pembayaran Fintar, serta kebijakan pengembalian dana.",
 };
 
 function formatWaLink(rawNumber: string, text: string): string {
@@ -128,12 +128,11 @@ export default async function TermsPage() {
             <ul className="list-disc pl-5 space-y-1.5">
               <li>
                 Seluruh transaksi pembayaran diproses secara aman melalui mitra gateway
-                pembayaran resmi <strong>Midtrans</strong> (QRIS, Virtual Account, E-Wallet,
-                maupun kartu debit/kredit yang didukung).
+                pembayaran resmi <strong>Fintar</strong> (QRIS &amp; Virtual Account Bank).
               </li>
               <li>
-                Aktivasi akses Couple Pass berlangsung otomatis segera setelah Midtrans
-                mengonfirmasi status pembayaran berhasil (<em>settlement</em>).
+                Aktivasi akses Couple Pass berlangsung otomatis segera setelah Fintar
+                mengonfirmasi status pembayaran berhasil (<em>paid / succeeded</em>).
               </li>
               <li>
                 Pengguna paket <em>Wedding Only Pass</em> dapat melakukan <em>upgrade</em> ke{" "}
@@ -174,7 +173,7 @@ export default async function TermsPage() {
             </ul>
             <p>
               Pengajuan pengembalian dana dapat dilakukan melalui tiket Customer Service di
-              aplikasi atau email resmi dengan menyertakan <strong>Order ID Midtrans</strong>{" "}
+              aplikasi atau email resmi dengan menyertakan <strong>Order ID Transaksi</strong>{" "}
               dan email akun terdaftar. Proses verifikasi &amp; pengembalian dana memakan
               waktu 3–7 hari kerja.
             </p>

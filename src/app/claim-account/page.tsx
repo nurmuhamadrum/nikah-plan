@@ -4,7 +4,7 @@ import { redirect } from "next/navigation";
 import { AlertCircle, CheckCircle2 } from "lucide-react";
 import { createClient } from "@/lib/supabase/server";
 import { createAdminClient } from "@/lib/supabase/admin";
-import { activatePaidSubscription } from "@/lib/midtrans";
+import { activatePaidSubscription } from "@/lib/subscription-activation";
 import { getDynamicPricingPlans } from "@/lib/dynamic-config";
 import { NikahPlanLogo } from "@/components/brand/logo";
 import { Button } from "@/components/ui/button";
