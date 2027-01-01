@@ -370,7 +370,8 @@ export function HeroSection({
             href="/demo"
             data-track-btn="cta_hero_app_preview"
             data-track-section="hero"
-            loadingLabel="Membuka Demo..."
+            loadingStyle="overlay"
+            loadingLabel="Membuka Demo Interaktif..."
             className="group relative block overflow-hidden rounded-[20px] sm:rounded-[24px] border border-[#dddfeb] bg-white shadow-elevated transition-shadow hover:shadow-lift"
           >
             {/* eslint-disable-next-line @next/next/no-img-element */}

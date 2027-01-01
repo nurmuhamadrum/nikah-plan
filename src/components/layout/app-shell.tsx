@@ -29,6 +29,7 @@ import {
 } from "lucide-react";
 import type { PlanType } from "@/types/database";
 import { cn } from "@/lib/utils";
+import { APP_VERSION_LABEL } from "@/lib/app-version";
 import { DEMO_WORKSPACE_ID, resetDemoSession } from "@/lib/demo-workspace";
 import { NikahPlanLogo } from "@/components/brand/logo";
 import { InstallPromptBanner } from "@/components/pwa/install-prompt-banner";
@@ -428,6 +429,9 @@ export function AppShell({
               </Link>
             </>
           )}
+          <p className="mt-2.5 text-center font-mono text-[10px] text-[#808080]">
+            NikahPlan {APP_VERSION_LABEL}
+          </p>
         </div>
       </aside>
 
@@ -660,6 +664,10 @@ export function AppShell({
                     </button>
                   </>
                 )}
+
+                <p className="pt-2 text-center font-mono text-[10.5px] text-[#808080]">
+                  NikahPlan {APP_VERSION_LABEL}
+                </p>
               </div>
             </motion.div>
           </div>
