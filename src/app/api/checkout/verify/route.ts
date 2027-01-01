@@ -105,6 +105,7 @@ export async function POST(request: Request) {
     if (!gatewayTxId) {
       return NextResponse.json({
         status: "PENDING",
+        checkoutUrl: subscription.checkout_url ?? null,
       });
     }
 
@@ -139,6 +140,7 @@ export async function POST(request: Request) {
     return NextResponse.json({
       status: "PENDING",
       gatewayStatus: fintarStatus.status,
+      checkoutUrl: subscription.checkout_url ?? fintarStatus.checkout_url ?? null,
     });
   } catch (err) {
     console.error("[API /api/checkout/verify] Error:", err);

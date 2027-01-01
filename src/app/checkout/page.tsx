@@ -86,6 +86,43 @@ export default async function CheckoutPage({
   const supportWhatsapp =
     rawWa.length >= 10 && rawWa !== "6281234567890" ? rawWa : null;
 
+  const isUpgradeMode = isUpgradeRequested && Boolean(profile?.has_paid);
+  let initialPendingOrder: {
+    orderId: string;
+    redirectUrl?: string | null;
+    amount?: number;
+    plan?: PlanType;
+  } | null = null;
+
+  if (user && !params.order_id) {
+    const { data: pendingSub } = await supabase
+      .from("subscriptions")
+      .select("order_id, checkout_url, amount, plan, expires_at")
+      .eq("user_id", user.id)
+      .eq("status", "PENDING")
+      .order("created_at", { ascending: false })
+      .limit(1)
+      .maybeSingle();
+
+    if (pendingSub) {
+      const notExpired =
+        !pendingSub.expires_at ||
+        new Date(pendingSub.expires_at).getTime() > Date.now();
+      const matchesMode = isUpgradeMode
+        ? pendingSub.order_id.startsWith("NPUPG-")
+        : !pendingSub.order_id.startsWith("NPUPG-");
+
+      if (notExpired && matchesMode) {
+        initialPendingOrder = {
+          orderId: pendingSub.order_id,
+          redirectUrl: pendingSub.checkout_url ?? null,
+          amount: Number(pendingSub.amount) || undefined,
+          plan: pendingSub.plan,
+        };
+      }
+    }
+  }
+
   return (
     <CheckoutClient
       isGuest={!user}
@@ -93,10 +130,11 @@ export default async function CheckoutPage({
       userName={profile?.full_name || user?.email?.split("@")[0] || ""}
       initialPlan={initialPlan}
       plans={plans}
-      isUpgrade={isUpgradeRequested && Boolean(profile?.has_paid)}
+      isUpgrade={isUpgradeMode}
       upgradePrice={upgradePrice}
       callbackOrderId={params.order_id}
       callbackClaimToken={params.claim_token}
+      initialPendingOrder={initialPendingOrder}
       initialReferralCode={params.promo || params.ref}
       supportWhatsapp={supportWhatsapp}
     />
