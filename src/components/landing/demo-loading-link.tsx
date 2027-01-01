@@ -45,6 +45,19 @@ export function DemoLoadingLink({
   }, [pathname]);
 
   useEffect(() => {
+    const resetLoading = () => setIsLoading(false);
+    const handlePageShow = (event: PageTransitionEvent) => {
+      if (event.persisted) setIsLoading(false);
+    };
+    window.addEventListener("pageshow", handlePageShow);
+    window.addEventListener("pagehide", resetLoading);
+    return () => {
+      window.removeEventListener("pageshow", handlePageShow);
+      window.removeEventListener("pagehide", resetLoading);
+    };
+  }, []);
+
+  useEffect(() => {
     if (!isLoading) return;
     const timeout = window.setTimeout(() => setIsLoading(false), 12000);
     return () => window.clearTimeout(timeout);

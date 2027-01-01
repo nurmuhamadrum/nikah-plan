@@ -1,11 +1,12 @@
 "use client";
 
-import { useEffect, useState, useCallback } from "react";
+import { useEffect, useState, useCallback, useRef } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import {
   ArrowLeft,
   Check,
+  Clock,
   Minus,
   Tag,
   ShieldCheck,
@@ -13,6 +14,7 @@ import {
   AlertCircle,
   CheckCircle2,
   ExternalLink,
+  RotateCcw,
   User,
   Mail,
   Phone,
@@ -36,6 +38,70 @@ import {
 } from "@/components/ui/card";
 import { Separator } from "@/components/ui/separator";
 
+interface PendingOrderState {
+  orderId: string;
+  redirectUrl?: string | null;
+  claimToken?: string | null;
+  amount?: number;
+  plan?: PlanType;
+}
+
+const PENDING_CHECKOUT_STORAGE_KEY = "nikahplan_pending_checkout";
+const PENDING_ORDER_TTL_MS = 24 * 60 * 60 * 1000;
+
+function savePendingOrderToSession(
+  order: PendingOrderState,
+  isUpgrade: boolean
+) {
+  if (typeof window === "undefined") return;
+  try {
+    window.sessionStorage.setItem(
+      PENDING_CHECKOUT_STORAGE_KEY,
+      JSON.stringify({ ...order, isUpgrade, savedAt: Date.now() })
+    );
+  } catch {
+    // Abaikan jika sessionStorage dibatasi
+  }
+}
+
+function loadPendingOrderFromSession(
+  isUpgrade: boolean
+): PendingOrderState | null {
+  if (typeof window === "undefined") return null;
+  try {
+    const raw = window.sessionStorage.getItem(PENDING_CHECKOUT_STORAGE_KEY);
+    if (!raw) return null;
+    const parsed = JSON.parse(raw) as PendingOrderState & {
+      isUpgrade?: boolean;
+      savedAt?: number;
+    };
+    if (!parsed?.orderId) return null;
+    if (Boolean(parsed.isUpgrade) !== Boolean(isUpgrade)) return null;
+    if (parsed.savedAt && Date.now() - parsed.savedAt > PENDING_ORDER_TTL_MS) {
+      window.sessionStorage.removeItem(PENDING_CHECKOUT_STORAGE_KEY);
+      return null;
+    }
+    return {
+      orderId: parsed.orderId,
+      redirectUrl: parsed.redirectUrl ?? null,
+      claimToken: parsed.claimToken ?? null,
+      amount: parsed.amount,
+      plan: parsed.plan,
+    };
+  } catch {
+    return null;
+  }
+}
+
+function clearPendingOrderFromSession() {
+  if (typeof window === "undefined") return;
+  try {
+    window.sessionStorage.removeItem(PENDING_CHECKOUT_STORAGE_KEY);
+  } catch {
+    // Abaikan
+  }
+}
+
 interface CheckoutClientProps {
   isGuest?: boolean;
   userEmail: string;
@@ -46,6 +112,7 @@ interface CheckoutClientProps {
   upgradePrice?: number;
   callbackOrderId?: string;
   callbackClaimToken?: string;
+  initialPendingOrder?: PendingOrderState | null;
   initialReferralCode?: string;
   supportWhatsapp?: string | null;
 }
@@ -60,6 +127,7 @@ export function CheckoutClient({
   upgradePrice = 10000,
   callbackOrderId,
   callbackClaimToken,
+  initialPendingOrder = null,
   initialReferralCode,
   supportWhatsapp = null,
 }: CheckoutClientProps) {
@@ -90,15 +158,17 @@ export function CheckoutClient({
   const [verifying, setVerifying] = useState(false);
   const [errorMsg, setErrorMsg] = useState<string | null>(null);
   const [existingPaidAccount, setExistingPaidAccount] = useState(false);
-  const [pendingOrder, setPendingOrder] = useState<{
-    orderId: string;
-    redirectUrl?: string;
-    claimToken?: string | null;
-  } | null>(
+  const [pendingOrder, setPendingOrder] = useState<PendingOrderState | null>(
     callbackOrderId
       ? { orderId: callbackOrderId, claimToken: callbackClaimToken ?? null }
-      : null
+      : initialPendingOrder
   );
+  const pendingOrderRef = useRef<PendingOrderState | null>(pendingOrder);
+  const lastSilentVerifyRef = useRef<number>(0);
+
+  useEffect(() => {
+    pendingOrderRef.current = pendingOrder;
+  }, [pendingOrder]);
 
   const planDef = plans[selectedPlan];
   const basePrice = isUpgrade ? upgradePrice : planDef.price;
@@ -147,9 +217,16 @@ export function CheckoutClient({
   };
 
   const verifyOrderStatus = useCallback(
-    async (orderId: string, overrideClaimToken?: string | null) => {
+    async (
+      orderId: string,
+      overrideClaimToken?: string | null,
+      options?: { silentIfPending?: boolean }
+    ) => {
+      const silentIfPending = Boolean(options?.silentIfPending);
       setVerifying(true);
-      setErrorMsg(null);
+      if (!silentIfPending) {
+        setErrorMsg(null);
+      }
       setExistingPaidAccount(false);
 
       let storedClaimToken = overrideClaimToken ?? callbackClaimToken ?? null;
@@ -174,6 +251,7 @@ export function CheckoutClient({
         });
         const data = await res.json();
         if (res.ok && data.status === "PAID") {
+          clearPendingOrderFromSession();
           trackEvent("purchase", {
             plan: selectedPlan,
             value: finalAmount,
@@ -198,30 +276,41 @@ export function CheckoutClient({
           return;
         }
         if (data.status === "PENDING") {
-          setPendingOrder((prev) => ({
-            orderId,
-            redirectUrl: prev?.redirectUrl,
-            claimToken: storedClaimToken ?? prev?.claimToken ?? null,
-          }));
-          const msg =
-            "Pembayaran Anda masih menunggu penyelesaian. Selesaikan pembayaran lalu klik 'Periksa Status Pembayaran'.";
-          setErrorMsg(msg);
-          toast.warning("Pembayaran menunggu", msg);
+          setPendingOrder((prev) => {
+            const next: PendingOrderState = {
+              orderId,
+              redirectUrl: data.checkoutUrl ?? prev?.redirectUrl ?? null,
+              claimToken: storedClaimToken ?? prev?.claimToken ?? null,
+              amount: prev?.amount,
+              plan: prev?.plan,
+            };
+            savePendingOrderToSession(next, isUpgrade);
+            return next;
+          });
+          if (!silentIfPending) {
+            toast.warning(
+              "Pembayaran masih menunggu",
+              "Selesaikan pembayaran di Fintar lalu klik 'Periksa Status Pembayaran'."
+            );
+          }
         } else if (data.status === "FAILED" || data.status === "EXPIRED") {
+          clearPendingOrderFromSession();
           setPendingOrder(null);
           const msg =
             "Transaksi dibatalkan atau kedaluwarsa. Silakan buat transaksi baru.";
           setErrorMsg(msg);
           toast.error("Transaksi gagal / kedaluwarsa", msg);
-        } else if (data.error) {
+        } else if (data.error && !silentIfPending) {
           setErrorMsg(data.error);
           toast.error("Verifikasi pembayaran gagal", data.error);
         }
       } catch {
-        const msg =
-          "Gagal memeriksa status pembayaran. Coba beberapa saat lagi.";
-        setErrorMsg(msg);
-        toast.error("Gagal memeriksa status", msg);
+        if (!silentIfPending) {
+          const msg =
+            "Gagal memeriksa status pembayaran. Coba beberapa saat lagi.";
+          setErrorMsg(msg);
+          toast.error("Gagal memeriksa status", msg);
+        }
       } finally {
         setVerifying(false);
       }
@@ -229,11 +318,80 @@ export function CheckoutClient({
     [router, isUpgrade, toast, selectedPlan, finalAmount, callbackClaimToken]
   );
 
+  // Pulihkan & verifikasi otomatis transaksi PENDING saat masuk / reload / back dari Fintar
   useEffect(() => {
     if (callbackOrderId) {
-      verifyOrderStatus(callbackOrderId, callbackClaimToken);
+      verifyOrderStatus(callbackOrderId, callbackClaimToken, {
+        silentIfPending: true,
+      });
+      return;
     }
-  }, [callbackOrderId, callbackClaimToken, verifyOrderStatus]);
+
+    if (initialPendingOrder) {
+      savePendingOrderToSession(initialPendingOrder, isUpgrade);
+      verifyOrderStatus(initialPendingOrder.orderId, initialPendingOrder.claimToken, {
+        silentIfPending: true,
+      });
+      return;
+    }
+
+    const restored = loadPendingOrderFromSession(isUpgrade);
+    if (restored) {
+      setPendingOrder(restored);
+      verifyOrderStatus(restored.orderId, restored.claimToken, {
+        silentIfPending: true,
+      });
+    }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [callbackOrderId, callbackClaimToken]);
+
+  // Reset tombol loading & cek status transaksi PENDING ketika user menekan Back dari Fintar
+  useEffect(() => {
+    const triggerSilentVerifyIfPending = () => {
+      const current =
+        pendingOrderRef.current ?? loadPendingOrderFromSession(isUpgrade);
+      if (!current) return;
+      if (!pendingOrderRef.current) {
+        setPendingOrder(current);
+      }
+      const now = Date.now();
+      if (now - lastSilentVerifyRef.current < 2500) return;
+      lastSilentVerifyRef.current = now;
+      void verifyOrderStatus(current.orderId, current.claimToken, {
+        silentIfPending: true,
+      });
+    };
+
+    const resetSubmitting = () => setSubmitting(false);
+    const handlePageShow = (event: PageTransitionEvent) => {
+      setSubmitting(false);
+      if (event.persisted) {
+        triggerSilentVerifyIfPending();
+      }
+    };
+    const handleVisibilityChange = () => {
+      if (document.visibilityState === "visible") {
+        setSubmitting(false);
+        triggerSilentVerifyIfPending();
+      }
+    };
+
+    window.addEventListener("pageshow", handlePageShow);
+    window.addEventListener("pagehide", resetSubmitting);
+    document.addEventListener("visibilitychange", handleVisibilityChange);
+    return () => {
+      window.removeEventListener("pageshow", handlePageShow);
+      window.removeEventListener("pagehide", resetSubmitting);
+      document.removeEventListener("visibilitychange", handleVisibilityChange);
+    };
+  }, [isUpgrade, verifyOrderStatus]);
+
+  // Safety timeout: cegah tombol stuck loading bila redirect eksternal dibatalkan/tertahan
+  useEffect(() => {
+    if (!submitting) return;
+    const timer = window.setTimeout(() => setSubmitting(false), 12000);
+    return () => window.clearTimeout(timer);
+  }, [submitting]);
 
   useEffect(() => {
     if (initialReferralCode && !isUpgrade) {
@@ -365,7 +523,15 @@ export function CheckoutClient({
         }
       }
 
-      setPendingOrder({ orderId, redirectUrl, claimToken: claimToken ?? null });
+      const nextPending: PendingOrderState = {
+        orderId,
+        redirectUrl,
+        claimToken: claimToken ?? null,
+        amount: finalAmount,
+        plan: selectedPlan,
+      };
+      savePendingOrderToSession(nextPending, isUpgrade);
+      setPendingOrder(nextPending);
 
       if (redirectUrl) {
         window.location.href = redirectUrl;
@@ -812,39 +978,47 @@ export function CheckoutClient({
                   </div>
                 )}
 
-                <Button
-                  size="lg"
-                  className="w-full"
-                  onClick={handleCheckout}
-                  disabled={submitting || verifying}
-                >
-                  {submitting ? (
-                    <>
-                      <Loader2 className="h-4 w-4 animate-spin" />
-                      Menyiapkan Pembayaran...
-                    </>
-                  ) : (
-                    <>
-                      {isUpgrade ? "Upgrade Sekarang" : "Bayar Sekarang"} &bull;{" "}
-                      {formatIDR(finalAmount)}
-                    </>
-                  )}
-                </Button>
+                {pendingOrder ? (
+                  <div className="rounded-2xl border border-[#fdab3d]/50 bg-amber-50/70 p-4 space-y-3">
+                    <div className="flex items-start justify-between gap-2">
+                      <div className="space-y-0.5 min-w-0">
+                        <span className="inline-flex items-center gap-1.5 rounded-full bg-[#fdab3d]/20 px-2.5 py-0.5 text-[11px] font-semibold text-amber-900">
+                          <Clock className="h-3 w-3" />
+                          Menunggu Pembayaran
+                        </span>
+                        <p className="text-xs text-[#535768] pt-1">
+                          Order ID:{" "}
+                          <span className="font-mono font-semibold text-[#323338]">
+                            {pendingOrder.orderId}
+                          </span>
+                        </p>
+                        {pendingOrder.amount && (
+                          <p className="text-xs font-semibold text-[#323338] tabular-nums">
+                            Total tagihan: {formatIDR(pendingOrder.amount)}
+                          </p>
+                        )}
+                      </div>
+                    </div>
 
-                {pendingOrder && (
-                  <div className="rounded-xl border border-sage/20 bg-cream-50 p-3.5 space-y-2.5">
-                    <p className="text-xs text-sage-800">
-                      Order aktif:{" "}
-                      <span className="font-mono font-semibold">
-                        {pendingOrder.orderId}
-                      </span>
+                    <p className="text-[11.5px] leading-relaxed text-[#535768]">
+                      Transaksi Anda masih aktif dan menunggu pembayaran. Lanjutkan
+                      pembayaran di Fintar atau periksa status jika Anda sudah transfer.
                     </p>
+
                     <div className="flex flex-col gap-2">
+                      {pendingOrder.redirectUrl && (
+                        <Button asChild size="lg" className="w-full">
+                          <a href={pendingOrder.redirectUrl}>
+                            Lanjutkan Pembayaran di Fintar
+                            <ExternalLink className="h-4 w-4" />
+                          </a>
+                        </Button>
+                      )}
                       <Button
                         type="button"
-                        variant="sage"
+                        variant="outline"
                         size="sm"
-                        className="w-full"
+                        className="w-full bg-white"
                         onClick={() =>
                           verifyOrderStatus(
                             pendingOrder.orderId,
@@ -865,25 +1039,39 @@ export function CheckoutClient({
                           </>
                         )}
                       </Button>
-                      {pendingOrder.redirectUrl && (
-                        <Button
-                          asChild
-                          variant="outline"
-                          size="sm"
-                          className="w-full"
-                        >
-                          <a
-                            href={pendingOrder.redirectUrl}
-                            target="_blank"
-                            rel="noreferrer"
-                          >
-                            Buka Halaman Pembayaran Fintar
-                            <ExternalLink className="h-3.5 w-3.5" />
-                          </a>
-                        </Button>
-                      )}
+                      <button
+                        type="button"
+                        onClick={() => {
+                          clearPendingOrderFromSession();
+                          setPendingOrder(null);
+                          setErrorMsg(null);
+                        }}
+                        className="inline-flex items-center justify-center gap-1.5 pt-1 text-[11.5px] font-medium text-[#535768] hover:text-[#323338] transition-colors"
+                      >
+                        <RotateCcw className="h-3 w-3" />
+                        Ganti Paket atau Buat Transaksi Baru
+                      </button>
                     </div>
                   </div>
+                ) : (
+                  <Button
+                    size="lg"
+                    className="w-full"
+                    onClick={handleCheckout}
+                    disabled={submitting || verifying}
+                  >
+                    {submitting ? (
+                      <>
+                        <Loader2 className="h-4 w-4 animate-spin" />
+                        Menyiapkan Pembayaran...
+                      </>
+                    ) : (
+                      <>
+                        {isUpgrade ? "Upgrade Sekarang" : "Bayar Sekarang"} &bull;{" "}
+                        {formatIDR(finalAmount)}
+                      </>
+                    )}
+                  </Button>
                 )}
 
                 <div className="flex items-center justify-center gap-1.5 text-[11px] text-sage-600 pt-1">
