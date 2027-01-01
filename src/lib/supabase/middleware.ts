@@ -9,6 +9,11 @@ const PROTECTED_PAID_PREFIXES = [
   "/vendors",
   "/angpao",
   "/undangan",
+  "/tabungan",
+  "/rundown",
+  "/dokumen-kua",
+  "/seserahan",
+  "/checklist",
   "/panduan",
   "/settings",
 ];

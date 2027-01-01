@@ -18,6 +18,7 @@ export default function DemoLayout({
       demoMode={true}
       userName="Dimas & Nadya"
       workspaceId={DEMO_WORKSPACE_ID}
+      workspacePlan="COMPLETE_PASS"
     >
       {children}
     </AppShell>

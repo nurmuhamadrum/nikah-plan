@@ -104,6 +104,46 @@ export function useWorkspaceRealtime(workspaceId: string | null | undefined) {
         },
         invalidate
       )
+      .on(
+        "postgres_changes",
+        {
+          event: "*",
+          schema: "public",
+          table: "wedding_rundowns",
+          filter: `workspace_id=eq.${workspaceId}`,
+        },
+        invalidate
+      )
+      .on(
+        "postgres_changes",
+        {
+          event: "*",
+          schema: "public",
+          table: "kua_documents",
+          filter: `workspace_id=eq.${workspaceId}`,
+        },
+        invalidate
+      )
+      .on(
+        "postgres_changes",
+        {
+          event: "*",
+          schema: "public",
+          table: "seserahan_items",
+          filter: `workspace_id=eq.${workspaceId}`,
+        },
+        invalidate
+      )
+      .on(
+        "postgres_changes",
+        {
+          event: "*",
+          schema: "public",
+          table: "wedding_tasks",
+          filter: `workspace_id=eq.${workspaceId}`,
+        },
+        invalidate
+      )
       .subscribe();
 
     return () => {

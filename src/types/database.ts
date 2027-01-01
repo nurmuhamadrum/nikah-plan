@@ -172,6 +172,92 @@ export type SavingsEntry = {
   created_at: string;
 };
 
+export type RundownPhase = "PERSIAPAN" | "AKAD" | "RESEPSI" | "LAINNYA";
+export type RundownStatus = "PLANNED" | "CONFIRMED" | "DONE";
+
+export type WeddingRundown = {
+  id: string;
+  workspace_id: string;
+  event_phase: RundownPhase;
+  start_time: string;
+  end_time: string | null;
+  title: string;
+  pic: string | null;
+  location: string | null;
+  notes: string | null;
+  status: RundownStatus;
+  sort_order: number;
+  created_at: string;
+  updated_at: string;
+};
+
+export type KuaOwnerSide = "GROOM" | "BRIDE" | "JOINT";
+export type KuaDocStatus = "TODO" | "IN_PROGRESS" | "READY" | "SUBMITTED";
+
+export type KuaDocument = {
+  id: string;
+  workspace_id: string;
+  owner_side: KuaOwnerSide;
+  doc_code: string | null;
+  title: string;
+  institution: string | null;
+  status: KuaDocStatus;
+  due_date: string | null;
+  notes: string | null;
+  sort_order: number;
+  created_at: string;
+  updated_at: string;
+};
+
+export type SeserahanItemType =
+  | "MAHAR"
+  | "SESERAHAN"
+  | "ANGSUL_ANGSUL"
+  | "HADIAH_KELUARGA";
+export type SeserahanStatus = "PLANNED" | "BOUGHT" | "WRAPPED" | "DELIVERED";
+
+export type SeserahanItem = {
+  id: string;
+  workspace_id: string;
+  item_type: SeserahanItemType;
+  category: string;
+  title: string;
+  estimated_price: number;
+  actual_price: number;
+  status: SeserahanStatus;
+  box_label: string | null;
+  notes: string | null;
+  sort_order: number;
+  created_at: string;
+  updated_at: string;
+};
+
+export type WeddingTaskPhase =
+  | "H_MINUS_12"
+  | "H_MINUS_9"
+  | "H_MINUS_6"
+  | "H_MINUS_3"
+  | "H_MINUS_1"
+  | "H_DAY"
+  | "POST_WEDDING";
+export type WeddingTaskAssignee = "GROOM" | "BRIDE" | "BOTH" | "FAMILY" | "WO";
+export type WeddingTaskPriority = "HIGH" | "MEDIUM" | "LOW";
+
+export type WeddingTask = {
+  id: string;
+  workspace_id: string;
+  phase: WeddingTaskPhase;
+  title: string;
+  assignee: WeddingTaskAssignee;
+  priority: WeddingTaskPriority;
+  is_done: boolean;
+  due_date: string | null;
+  notes: string | null;
+  sort_order: number;
+  created_at: string;
+  updated_at: string;
+};
+
 export type WorkspaceActivity = {
   id: string;
   workspace_id: string;
@@ -530,6 +616,34 @@ export type Database = {
         Insert: Partial<SavingsEntry> &
           Pick<SavingsEntry, "workspace_id" | "entry_month" | "amount">;
         Update: Partial<SavingsEntry>;
+        Relationships: [];
+      };
+      wedding_rundowns: {
+        Row: WeddingRundown;
+        Insert: Partial<WeddingRundown> &
+          Pick<WeddingRundown, "workspace_id" | "title">;
+        Update: Partial<WeddingRundown>;
+        Relationships: [];
+      };
+      kua_documents: {
+        Row: KuaDocument;
+        Insert: Partial<KuaDocument> &
+          Pick<KuaDocument, "workspace_id" | "title">;
+        Update: Partial<KuaDocument>;
+        Relationships: [];
+      };
+      seserahan_items: {
+        Row: SeserahanItem;
+        Insert: Partial<SeserahanItem> &
+          Pick<SeserahanItem, "workspace_id" | "title">;
+        Update: Partial<SeserahanItem>;
+        Relationships: [];
+      };
+      wedding_tasks: {
+        Row: WeddingTask;
+        Insert: Partial<WeddingTask> &
+          Pick<WeddingTask, "workspace_id" | "title">;
+        Update: Partial<WeddingTask>;
         Relationships: [];
       };
       workspace_activities: {

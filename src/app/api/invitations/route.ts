@@ -2,6 +2,7 @@ import { NextResponse } from "next/server";
 import { z } from "zod";
 import { createClient } from "@/lib/supabase/server";
 import { slugifyInvitation } from "@/lib/invitation-themes";
+import { findRemovedInvitationPaths } from "@/lib/invitation-storage";
 
 const loveStorySchema = z.object({
   year: z.string().trim().max(24),
@@ -159,6 +160,13 @@ export async function PUT(request: Request) {
       );
     }
 
+    // Ambil URL foto lama sebelum upsert untuk pembersihan otomatis di Supabase Storage
+    const { data: previousInvitation } = await supabase
+      .from("wedding_invitations")
+      .select("cover_photo_url, gallery_urls")
+      .eq("workspace_id", workspaceId)
+      .maybeSingle();
+
     const payload = {
       workspace_id: workspaceId,
       slug: normalizedSlug,
@@ -228,6 +236,30 @@ export async function PUT(request: Request) {
           ? "Layanan undangan digital sedang dalam pemeliharaan singkat. Silakan coba lagi beberapa saat."
           : upsertErr.message;
       return NextResponse.json({ error: hint }, { status: 500 });
+    }
+
+    // Hapus otomatis file foto lama di bucket `invitations` yang tak lagi direferensikan
+    if (previousInvitation) {
+      const prevGallery = Array.isArray(previousInvitation.gallery_urls)
+        ? (previousInvitation.gallery_urls as string[])
+        : [];
+      const stalePaths = findRemovedInvitationPaths(
+        [previousInvitation.cover_photo_url, ...prevGallery],
+        [payload.cover_photo_url, ...payload.gallery_urls],
+        workspaceId
+      );
+
+      if (stalePaths.length > 0) {
+        const { error: rmErr } = await supabase.storage
+          .from("invitations")
+          .remove(stalePaths);
+        if (rmErr) {
+          console.warn(
+            "[API /api/invitations] Gagal menghapus file foto lama dari storage:",
+            rmErr.message
+          );
+        }
+      }
     }
 
     return NextResponse.json({ invitation: saved });

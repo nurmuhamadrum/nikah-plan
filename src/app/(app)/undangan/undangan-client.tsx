@@ -61,6 +61,7 @@ import {
   formatFileSize,
   IMAGE_COMPRESSION_PRESETS,
 } from "@/lib/image-compression";
+import { extractInvitationStoragePath } from "@/lib/invitation-storage";
 import {
   DEFAULT_CLOSING_MESSAGE,
   DEFAULT_OPENING_QUOTE,
@@ -279,6 +280,24 @@ export function UndanganClient({
   const [galleryUploadStatus, setGalleryUploadStatus] = useState<string | null>(
     null
   );
+  // Lacak URL foto baru yang diunggah pada sesi ini tapi belum disimpan ke DB
+  // agar bisa langsung dihapus dari Storage bila diganti/dihapus sebelum klik Simpan.
+  const unsavedUploadedUrlsRef = useRef<Set<string>>(new Set());
+
+  const cleanupUnsavedStorageUrl = (url: string | null | undefined) => {
+    if (!url || demoMode) return;
+    if (!unsavedUploadedUrlsRef.current.has(url)) return;
+    unsavedUploadedUrlsRef.current.delete(url);
+    const path = extractInvitationStoragePath(url, workspace.id);
+    if (!path) return;
+    const supabase = createClient();
+    void supabase.storage
+      .from("invitations")
+      .remove([path])
+      .catch(() => {
+        // Best-effort cleanup
+      });
+  };
   const uploadingCover = coverUploadStatus !== null;
   const uploadingGallery = galleryUploadStatus !== null;
   const [toast, setToast] = useState<{
@@ -638,6 +657,8 @@ export function UndanganClient({
       } else {
         setSavedInvitation(data.invitation as WeddingInvitation);
         setIsPublished(nextPublish);
+        // File lama yang tercatat di DB sudah dibersihkan oleh server route
+        unsavedUploadedUrlsRef.current.clear();
         setSlug(data.invitation.slug);
         const msg = nextPublish
           ? `Undangan berhasil disimpan & dipublikasikan di /u/${data.invitation.slug}!`
@@ -743,6 +764,7 @@ export function UndanganClient({
           .from("invitations")
           .getPublicUrl(storagePath);
 
+        unsavedUploadedUrlsRef.current.add(pub.publicUrl);
         uploadedUrls.push(pub.publicUrl);
       }
 
@@ -759,12 +781,19 @@ export function UndanganClient({
           : ` (${formatFileSize(totalCompressed)})`;
 
       if (kind === "cover" && uploadedUrls[0]) {
+        // Jika sebelumnya sudah upload cover baru di sesi ini tanpa klik Simpan, hapus orphan-nya
+        cleanupUnsavedStorageUrl(coverPhotoUrl);
         setCoverPhotoUrl(uploadedUrls[0]);
         const msg = `Foto cover berhasil diunggah${compressionSummary}! Klik Simpan untuk menerapkan.`;
         setToast({ type: "success", text: msg });
         globalToast.success("Foto cover diunggah", msg);
       } else if (uploadedUrls.length > 0) {
-        setGalleryUrls((prev) => [...prev, ...uploadedUrls].slice(0, 6));
+        setGalleryUrls((prev) => {
+          const merged = [...prev, ...uploadedUrls];
+          const overflow = merged.slice(6);
+          overflow.forEach((u) => cleanupUnsavedStorageUrl(u));
+          return merged.slice(0, 6);
+        });
         const msg = `${uploadedUrls.length} foto galeri ditambahkan${compressionSummary}! Klik Simpan untuk menerapkan.`;
         setToast({ type: "success", text: msg });
         globalToast.success("Foto galeri diunggah", msg);
@@ -1599,7 +1628,10 @@ export function UndanganClient({
                         type="button"
                         size="sm"
                         variant="ghost"
-                        onClick={() => setCoverPhotoUrl("")}
+                        onClick={() => {
+                          cleanupUnsavedStorageUrl(coverPhotoUrl);
+                          setCoverPhotoUrl("");
+                        }}
                         className="text-xs text-red-600"
                       >
                         Hapus Cover
@@ -2053,11 +2085,12 @@ export function UndanganClient({
                       />
                       <button
                         type="button"
-                        onClick={() =>
+                        onClick={() => {
+                          cleanupUnsavedStorageUrl(url);
                           setGalleryUrls((prev) =>
                             prev.filter((_, i) => i !== idx)
-                          )
-                        }
+                          );
+                        }}
                         aria-label="Hapus foto"
                         className="absolute right-2 top-2 rounded-full bg-black/60 p-1.5 text-white opacity-90 hover:bg-red-600 transition-colors"
                       >

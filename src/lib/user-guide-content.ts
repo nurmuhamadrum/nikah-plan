@@ -12,6 +12,11 @@ export type UserGuideIconKey =
   | "angpao"
   | "honeymoon"
   | "undangan"
+  | "tabungan"
+  | "rundown"
+  | "kua"
+  | "seserahan"
+  | "checklist"
   | "panduan"
   | "offline"
   | "shield";
@@ -390,7 +395,7 @@ export const USER_GUIDE_SECTIONS: UserGuideSection[] = [
       {
         title: "Isi Acara, Kisah Cinta, Foto & Amplop Digital",
         detail:
-          "Lengkapi jadwal Akad & Resepsi (beserta link Google Maps), unggah Foto Cover & hingga 6 foto Galeri sekaligus (multi-upload dengan kompresi otomatis ≤ 300–450 KB), tambahkan timeline Kisah Cinta, serta rekening/e-wallet Amplop Digital (salin 1-klik bagi tamu).",
+          "Lengkapi jadwal Akad & Resepsi (beserta link Google Maps), unggah Foto Cover & hingga 6 foto Galeri sekaligus (multi-upload dengan kompresi tajam otomatis ≤ 180–260 KB WebP dan pembersihan otomatis file lama), tambahkan timeline Kisah Cinta, serta rekening/e-wallet Amplop Digital (salin 1-klik bagi tamu).",
       },
       {
         title: "Publikasikan, Kirim Link WA Personal & Pantau RSVP",
@@ -428,8 +433,252 @@ export const USER_GUIDE_SECTIONS: UserGuideSection[] = [
     ],
   },
   {
-    id: "panduan-strategi",
+    id: "tabungan-bersama",
     number: "07",
+    title: "Tabungan Bersama & Proyeksi Cashflow Hari-H",
+    subtitle: "Target menabung bulanan Pria, Wanita & Bersama + perbandingan otomatis terhadap jadwal DP vendor",
+    category: "COMPLETE_PASS",
+    planBadge: "Eksklusif Complete Pass",
+    iconKey: "tabungan",
+    routeHref: "/tabungan",
+    routeLabel: "Buka Tabungan Bersama",
+    overview:
+      "Menu Tabungan Bersama (/tabungan) membantu Anda dan pasangan memantau setoran dana nikah secara transparan sekaligus melihat apakah proyeksi tabungan 4 bulan ke depan cukup untuk menutup jadwal DP dan pelunasan vendor.",
+    steps: [
+      {
+        title: "Atur Target Tabungan Bulanan Berdua",
+        detail:
+          "Masukkan nominal target menabung bulanan untuk Pihak Pria dan Pihak Wanita. Total target bulanan otomatis dipakai untuk memproyeksikan saldo di bulan-bulan mendatang.",
+      },
+      {
+        title: "Catat Setoran Rutin per Kontributor",
+        detail:
+          "Pilih sumber setoran (Tabungan Bersama, Pihak Pria, atau Pihak Wanita), isi nominal dengan format ribuan otomatis, pilih bulan setoran, dan tambahkan catatan singkat.",
+      },
+      {
+        title: "Filter Porsi & Pantau Proyeksi Cashflow",
+        detail:
+          "Gunakan filter chip untuk melihat total kontribusi masing-masing pihak dan cek kartu Proyeksi Cashflow agar Anda segera tahu jika ada bulan dengan jadwal DP yang lebih besar dari saldo tabungan.",
+      },
+    ],
+    highlights: [
+      "Terhubung otomatis dengan sisa tagihan vendor belum lunas sehingga progres kesiapan dana selalu akurat.",
+      "Bekerja penuh secara offline-first dan langsung tersinkronisasi real-time di perangkat pasangan.",
+      "Akses cepat juga tersedia langsung dari ringkasan Dashboard maupun tombol Menu kanan bawah di HP.",
+    ],
+    proTip:
+      "Tetapkan tanggal gajian sebagai jadwal rutin setor bersama lalu catat langsung di /tabungan agar kalian bisa merayakan setiap kenaikan progres persen menuju 100%.",
+    keywords: [
+      "tabungan",
+      "tabungan bersama",
+      "menabung",
+      "setoran",
+      "cashflow",
+      "proyeksi",
+      "kontribusi",
+      "complete pass",
+    ],
+  },
+  {
+    id: "rundown-acara",
+    number: "08",
+    title: "Rundown Acara & Salin Format WhatsApp",
+    subtitle: "Susun jadwal Persiapan, Akad & Resepsi menit demi menit lengkap dengan PIC dan lokasi",
+    category: "COMPLETE_PASS",
+    planBadge: "Eksklusif Complete Pass",
+    iconKey: "rundown",
+    routeHref: "/rundown",
+    routeLabel: "Buka Rundown Acara",
+    overview:
+      "Menu Rundown Acara (/rundown) menyatukan susunan jadwal hari-H untuk pengantin, keluarga, MC, penghulu, dan Wedding Organizer dalam satu tampilan timeline yang bisa langsung dibagikan ke WhatsApp.",
+    steps: [
+      {
+        title: "Muat Template Rundown Akad & Resepsi (1 Klik)",
+        detail:
+          "Belum punya draf jadwal? Klik 'Muat Template Akad & Resepsi' untuk langsung mengisi 9 sesi standar pernikahan Indonesia dari makeup pukul 04:30 hingga penutupan resepsi.",
+      },
+      {
+        title: "Sesuaikan Jam, PIC Vendor & Lokasi Sesi",
+        detail:
+          "Klik Tambah Sesi atau Edit untuk memilih Fase Acara, Jam Mulai/Selesai menggunakan TimePicker WIB, nama PIC (MUA, WO, MC, Keluarga), lokasi ruangan, dan catatan teknis.",
+      },
+      {
+        title: "Tandai Status Kesiapan & Salin ke WhatsApp",
+        detail:
+          "Klik badge status pada tiap kartu untuk memindahkannya dari Terjadwal → Terkonfirmasi → Selesai. Saat Technical Meeting, klik tombol 'Salin WA' untuk menyalin seluruh rundown dalam format rapi siap tempel ke grup WhatsApp.",
+      },
+    ],
+    highlights: [
+      "Otomatis diurutkan berdasarkan jam mulai dan dapat difilter per sesi (Persiapan, Akad, Resepsi, Lainnya).",
+      "Dilengkapi TimePicker kustom WIB yang rapi di layar HP maupun desktop.",
+      "Format ekspor teks WhatsApp otomatis merapikan judul pasangan, tanggal nikah, jam, PIC, dan lokasi.",
+    ],
+    proTip:
+      "Salin rundown ke grup WhatsApp panitia keluarga 3 hari sebelum Technical Meeting agar MC, fotografer, dan orang tua bisa memberi masukan waktu lebih awal.",
+    keywords: [
+      "rundown",
+      "roundown",
+      "jadwal",
+      "acara",
+      "akad",
+      "resepsi",
+      "pic",
+      "wo",
+      "mc",
+      "whatsapp",
+    ],
+  },
+  {
+    id: "dokumen-kua-legal",
+    number: "09",
+    title: "Checklist Dokumen KUA & Legal (N1–N4 & SIMKAH)",
+    subtitle: "Pantau seluruh syarat administrasi nikah Pria, Wanita & Bersama agar tidak terlewat batas H-10 kerja",
+    category: "COMPLETE_PASS",
+    planBadge: "Eksklusif Complete Pass",
+    iconKey: "kua",
+    routeHref: "/dokumen-kua",
+    routeLabel: "Buka Dokumen KUA & Legal",
+    overview:
+      "Mengurus berkas pernikahan melibatkan banyak instansi berbeda (RT/RW, Kelurahan, Puskesmas, hingga KUA). Menu Dokumen KUA & Legal (/dokumen-kua) memisahkan tugas berkas Pria, Wanita, dan Bersama secara jelas.",
+    steps: [
+      {
+        title: "Muat Template Resmi Persyaratan KUA (1 Klik)",
+        detail:
+          "Klik 'Muat Template KUA Indonesia' untuk langsung menambahkan 11 berkas standar: Pengantar RT/RW, N1–N4 Kelurahan, fotokopi KTP/KK/Akta, Surat Numpang Nikah, Imunisasi TT, Pas Foto latar biru, KTP Wali/Saksi, hingga daftar SIMKAH.",
+      },
+      {
+        title: "Filter per Pihak & Pasang Target Tanggal",
+        detail:
+          "Gunakan filter Pihak Pria, Pihak Wanita, atau Bersama agar masing-masing fokus pada berkas domisilinya. Tambahkan target tanggal selesai menggunakan DatePicker kustom.",
+      },
+      {
+        title: "Update Status 4 Tahap Sekali Klik",
+        detail:
+          "Klik badge status pada setiap dokumen untuk mengubah progresnya secara instan: Belum Diurus → Sedang Diproses → Berkas Siap → Diserahkan ke KUA.",
+      },
+    ],
+    highlights: [
+      "Progress bar utama menampilkan persentase berkas siap dan jumlah berkas yang sudah diserahkan ke KUA.",
+      "Bisa menambah dokumen tambahan khusus seperti Surat Izin Komandan (TNI/Polri), Dispensasi, atau berkas Catatan Sipil.",
+      "Sinkronisasi real-time sehingga pasangan langsung tahu jika berkas N1–N4 pihak satunya sudah selesai di kelurahan.",
+    ],
+    proTip:
+      "Mulai urus surat pengantar RT/RW dan formulir N1–N4 minimal H-2 bulan agar berkas fisik sudah bisa diserahkan ke KUA sebelum batas wajib H-10 hari kerja.",
+    keywords: [
+      "kua",
+      "dokumen",
+      "legal",
+      "n1",
+      "n2",
+      "n4",
+      "simkah",
+      "imunisasi tt",
+      "numpang nikah",
+      "kelurahan",
+      "catatan sipil",
+    ],
+  },
+  {
+    id: "seserahan-hadiah",
+    number: "10",
+    title: "Daftar Seserahan, Mahar & Hadiah Keluarga",
+    subtitle: "Kelola isi kotak seserahan, nomor box hias, dan bandingkan estimasi vs realisasi belanja",
+    category: "COMPLETE_PASS",
+    planBadge: "Eksklusif Complete Pass",
+    iconKey: "seserahan",
+    routeHref: "/seserahan",
+    routeLabel: "Buka Seserahan & Hadiah",
+    overview:
+      "Biaya seserahan, mahar, angsul-angsul, dan kain seragam keluarga sering kali menjadi pengeluaran tak terduga. Menu Seserahan & Hadiah (/seserahan) membantu mencatat setiap barang per kotak/box sekaligus mengontrol realisasi belanjanya.",
+    steps: [
+      {
+        title: "Muat Template Seserahan & Mahar Populer",
+        detail:
+          "Klik 'Muat Template Seserahan' untuk mengisi daftar populer: Frame Mahar, Alat Sholat, Skincare & Makeup, Bodycare, Busana, Tas & Sepatu, Kue Tradisional, Angsul-Angsul, hingga Kain Seragam Keluarga.",
+      },
+      {
+        title: "Tandai Nomor Box & Catat Estimasi vs Realisasi",
+        detail:
+          "Isi label kotak (misal Box 1, Box 2, Frame Mahar), masukkan estimasi harga di awal, lalu perbarui kolom Realisasi Belanja begitu barang dibeli agar selisih biaya langsung terpantau.",
+      },
+      {
+        title: "Lacak Status Belanja hingga Hias Box",
+        detail:
+          "Klik badge status pada item untuk menandai tahapannya: Rencana → Sudah Dibeli → Sudah Dihias/Box → Diserahkan saat akad.",
+      },
+    ],
+    highlights: [
+      "Kartu KPI ringkas menampilkan Total Estimasi, Total Realisasi Belanja, dan jumlah item yang sudah dibeli serta dihias.",
+      "Filter kategori cepat untuk Mahar, Seserahan, Angsul-Angsul (balasan wanita ke pria), dan Hadiah Keluarga.",
+      "Memudahkan pengecekan jumlah box saat diserahkan ke vendor jasa hias seserahan maupun saat serah terima akad.",
+    ],
+    proTip:
+      "Cicil pembelian barang tahan lama (alat sholat, tas, sepatu, kain) sejak H-5 bulan saat ada promo, dan pesan kue tradisional/buah di H-1 agar tetap segar.",
+    keywords: [
+      "seserahan",
+      "mahar",
+      "hantaran",
+      "angsul",
+      "hadiah",
+      "box",
+      "kotak",
+      "seragam",
+      "keluarga",
+    ],
+  },
+  {
+    id: "checklist-timeline",
+    number: "11",
+    title: "Master Checklist & Timeline Persiapan (H-12 s/d Hari-H)",
+    subtitle: "Peta jalan persiapan pernikahan bertahap dengan hitung mundur otomatis, PIC & prioritas tugas",
+    category: "COMPLETE_PASS",
+    planBadge: "Eksklusif Complete Pass",
+    iconKey: "checklist",
+    routeHref: "/checklist",
+    routeLabel: "Buka Checklist & Timeline",
+    overview:
+      "Agar tidak bingung harus mulai dari mana atau khawatir ada detail yang terlewat, menu Checklist & Timeline (/checklist) mengelompokkan seluruh pekerjaan persiapan dari H-12 Bulan hingga Pasca Nikah.",
+    steps: [
+      {
+        title: "Muat Master Timeline Pernikahan Indonesia (1 Klik)",
+        detail:
+          "Klik 'Muat Master Timeline' untuk langsung membuat 20 tugas krusial yang terbagi rapi ke 7 fase waktu: H-12 Bulan, H-9 Bulan, H-6 Bulan, H-3 Bulan, H-1 Bulan, Hari-H, dan Pasca Nikah.",
+      },
+      {
+        title: "Bagi Penanggung Jawab (PIC) & Prioritas",
+        detail:
+          "Saat menambah atau mengedit tugas, tentukan PIC (Berdua, Pria, Wanita, Keluarga, atau WO/Vendor), tingkat prioritas (Tinggi/Sedang/Santai), serta target tanggal selesai.",
+      },
+      {
+        title: "Centang Instan & Pantau Hitung Mundur",
+        detail:
+          "Ketuk kotak centang di kiri setiap tugas untuk menandainya selesai secara instan (offline-first). Filter berdasarkan status Belum Selesai atau per PIC agar tiap orang tahu tugas masing-masing.",
+      },
+    ],
+    highlights: [
+      "Badge hitung mundur (H-XX Hari Menuju Akad) terhubung langsung dengan tanggal pernikahan workspace Anda.",
+      "Progress bar menyeluruh serta penghitung selesai/total di setiap fase timeline.",
+      "Dapat diakses dari sidebar desktop maupun tombol Menu kanan bawah pada tampilan mobile.",
+    ],
+    proTip:
+      "Jadwalkan sesi evaluasi 15 menit setiap akhir pekan bersama pasangan sambil membuka filter 'Belum Selesai' di /checklist agar persiapan terasa ringan tanpa stres mendekati hari-H.",
+    keywords: [
+      "checklist",
+      "timeline",
+      "tugas",
+      "todo",
+      "persiapan",
+      "h-12",
+      "h-6",
+      "h-3",
+      "h-1",
+      "countdown",
+      "pic",
+    ],
+  },
+  {
+    id: "panduan-strategi",
+    number: "12",
     title: "Pusat Panduan Strategi & Skenario Budget",
     subtitle: "Framework WIFE, skenario siap pakai 30/50/80 Jt, script negosiasi & 10 kesalahan fatal",
     category: "KEUANGAN",
@@ -485,7 +734,7 @@ export const USER_GUIDE_SECTIONS: UserGuideSection[] = [
   },
   {
     id: "offline-pwa-ekspor",
-    number: "08",
+    number: "13",
     title: "Mode Offline PWA, Notifikasi H-3 & Ekspor PDF/Excel",
     subtitle: "Tetap lancar tanpa internet, pengingat jatuh tempo otomatis & unduh laporan 4 sheet",
     category: "TEKNIS",
@@ -546,7 +795,7 @@ export const USER_GUIDE_SECTIONS: UserGuideSection[] = [
   },
   {
     id: "keamanan-kenyamanan",
-    number: "09",
+    number: "14",
     title: "Keamanan Transaksi & Kenyamanan Input Nominal",
     subtitle: "Popup konfirmasi di semua aksi, alert sukses/gagal real-time & format ribuan otomatis",
     category: "TEKNIS",
@@ -574,7 +823,7 @@ export const USER_GUIDE_SECTIONS: UserGuideSection[] = [
       },
     ],
     highlights: [
-      "Kompresi gambar otomatis (≤ 300–450 KB) menjaga kuota internet hemat & halaman undangan cepat dibuka tamu.",
+      "Kompresi gambar tajam otomatis (≤ 180–260 KB WebP) + hapus otomatis foto lama menjaga kuota storage hemat & halaman undangan cepat dibuka tamu.",
       "Keamanan data dilindungi Row Level Security (RLS) Supabase sehingga hanya Anda dan pasangan yang dapat mengakses data workspace.",
       "Halaman undangan publik (/u/[slug]) hanya menampilkan data yang Anda publikasikan; data anggaran & vendor tetap 100% privat.",
     ],
@@ -630,7 +879,7 @@ export const USER_GUIDE_FAQS: UserGuideFaq[] = [
     id: "faq-foto-besar",
     question: "Foto prewedding atau struk saya berukuran besar (5–10 MB), apakah bisa diunggah?",
     answer:
-      "Bisa! NikahPlan memiliki mesin kompresi gambar otomatis di browser (maksimal file mentah 25 MB). Foto akan otomatis disesuaikan resolusinya dan dikompresi ke WebP/JPEG ringan (≤ 300–450 KB) sebelum diunggah agar hemat penyimpanan dan cepat dibuka di HP tamu.",
+      "Bisa! NikahPlan memiliki mesin kompresi gambar adaptif di browser (maksimal file mentah 25 MB). Foto otomatis disesuaikan resolusinya dan dikompresi ke WebP tajam (≤ 180–260 KB) tanpa membuat gambar pecah/blur, serta otomatis menghapus file foto lama dari storage bila Anda mengganti cover atau menghapus foto galeri.",
     keywords: ["foto", "gambar", "besar", "kompres", "upload", "struk", "galeri"],
   },
   {
@@ -664,5 +913,19 @@ export const USER_GUIDE_FAQS: UserGuideFaq[] = [
     answer:
       "Tidak. Menerapkan Skenario (30/50/80 Jt atau custom) hanya memperbarui target anggaran workspace dan menambah/memperbarui alokasi kategori. Seluruh item vendor, termin pembayaran, dan bukti bayar yang sudah Anda catat tetap aman.",
     keywords: ["skenario", "panduan", "hapus", "vendor", "aman", "reset"],
+  },
+  {
+    id: "faq-menu-mobile-complete-pass",
+    question: "Di mana letak menu Tabungan Bersama, Rundown, Dokumen KUA, Seserahan, dan Timeline di HP?",
+    answer:
+      "Pada perangkat mobile, ketuk tombol 'Menu' di pojok kanan bawah bilah navigasi untuk membuka panel akses cepat berisi 5 fitur Complete Couple Pass (Tabungan Bersama, Rundown Acara, Dokumen KUA & Legal, Seserahan & Hadiah, Checklist & Timeline) beserta Panduan dan Profil. Anda juga bisa mengaksesnya langsung dari kartu ringkasan di halaman Beranda.",
+    keywords: ["menu", "mobile", "hp", "tabungan", "rundown", "kua", "seserahan", "checklist", "timeline"],
+  },
+  {
+    id: "faq-template-complete-pass",
+    question: "Apakah saya harus mengisi Rundown, Dokumen KUA, Seserahan, dan Timeline dari nol?",
+    answer:
+      "Tidak perlu! Setiap modul dilengkapi tombol 'Muat Template' 1 klik yang berisi standar pernikahan Indonesia (jadwal Akad & Resepsi, syarat KUA N1–N4 & SIMKAH, daftar Mahar & Seserahan populer, hingga 20 tugas Master Timeline H-12 Bulan s/d Pasca Nikah) yang bisa langsung Anda ubah, tambah, atau hapus sesuai kebutuhan.",
+    keywords: ["template", "otomatis", "rundown", "kua", "seserahan", "timeline", "checklist"],
   },
 ];

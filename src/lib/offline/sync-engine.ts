@@ -127,6 +127,10 @@ function applyMutationToBundle(
     wedding_gifts: "gifts",
     honeymoon_checklists: "checklists",
     savings_entries: "savings",
+    wedding_rundowns: "rundowns",
+    kua_documents: "kuaDocuments",
+    seserahan_items: "seserahanItems",
+    wedding_tasks: "weddingTasks",
   };
 
   if (table === "workspaces") return bundle;
