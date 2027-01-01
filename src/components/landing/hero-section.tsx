@@ -365,29 +365,38 @@ export function HeroSection({
           transition={{ duration: 0.55, delay: 0.26, ease: EASE }}
           className="rounded-[24px] bg-[#f0f3ff] p-4 sm:p-7"
         >
-          {/* Elevated SaaS App Preview Image (inspired by clean dashboard showcase) */}
+          {/* Elevated SaaS App Preview Image (mobile view on <640px, desktop view on >=640px) */}
           <DemoLoadingLink
             href="/demo"
             data-track-btn="cta_hero_app_preview"
             data-track-section="hero"
-            loadingLabel="Membuka Demo..."
-            className="group relative block overflow-hidden rounded-[20px] sm:rounded-[24px] border border-[#dddfeb] bg-white shadow-elevated transition-shadow hover:shadow-lift"
+            loadingStyle="overlay"
+            loadingLabel="Membuka Demo Interaktif..."
+            className="group relative mx-auto block max-w-[360px] sm:max-w-none overflow-hidden rounded-[24px] border border-[#dddfeb] bg-white shadow-elevated transition-shadow hover:shadow-lift"
           >
-            {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img
-              src="/images/hero-app-preview.webp?v=2"
-              alt="Pratinjau aplikasi NikahPlan: dashboard anggaran pernikahan Dimas & Nadya, menu Complete Couple Pass (Tabungan Bersama, Rundown, KUA, Seserahan, Timeline), pembagian biaya keluarga, dan status termin"
-              width={1920}
-              height={1185}
-              loading="eager"
-              decoding="async"
-              className="block h-auto w-full object-cover object-top transition-transform duration-500 group-hover:scale-[1.01]"
-            />
+            <picture className="block w-full">
+              <source
+                media="(min-width: 640px)"
+                srcSet="/images/hero-app-preview.webp?v=2"
+                width={1920}
+                height={1185}
+              />
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img
+                src="/images/hero-app-preview-mobile.webp"
+                alt="Pratinjau aplikasi NikahPlan: dashboard anggaran pernikahan Dimas & Nadya, menu Complete Couple Pass (Tabungan Bersama, Rundown, KUA, Seserahan, Timeline), pembagian biaya keluarga, dan status termin"
+                width={780}
+                height={1400}
+                loading="eager"
+                decoding="async"
+                className="block h-auto w-full object-cover object-top transition-transform duration-500 group-hover:scale-[1.01]"
+              />
+            </picture>
             <div
               aria-hidden="true"
-              className="pointer-events-none absolute inset-x-0 bottom-0 h-16 sm:h-24 bg-gradient-to-t from-white via-white/65 to-transparent"
+              className="pointer-events-none absolute inset-x-0 bottom-0 h-20 sm:h-24 bg-gradient-to-t from-white/95 via-white/55 to-transparent"
             />
-            <span className="pointer-events-none absolute bottom-3.5 left-1/2 -translate-x-1/2 inline-flex items-center gap-1.5 rounded-full border border-[#dddfeb] bg-white/95 px-4 py-1.5 text-xs font-medium text-[#323338] shadow-soft backdrop-blur-sm transition-colors group-hover:border-[#6161ff] group-hover:text-[#6161ff] whitespace-nowrap">
+            <span className="pointer-events-none absolute bottom-16 sm:bottom-3.5 left-1/2 -translate-x-1/2 inline-flex items-center gap-1.5 rounded-full border border-[#dddfeb] bg-white/95 px-4 py-1.5 text-xs font-medium text-[#323338] shadow-soft backdrop-blur-sm transition-colors group-hover:border-[#6161ff] group-hover:text-[#6161ff] whitespace-nowrap">
               <Play className="h-3 w-3 fill-current text-[#6161ff]" />
               Klik untuk Coba Demo Interaktif
               <ArrowUpRight className="h-3.5 w-3.5" />

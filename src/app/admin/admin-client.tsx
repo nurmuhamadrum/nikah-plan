@@ -39,6 +39,7 @@ import type {
   SupportTopic,
 } from "@/types/database";
 import { formatIDR } from "@/lib/utils";
+import { APP_VERSION_LABEL } from "@/lib/app-version";
 import { NikahPlanLogo } from "@/components/brand/logo";
 import { SignOutButton } from "@/components/auth/sign-out-button";
 import { AdminAnalyticsTab } from "@/components/admin/admin-analytics-tab";
@@ -663,6 +664,9 @@ export function AdminClient({
               <span className="sm:hidden">Admin</span>
               <span className="hidden sm:inline">Admin CMS</span>
             </Badge>
+            <span className="hidden md:inline-flex rounded-full border border-[#dddfeb] bg-[#f0f3ff] px-2 py-0.5 font-mono text-[10.5px] font-medium text-[#535768]">
+              {APP_VERSION_LABEL}
+            </span>
           </div>
 
           <div className="flex shrink-0 items-center gap-1.5 sm:gap-2">

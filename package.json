@@ -1,6 +1,6 @@
 {
   "name": "nikahplan",
-  "version": "0.1.0",
+  "version": "1.0.2",
   "private": true,
   "scripts": {
     "dev": "next dev --turbopack",
@@ -8,7 +8,10 @@
     "start": "next start",
     "lint": "next lint",
     "typecheck": "tsc --noEmit",
-    "db:verify": "node scripts/verify-supabase.mjs"
+    "db:verify": "node scripts/verify-supabase.mjs",
+    "version:fix": "node scripts/bump-version.mjs patch",
+    "version:feat": "node scripts/bump-version.mjs minor",
+    "version:major": "node scripts/bump-version.mjs major"
   },
   "dependencies": {
     "@radix-ui/react-dialog": "^1.1.6",

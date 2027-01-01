@@ -27,6 +27,7 @@ import {
 import type { Profile } from "@/types/database";
 import type { WorkspaceBundle } from "@/lib/workspace-data";
 import { formatIDR } from "@/lib/utils";
+import { APP_VERSION_LABEL } from "@/lib/app-version";
 import { fetchWorkspaceBundleOfflineFirst } from "@/lib/offline/query-helpers";
 import {
   clearOfflineCache,
@@ -761,6 +762,10 @@ export function SettingsClient({
           )}
         </CardContent>
       </Card>
+
+      <p className="pt-1 text-center font-mono text-[11px] text-[#808080]">
+        NikahPlan {APP_VERSION_LABEL} &middot; Aplikasi PWA Offline-First
+      </p>
 
       <SupportFeedbackDialog
         open={supportOpen}

@@ -5,6 +5,7 @@ import {
   getDynamicSiteContents,
 } from "@/lib/dynamic-config";
 import { formatIDR, getAppUrl } from "@/lib/utils";
+import { APP_VERSION_LABEL } from "@/lib/app-version";
 import { NikahPlanLogo } from "@/components/brand/logo";
 import { HeroSection } from "@/components/landing/hero-section";
 import { LandingShowcase } from "@/components/landing/landing-showcase";
@@ -219,6 +220,9 @@ export default async function LandingPage() {
             <div className="space-y-2">
               <div className="flex flex-wrap items-center gap-2.5 text-xs text-[#535768]">
                 <NikahPlanLogo size="sm" />
+                <span className="rounded-full border border-[#dddfeb] bg-[#f0f3ff] px-2 py-0.5 font-mono text-[10.5px] font-medium text-[#535768]">
+                  {APP_VERSION_LABEL}
+                </span>
                 <span className="hidden md:inline text-[#dddfeb]">&middot;</span>
                 <span className="hidden md:inline">
                   &copy; {new Date().getFullYear()} NikahPlan

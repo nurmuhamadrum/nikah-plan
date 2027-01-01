@@ -1,5 +1,6 @@
 import { NextResponse } from "next/server";
 import { createAdminClient } from "@/lib/supabase/admin";
+import { APP_VERSION } from "@/lib/app-version";
 
 export const dynamic = "force-dynamic";
 
@@ -17,6 +18,7 @@ export async function GET() {
     return NextResponse.json({
       ok: true,
       service: "supabase",
+      version: APP_VERSION,
       timestamp: new Date().toISOString(),
     });
   } catch (err) {
