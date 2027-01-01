@@ -494,7 +494,7 @@ export function CheckoutClient({
             </h1>
             <p className="text-sm text-[#535768] leading-relaxed">
               {isUpgrade
-                ? "Cukup bayar selisih paket untuk langsung membuka Dompet Honeymoon multi-mata uang, Angpao Bridge, dan Undangan Pernikahan Online."
+                ? "Cukup bayar selisih paket untuk langsung membuka Undangan Online 12 Tema, Dompet Honeymoon, Tabungan Bersama, Rundown Acara, Dokumen KUA & Legal, Seserahan & Hadiah, serta Checklist & Timeline."
                 : "Sekali bayar untuk seumur hidup. Setelah pembayaran terverifikasi, workspace bersama langsung aktif dan Anda bisa mengundang pasangan gratis."}
             </p>
           </div>

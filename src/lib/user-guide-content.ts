@@ -105,7 +105,7 @@ export const USER_GUIDE_SECTIONS: UserGuideSection[] = [
       {
         title: "Masuk & Pilih Paket Couple Pass",
         detail:
-          "Daftar atau masuk menggunakan email/Google di halaman /login, lalu pilih Wedding Only Pass (fokus anggaran, vendor, & angpao) atau Complete Couple Pass (termasuk Undangan Online 12 Tema & Honeymoon Planner) di /checkout.",
+          "Daftar atau masuk menggunakan email/Google di halaman /login, lalu pilih Wedding Only Pass (fokus anggaran, vendor, & angpao) atau Complete Couple Pass (termasuk Undangan Online 12 Tema, Honeymoon Planner, Tabungan Bersama, Rundown Acara, Dokumen KUA & Legal, Seserahan & Hadiah, serta Checklist & Timeline) di /checkout.",
       },
       {
         title: "Selesaikan Pembayaran 1x Seumur Hidup",
@@ -763,7 +763,7 @@ export const USER_GUIDE_SECTIONS: UserGuideSection[] = [
       {
         title: "Ekspor Laporan PDF & Excel (.xlsx) Kapan Saja",
         detail:
-          "Klik Unduh Laporan PDF untuk ringkasan siap cetak/kirim ke orang tua, atau Unduh Excel (.xlsx) untuk file spreadsheet lengkap berisi 4 sheet (Ringkasan, Vendor & Termin, Angpao, & Honeymoon) — keduanya tetap berfungsi saat offline.",
+          "Klik Unduh Laporan PDF untuk ringkasan siap cetak/kirim ke orang tua, atau Unduh Excel (.xlsx) untuk file spreadsheet lengkap (Ringkasan, Vendor & Termin, Angpao, Honeymoon, serta tambahan 5 sheet Tabungan, Rundown, KUA, Seserahan & Timeline khusus Complete Couple Pass) — keduanya tetap berfungsi saat offline.",
       },
     ],
     highlights: [

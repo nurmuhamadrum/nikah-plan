@@ -471,8 +471,9 @@ export function SettingsClient({
               </p>
               <p className="text-xs text-sage-800 leading-relaxed">
                 Cukup bayar selisih <strong>{formatIDR(upgradePrice)}</strong>{" "}
-                untuk membuka Buat Undangan Online Sendiri, Dompet Honeymoon,
-                kalkulator uang jajan harian, multi-mata uang &amp; Angpao Bridge.
+                untuk membuka Undangan Online 12 Tema, Dompet Honeymoon, Tabungan
+                Bersama, Rundown Acara, Dokumen KUA &amp; Legal, Seserahan &amp;
+                Hadiah, serta Checklist &amp; Timeline.
               </p>
             </div>
             <Button asChild size="sm" className="shrink-0">

@@ -827,6 +827,169 @@ export function exportBudgetToExcel(bundle: WorkspaceBundle) {
   ];
   XLSX.utils.book_append_sheet(wb, wsHoneymoon, "Honeymoon");
 
+  // Sheet 5–9 khusus Complete Couple Pass (Tabungan, Rundown, KUA, Seserahan, Checklist)
+  if (workspace.plan === "COMPLETE_PASS") {
+    const savings = bundle.savings ?? [];
+    const savingsRows: (string | number)[][] = [
+      ["Bulan", "Tanggal Setor", "Kontributor", "Nominal (IDR)", "Catatan"],
+      ...savings.map((s) => [
+        s.entry_month,
+        s.saved_date,
+        s.contributor === "JOINT"
+          ? "Tabungan Bersama"
+          : s.contributor === "GROOM"
+            ? "Pihak Pria"
+            : "Pihak Wanita",
+        Number(s.amount) || 0,
+        s.notes || "-",
+      ]),
+    ];
+    const wsSavings = XLSX.utils.aoa_to_sheet(savingsRows);
+    wsSavings["!cols"] = [
+      { wch: 12 },
+      { wch: 14 },
+      { wch: 18 },
+      { wch: 18 },
+      { wch: 32 },
+    ];
+    XLSX.utils.book_append_sheet(wb, wsSavings, "Tabungan Bersama");
+
+    const rundowns = [...(bundle.rundowns ?? [])].sort((a, b) =>
+      a.start_time.localeCompare(b.start_time)
+    );
+    const rundownRows: (string | number)[][] = [
+      ["Fase", "Mulai", "Selesai", "Kegiatan", "PIC / Vendor", "Lokasi", "Status", "Catatan"],
+      ...rundowns.map((r) => [
+        r.event_phase,
+        r.start_time,
+        r.end_time || "-",
+        r.title,
+        r.pic || "-",
+        r.location || "-",
+        r.status === "DONE"
+          ? "Selesai"
+          : r.status === "CONFIRMED"
+            ? "Terkonfirmasi"
+            : "Terjadwal",
+        r.notes || "-",
+      ]),
+    ];
+    const wsRundown = XLSX.utils.aoa_to_sheet(rundownRows);
+    wsRundown["!cols"] = [
+      { wch: 14 },
+      { wch: 10 },
+      { wch: 10 },
+      { wch: 34 },
+      { wch: 22 },
+      { wch: 22 },
+      { wch: 15 },
+      { wch: 30 },
+    ];
+    XLSX.utils.book_append_sheet(wb, wsRundown, "Rundown Acara");
+
+    const kuaDocs = bundle.kuaDocuments ?? [];
+    const kuaRows: (string | number)[][] = [
+      ["Pihak", "Kode", "Nama Dokumen", "Instansi", "Status", "Target Selesai", "Catatan"],
+      ...kuaDocs.map((d) => [
+        d.owner_side === "GROOM"
+          ? "Pihak Pria"
+          : d.owner_side === "BRIDE"
+            ? "Pihak Wanita"
+            : "Bersama",
+        d.doc_code || "-",
+        d.title,
+        d.institution || "-",
+        d.status === "SUBMITTED"
+          ? "Diserahkan ke KUA"
+          : d.status === "READY"
+            ? "Berkas Siap"
+            : d.status === "IN_PROGRESS"
+              ? "Sedang Diproses"
+              : "Belum Diurus",
+        d.due_date || "-",
+        d.notes || "-",
+      ]),
+    ];
+    const wsKua = XLSX.utils.aoa_to_sheet(kuaRows);
+    wsKua["!cols"] = [
+      { wch: 14 },
+      { wch: 12 },
+      { wch: 34 },
+      { wch: 24 },
+      { wch: 18 },
+      { wch: 14 },
+      { wch: 30 },
+    ];
+    XLSX.utils.book_append_sheet(wb, wsKua, "Dokumen KUA");
+
+    const seserahan = bundle.seserahanItems ?? [];
+    const seserahanRows: (string | number)[][] = [
+      [
+        "Jenis",
+        "Box / Kotak",
+        "Kategori",
+        "Nama Item",
+        "Estimasi (IDR)",
+        "Realisasi (IDR)",
+        "Status",
+        "Catatan",
+      ],
+      ...seserahan.map((item) => [
+        item.item_type,
+        item.box_label || "-",
+        item.category,
+        item.title,
+        Number(item.estimated_price) || 0,
+        Number(item.actual_price) || 0,
+        item.status === "DELIVERED"
+          ? "Diserahkan"
+          : item.status === "WRAPPED"
+            ? "Sudah Dihias/Box"
+            : item.status === "BOUGHT"
+              ? "Sudah Dibeli"
+              : "Rencana",
+        item.notes || "-",
+      ]),
+    ];
+    const wsSeserahan = XLSX.utils.aoa_to_sheet(seserahanRows);
+    wsSeserahan["!cols"] = [
+      { wch: 16 },
+      { wch: 14 },
+      { wch: 18 },
+      { wch: 32 },
+      { wch: 16 },
+      { wch: 16 },
+      { wch: 18 },
+      { wch: 28 },
+    ];
+    XLSX.utils.book_append_sheet(wb, wsSeserahan, "Seserahan & Hadiah");
+
+    const tasks = bundle.weddingTasks ?? [];
+    const taskRows: (string | number)[][] = [
+      ["Fase", "Tugas", "PIC", "Prioritas", "Status", "Target Tanggal", "Catatan"],
+      ...tasks.map((t) => [
+        t.phase,
+        t.title,
+        t.assignee,
+        t.priority,
+        t.is_done ? "Selesai" : "Belum Selesai",
+        t.due_date || "-",
+        t.notes || "-",
+      ]),
+    ];
+    const wsTasks = XLSX.utils.aoa_to_sheet(taskRows);
+    wsTasks["!cols"] = [
+      { wch: 16 },
+      { wch: 38 },
+      { wch: 12 },
+      { wch: 12 },
+      { wch: 14 },
+      { wch: 14 },
+      { wch: 30 },
+    ];
+    XLSX.utils.book_append_sheet(wb, wsTasks, "Checklist & Timeline");
+  }
+
   const filename = `NikahPlan-Laporan-${slugifyCouple(workspace.couple_title)}-${getTodayStamp()}.xlsx`;
   XLSX.writeFile(wb, filename);
 }
