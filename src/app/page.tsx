@@ -181,8 +181,9 @@ export default async function LandingPage() {
                 </h2>
                 <p className="text-sm sm:text-lg font-normal text-white/75 leading-relaxed">
                   Satukan anggaran pernikahan, jadwal termin vendor, 12 tema undangan
-                  digital, rekap angpao, dan dompet bulan madu dalam satu ruang kerja
-                  berdua.
+                  digital, tabungan bersama, rundown acara, dokumen KUA, seserahan,
+                  timeline H-12, rekap angpao, hingga dompet bulan madu dalam satu
+                  ruang kerja berdua.
                 </p>
                 <div className="pt-2 flex flex-col sm:flex-row items-center justify-center gap-3">
                   <DemoLoadingLink

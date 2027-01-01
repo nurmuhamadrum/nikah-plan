@@ -375,8 +375,8 @@ export function HeroSection({
           >
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img
-              src="/images/hero-app-preview.webp"
-              alt="Pratinjau aplikasi NikahPlan: dashboard anggaran pernikahan Dimas & Nadya, pembagian biaya keluarga, dan status termin"
+              src="/images/hero-app-preview.webp?v=2"
+              alt="Pratinjau aplikasi NikahPlan: dashboard anggaran pernikahan Dimas & Nadya, menu Complete Couple Pass (Tabungan Bersama, Rundown, KUA, Seserahan, Timeline), pembagian biaya keluarga, dan status termin"
               width={1920}
               height={1185}
               loading="eager"

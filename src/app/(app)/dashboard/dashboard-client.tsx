@@ -8,8 +8,15 @@ import {
   AlertTriangle,
   Calendar,
   ChevronRight,
+  Clock,
+  FileCheck2,
   FileText,
+  ListChecks,
+  Lock,
+  PackageOpen,
+  PiggyBank,
   Plus,
+  Sparkles,
 } from "lucide-react";
 import type { WorkspaceBundle } from "@/lib/workspace-data";
 import { fetchWorkspaceBundleOfflineFirst } from "@/lib/offline/query-helpers";
@@ -549,15 +556,113 @@ export function DashboardClient({
             </div>
           )}
 
-          {/* Tabungan Menuju Hari-H & Proyeksi Cashflow */}
-          <SavingsTrackerCard
-            workspace={workspace}
-            savings={bundle.savings ?? []}
-            unpaidWeddingPayments={weddingPayments.filter((p) => !p.is_paid)}
-            remainingObligation={Math.max(0, metrics.totalDeal - metrics.totalPaid)}
-            actorName={profile.full_name}
-            onRefresh={refreshData}
-          />
+          {/* Tabungan Bersama & Akses Cepat Complete Couple Pass */}
+          {workspace.plan === "COMPLETE_PASS" ? (
+            <div className="space-y-4">
+              <div className="space-y-2.5">
+                <div className="flex items-center justify-between gap-2">
+                  <h2 className="text-sm font-bold text-[#323338] flex items-center gap-1.5">
+                    <Sparkles className="h-4 w-4 text-[#6161ff]" />
+                    Fitur Complete Couple Pass
+                  </h2>
+                  <Link
+                    href={isDemo ? "/demo/tabungan" : "/tabungan"}
+                    className="text-xs font-semibold text-[#6161ff] hover:underline"
+                  >
+                    Buka Tabungan →
+                  </Link>
+                </div>
+                <div className="grid grid-cols-2 sm:grid-cols-5 gap-2">
+                  {[
+                    {
+                      href: isDemo ? "/demo/tabungan" : "/tabungan",
+                      label: "Tabungan",
+                      sub: `${(bundle.savings ?? []).length} setoran`,
+                      icon: PiggyBank,
+                    },
+                    {
+                      href: isDemo ? "/demo/rundown" : "/rundown",
+                      label: "Rundown",
+                      sub: `${(bundle.rundowns ?? []).length} sesi`,
+                      icon: Clock,
+                    },
+                    {
+                      href: isDemo ? "/demo/dokumen-kua" : "/dokumen-kua",
+                      label: "KUA & Legal",
+                      sub: `${(bundle.kuaDocuments ?? []).filter((d) => d.status === "READY" || d.status === "SUBMITTED").length}/${(bundle.kuaDocuments ?? []).length} siap`,
+                      icon: FileCheck2,
+                    },
+                    {
+                      href: isDemo ? "/demo/seserahan" : "/seserahan",
+                      label: "Seserahan",
+                      sub: `${(bundle.seserahanItems ?? []).length} item`,
+                      icon: PackageOpen,
+                    },
+                    {
+                      href: isDemo ? "/demo/checklist" : "/checklist",
+                      label: "Timeline",
+                      sub: `${(bundle.weddingTasks ?? []).filter((t) => t.is_done).length}/${(bundle.weddingTasks ?? []).length} beres`,
+                      icon: ListChecks,
+                    },
+                  ].map((mod) => {
+                    const Icon = mod.icon;
+                    return (
+                      <Link
+                        key={mod.href}
+                        href={mod.href}
+                        className="flex items-center sm:flex-col sm:items-start gap-2.5 sm:gap-1.5 rounded-[16px] border border-[#dddfeb] bg-white p-3 hover:border-[#6161ff] hover:bg-[#f0f3ff]/50 transition-all shadow-soft"
+                      >
+                        <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-xl bg-[#f0f3ff] text-[#6161ff]">
+                          <Icon className="h-4 w-4" />
+                        </span>
+                        <div className="min-w-0">
+                          <p className="text-xs font-semibold text-[#323338] truncate">
+                            {mod.label}
+                          </p>
+                          <p className="text-[10.5px] text-[#535768] truncate">
+                            {mod.sub}
+                          </p>
+                        </div>
+                      </Link>
+                    );
+                  })}
+                </div>
+              </div>
+
+              <SavingsTrackerCard
+                workspace={workspace}
+                savings={bundle.savings ?? []}
+                unpaidWeddingPayments={weddingPayments.filter((p) => !p.is_paid)}
+                remainingObligation={Math.max(0, metrics.totalDeal - metrics.totalPaid)}
+                actorName={profile.full_name}
+                onRefresh={refreshData}
+              />
+            </div>
+          ) : (
+            <Card className="rounded-[24px] border border-[#dddfeb] bg-white shadow-card overflow-hidden">
+              <CardContent className="p-4 sm:p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                <div className="flex items-start gap-3 min-w-0">
+                  <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-2xl bg-[#f0f3ff] text-[#6161ff]">
+                    <Lock className="h-5 w-5" />
+                  </span>
+                  <div className="min-w-0 space-y-1">
+                    <p className="text-sm font-semibold text-[#323338]">
+                      Tabungan Bersama, Rundown, KUA, Seserahan &amp; Timeline
+                    </p>
+                    <p className="text-xs text-[#535768] leading-relaxed">
+                      Upgrade ke <strong>Complete Couple Pass</strong> untuk membuka seluruh 5 modul persiapan nikah lengkap plus Undangan Digital 12 Tema &amp; Honeymoon Planner.
+                    </p>
+                  </div>
+                </div>
+                <Button asChild size="sm" className="shrink-0 w-full sm:w-auto">
+                  <Link href="/checkout?upgrade=1">
+                    <Sparkles className="h-3.5 w-3.5" />
+                    Upgrade Paket
+                  </Link>
+                </Button>
+              </CardContent>
+            </Card>
+          )}
 
           {/* Daftar Kategori Anggaran */}
           <div className="space-y-3">

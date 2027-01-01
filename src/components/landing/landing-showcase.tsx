@@ -1,4 +1,17 @@
-import { ArrowRight, Check, Gift, Mail, Wallet, X } from "lucide-react";
+import {
+  ArrowRight,
+  Check,
+  Clock,
+  FileCheck2,
+  Gift,
+  ListChecks,
+  Mail,
+  PackageOpen,
+  PiggyBank,
+  Sparkles,
+  Wallet,
+  X,
+} from "lucide-react";
 import { formatIDR } from "@/lib/utils";
 import { InvitationThemeShowcase } from "@/components/landing/invitation-theme-showcase";
 import { MotionLiftCard } from "@/components/motion/interactive-primitives";
@@ -28,9 +41,38 @@ const CORE_PILLARS = [
   },
 ];
 
+const COMPLETE_PASS_EXTRAS = [
+  {
+    icon: PiggyBank,
+    title: "Tabungan Bersama",
+    desc: "Target bulanan Pria/Wanita & proyeksi cashflow vs jadwal DP vendor.",
+  },
+  {
+    icon: Clock,
+    title: "Rundown Acara",
+    desc: "Template jadwal Akad & Resepsi + salin 1 klik ke grup WhatsApp WO/MC.",
+  },
+  {
+    icon: FileCheck2,
+    title: "Dokumen KUA & Legal",
+    desc: "Checklist N1–N4, RT/RW, Imunisasi TT & pendaftaran SIMKAH terpisah.",
+  },
+  {
+    icon: PackageOpen,
+    title: "Seserahan & Hadiah",
+    desc: "Daftar Mahar, nomor box hias, dan kontrol estimasi vs realisasi belanja.",
+  },
+  {
+    icon: ListChecks,
+    title: "Checklist & Timeline",
+    desc: "Master tugas H-12 Bulan s/d Hari-H lengkap dengan PIC & hitung mundur.",
+  },
+];
+
 const SEPARATE_COSTS = [
   { label: "Jasa Undangan Digital (1 tema saja)", price: "Rp 100.000+" },
   { label: "Template Excel Budget (ribet di HP)", price: "Rp 39.000" },
+  { label: "Template Rundown, KUA, Seserahan & Timeline", price: "Rp 50.000" },
   { label: "Catatan Angpao & Pengingat Termin Manual", price: "Rp 50.000" },
 ];
 
@@ -96,6 +138,54 @@ export function LandingShowcase({
           })}
         </div>
 
+        {/* Strip 5 Modul Eksklusif Complete Couple Pass */}
+        <div
+          data-gsap="reveal"
+          className="rounded-[24px] border border-[#dddfeb] bg-[#f0f3ff]/75 p-5 sm:p-7 space-y-5"
+        >
+          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+            <div>
+              <span className="inline-flex items-center gap-1.5 rounded-full bg-white border border-[#dddfeb] px-3 py-1 text-xs font-semibold text-[#6161ff]">
+                <Sparkles className="h-3.5 w-3.5 text-[#fdab3d]" />
+                Baru di Complete Couple Pass
+              </span>
+              <h3 className="font-display text-xl sm:text-2xl font-semibold tracking-[-0.02em] text-[#323338] mt-2">
+                5 Alat Persiapan Tambahan Hingga Hari-H Beres
+              </h3>
+            </div>
+            <DemoLoadingLink
+              href="/demo/checklist"
+              loadingLabel="Membuka Demo..."
+              trailingIcon={<ArrowRight className="h-3.5 w-3.5" />}
+              className="inline-flex items-center gap-1.5 text-xs sm:text-sm font-semibold text-[#6161ff] hover:text-[#5555df] shrink-0"
+            >
+              Coba Langsung di Demo
+            </DemoLoadingLink>
+          </div>
+
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3">
+            {COMPLETE_PASS_EXTRAS.map((extra) => {
+              const Icon = extra.icon;
+              return (
+                <div
+                  key={extra.title}
+                  className="rounded-[20px] border border-[#dddfeb] bg-white p-4 space-y-2.5 shadow-soft"
+                >
+                  <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-[#f0f3ff] text-[#6161ff]">
+                    <Icon className="h-4.5 w-4.5" />
+                  </span>
+                  <h4 className="font-display text-sm font-semibold text-[#323338]">
+                    {extra.title}
+                  </h4>
+                  <p className="text-xs font-normal leading-relaxed text-[#535768]">
+                    {extra.desc}
+                  </p>
+                </div>
+              );
+            })}
+          </div>
+        </div>
+
         {/* Perbandingan Hemat: White Hairline Card + Inverted Dark-Ink feature-card-ink (#323338) */}
         <div
           data-gsap="stagger"
@@ -132,7 +222,7 @@ export function LandingShowcase({
                 Total Beli Terpisah
               </span>
               <span className="font-display text-xl font-semibold text-[#ff7575] line-through tabular-nums whitespace-nowrap">
-                Rp 189.000+
+                Rp 239.000+
               </span>
             </div>
           </div>
@@ -164,6 +254,14 @@ export function LandingShowcase({
                     <Check className="h-3 w-3" />
                   </span>
                   <span>Angpao Tracker, Dompet Honeymoon &amp; 2 Akun Pasangan</span>
+                </li>
+                <li className="flex items-start gap-2.5 leading-snug">
+                  <span className="mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-[#2a5c4e] text-white">
+                    <Check className="h-3 w-3" />
+                  </span>
+                  <span>
+                    Tabungan Bersama, Rundown WA, Dokumen KUA, Seserahan &amp; Timeline H-12
+                  </span>
                 </li>
               </ul>
             </div>

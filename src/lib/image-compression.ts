@@ -3,6 +3,8 @@
 export interface ImageCompressionOptions {
   /** Sisi terpanjang maksimum (px) setelah resize */
   maxDimension: number;
+  /** Sisi terpanjang minimum (px) agar gambar tetap tajam dan tidak pecah/blur */
+  minDimension?: number;
   /** Target ukuran ideal (byte); kompresi akan menurunkan kualitas adaptif hingga tercapai */
   targetMaxBytes: number;
   /** Batas keras ukuran hasil kompresi (byte) sesuai limit bucket storage */
@@ -30,27 +32,30 @@ export interface CompressedImageResult {
 
 export const IMAGE_COMPRESSION_PRESETS = {
   INVITATION_COVER: {
-    maxDimension: 1600,
-    targetMaxBytes: 450 * 1024, // 450 KB
+    maxDimension: 1440,
+    minDimension: 960,
+    targetMaxBytes: 260 * 1024, // 260 KB — tajam untuk Retina HP & desktop
     hardMaxBytes: 2.8 * 1024 * 1024, // aman di bawah batas 3 MB bucket `invitations`
     initialQuality: 0.82,
-    minQuality: 0.45,
+    minQuality: 0.62,
     maxInputBytes: 25 * 1024 * 1024,
   },
   INVITATION_GALLERY: {
-    maxDimension: 1280,
-    targetMaxBytes: 300 * 1024, // 300 KB
+    maxDimension: 1080,
+    minDimension: 760,
+    targetMaxBytes: 180 * 1024, // 180 KB — tajam untuk galeri 4:5 mobile/desktop
     hardMaxBytes: 2.8 * 1024 * 1024,
     initialQuality: 0.8,
-    minQuality: 0.45,
+    minQuality: 0.6,
     maxInputBytes: 25 * 1024 * 1024,
   },
   RECEIPT: {
     maxDimension: 1400,
+    minDimension: 720,
     targetMaxBytes: 350 * 1024, // 350 KB
     hardMaxBytes: 4.8 * 1024 * 1024, // aman di bawah batas 5 MB bucket `receipts`
     initialQuality: 0.78,
-    minQuality: 0.45,
+    minQuality: 0.5,
     maxInputBytes: 25 * 1024 * 1024,
   },
 } as const satisfies Record<string, ImageCompressionOptions>;
@@ -106,7 +111,11 @@ export async function compressImage(
     );
 
     const initialQuality = options.initialQuality ?? 0.8;
-    const minQuality = options.minQuality ?? 0.45;
+    const minQuality = options.minQuality ?? 0.6;
+    const minDimension = Math.min(
+      options.minDimension ?? 720,
+      Math.max(origWidth, origHeight)
+    );
     const supportsWebp = await checkWebpEncodingSupport();
     const targetMime = supportsWebp ? "image/webp" : "image/jpeg";
     const targetExt = supportsWebp ? "webp" : "jpg";
@@ -115,7 +124,7 @@ export async function compressImage(
     let finalWidth = width;
     let finalHeight = height;
 
-    // Maksimal 3 putaran dimensi (skala 100%, 80%, 64%) bila gambar sangat detail
+    // Maksimal 3 putaran dimensi lembut (100%, 88%, 77%) tanpa melewati minDimension agar tetap tajam
     for (let dimPass = 0; dimPass < 3; dimPass++) {
       const canvas = renderSourceToCanvas(
         decoded.source,
@@ -126,11 +135,8 @@ export async function compressImage(
 
       let quality = initialQuality;
       while (quality >= minQuality - 0.001) {
-        const candidate = await canvasToBlob(
-          canvas,
-          targetMime,
-          Math.max(minQuality, Number(quality.toFixed(2)))
-        );
+        const clampedQ = Math.max(minQuality, Number(quality.toFixed(2)));
+        const candidate = await canvasToBlob(canvas, targetMime, clampedQ);
         if (candidate && (!bestBlob || candidate.size < bestBlob.size)) {
           bestBlob = candidate;
           finalWidth = width;
@@ -139,16 +145,23 @@ export async function compressImage(
         if (candidate && candidate.size <= options.targetMaxBytes) {
           break;
         }
-        quality -= 0.1;
+        if (clampedQ <= minQuality) break;
+        quality -= 0.06;
       }
 
       if (bestBlob && bestBlob.size <= options.targetMaxBytes) {
         break;
       }
 
-      // Turunkan dimensi 20% untuk putaran berikutnya
-      width = Math.max(480, Math.round(width * 0.8));
-      height = Math.max(480, Math.round(height * 0.8));
+      const longestSide = Math.max(width, height);
+      if (longestSide <= minDimension) {
+        break;
+      }
+
+      const nextLongest = Math.max(minDimension, Math.round(longestSide * 0.88));
+      const scale = nextLongest / longestSide;
+      width = Math.max(1, Math.round(width * scale));
+      height = Math.max(1, Math.round(height * scale));
     }
 
     // No-Bloat Guard: jika file asli sudah sesuai dimensi, MIME aman, dan lebih kecil dari hasil kompresi

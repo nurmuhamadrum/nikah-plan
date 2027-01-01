@@ -10,7 +10,11 @@ export type OfflineSyncTable =
   | "item_payments"
   | "wedding_gifts"
   | "honeymoon_checklists"
-  | "savings_entries";
+  | "savings_entries"
+  | "wedding_rundowns"
+  | "kua_documents"
+  | "seserahan_items"
+  | "wedding_tasks";
 
 export type OfflineSyncOperation = "INSERT" | "UPDATE" | "DELETE";
 

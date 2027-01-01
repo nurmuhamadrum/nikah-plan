@@ -15,7 +15,7 @@ const FAQ_ITEMS = [
   },
   {
     q: "Apakah saya bisa upgrade dari Wedding Only ke Complete Pass nanti?",
-    a: "Bisa kapan saja. Jika Anda memulai dari Wedding Only Pass, Anda tinggal membayar selisih harga saja melalui menu Profil untuk membuka Dompet Honeymoon dan Undangan Pernikahan Online.",
+    a: "Bisa kapan saja. Jika Anda memulai dari Wedding Only Pass, Anda tinggal membayar selisih harga saja melalui menu Profil untuk membuka Undangan Digital 12 Tema, Dompet Honeymoon, Tabungan Bersama, Rundown Acara, Dokumen KUA & Legal, Seserahan & Hadiah, serta Checklist & Timeline.",
   },
   {
     q: "Apakah laporan anggaran dan daftar RSVP tamu bisa diunduh?",
