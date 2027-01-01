@@ -174,6 +174,10 @@ async function runDiagnostics() {
     { name: "support_messages", desc: "Percakapan 2 arah tiket Customer Service" },
     { name: "savings_entries", desc: "Catatan setoran tabungan bulanan menuju hari H" },
     { name: "workspace_activities", desc: "Riwayat aktivitas kolaborasi pasangan" },
+    { name: "wedding_rundowns", desc: "Jadwal rundown acara hari-H (Complete Pass)" },
+    { name: "kua_documents", desc: "Checklist dokumen KUA & legal (Complete Pass)" },
+    { name: "seserahan_items", desc: "Daftar seserahan, mahar & hadiah keluarga (Complete Pass)" },
+    { name: "wedding_tasks", desc: "Master checklist & timeline persiapan (Complete Pass)" },
   ];
 
   let missingTables = 0;

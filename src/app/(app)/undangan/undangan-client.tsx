@@ -471,8 +471,9 @@ export function UndanganClient({
               Upgrade ke <strong>Complete Couple Pass</strong> untuk membuka
               Pembuat Undangan Digital (hemat Rp 500rb–1,5 Jt biaya cetak!),
               lengkap dengan 12 tema beragam layout &amp; ornamen, tautan
-              personalisasi WhatsApp, Amplop Digital, RSVP tamu, serta Honeymoon
-              Planner.
+              personalisasi WhatsApp, Amplop Digital, RSVP tamu, Honeymoon
+              Planner, serta 5 modul lengkap (Tabungan Bersama, Rundown Acara,
+              Dokumen KUA, Seserahan, &amp; Checklist Timeline).
             </p>
             <div className="pt-2">
               <Button asChild size="lg">
