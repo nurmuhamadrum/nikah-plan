@@ -3,175 +3,12 @@ import { createAdminClient } from "@/lib/supabase/admin";
 import { linkReferralToUser, markReferralCompleted } from "@/lib/referral";
 import { sendPostPaymentAccessNotifications } from "@/lib/post-payment-notifications";
 import { generateInviteCode } from "@/lib/utils";
-import type { PlanType } from "@/types/database";
-
-const isProduction = process.env.MIDTRANS_IS_PRODUCTION === "true";
-
-export const MIDTRANS_SNAP_API_URL = isProduction
-  ? "https://app.midtrans.com/snap/v1/transactions"
-  : "https://app.sandbox.midtrans.com/snap/v1/transactions";
-
-export const MIDTRANS_CORE_API_URL = isProduction
-  ? "https://api.midtrans.com/v2"
-  : "https://api.sandbox.midtrans.com/v2";
-
-export const MIDTRANS_SNAP_JS_URL = isProduction
-  ? "https://app.midtrans.com/snap/snap.js"
-  : "https://app.sandbox.midtrans.com/snap/snap.js";
-
-function getMidtransAuthHeader(): string {
-  const serverKey = process.env.MIDTRANS_SERVER_KEY;
-  if (!serverKey) {
-    throw new Error("MIDTRANS_SERVER_KEY is not configured.");
-  }
-  const encoded = Buffer.from(`${serverKey}:`).toString("base64");
-  return `Basic ${encoded}`;
-}
-
-export interface CreateSnapParams {
-  orderId: string;
-  amount: number;
-  planName: string;
-  planId: PlanType;
-  customer: {
-    firstName: string;
-    email: string;
-    phone?: string;
-  };
-  finishUrl: string;
-}
-
-export async function createMidtransSnapTransaction(params: CreateSnapParams): Promise<{
-  token: string;
-  redirect_url: string;
-}> {
-  const payload = {
-    transaction_details: {
-      order_id: params.orderId,
-      gross_amount: Math.round(params.amount),
-    },
-    item_details: [
-      {
-        id: params.planId,
-        price: Math.round(params.amount),
-        quantity: 1,
-        name: `NikahPlan - ${params.planName}`,
-      },
-    ],
-    customer_details: {
-      first_name: params.customer.firstName.slice(0, 50),
-      email: params.customer.email,
-      ...(params.customer.phone ? { phone: params.customer.phone.slice(0, 20) } : {}),
-    },
-    callbacks: {
-      finish: params.finishUrl,
-    },
-    expiry: {
-      unit: "hour",
-      duration: 24,
-    },
-  };
-
-  const response = await fetch(MIDTRANS_SNAP_API_URL, {
-    method: "POST",
-    headers: {
-      Accept: "application/json",
-      "Content-Type": "application/json",
-      Authorization: getMidtransAuthHeader(),
-    },
-    body: JSON.stringify(payload),
-    cache: "no-store",
-  });
-
-  if (!response.ok) {
-    const errorBody = await response.text();
-    throw new Error(`Midtrans Snap API error (${response.status}): ${errorBody}`);
-  }
-
-  const data = (await response.json()) as { token?: string; redirect_url?: string };
-  if (!data.token || !data.redirect_url) {
-    throw new Error("Midtrans Snap API did not return token/redirect_url.");
-  }
-
-  return { token: data.token, redirect_url: data.redirect_url };
-}
-
-export async function getMidtransTransactionStatus(orderId: string): Promise<{
-  transaction_status: string;
-  fraud_status?: string;
-  payment_type?: string;
-  status_code?: string;
-  gross_amount?: string;
-}> {
-  const response = await fetch(
-    `${MIDTRANS_CORE_API_URL}/${encodeURIComponent(orderId)}/status`,
-    {
-      method: "GET",
-      headers: {
-        Accept: "application/json",
-        Authorization: getMidtransAuthHeader(),
-      },
-      cache: "no-store",
-    }
-  );
-
-  if (!response.ok) {
-    const errorBody = await response.text();
-    throw new Error(`Midtrans Status API error (${response.status}): ${errorBody}`);
-  }
-
-  return response.json();
-}
-
-/**
- * Verifikasi signature_key Midtrans:
- * SHA512(order_id + status_code + gross_amount + ServerKey)
- */
-export function verifyMidtransSignature(params: {
-  orderId: string;
-  statusCode: string;
-  grossAmount: string;
-  signatureKey: string;
-}): boolean {
-  const serverKey = process.env.MIDTRANS_SERVER_KEY;
-  if (!serverKey || !params.signatureKey) {
-    return false;
-  }
-
-  const expected = crypto
-    .createHash("sha512")
-    .update(`${params.orderId}${params.statusCode}${params.grossAmount}${serverKey}`)
-    .digest("hex");
-
-  const expectedBuf = Buffer.from(expected, "utf8");
-  const receivedBuf = Buffer.from(params.signatureKey, "utf8");
-
-  if (expectedBuf.length !== receivedBuf.length) {
-    return false;
-  }
-
-  return crypto.timingSafeEqual(expectedBuf, receivedBuf);
-}
-
-/**
- * Menentukan apakah status Midtrans berarti pembayaran LUNAS.
- */
-export function isMidtransPaymentSettled(
-  transactionStatus: string,
-  fraudStatus?: string
-): boolean {
-  if (transactionStatus === "settlement") return true;
-  if (transactionStatus === "capture") {
-    return !fraudStatus || fraudStatus === "accept";
-  }
-  return false;
-}
 
 /**
  * Aktivasi akun & pembuatan workspace secara idempoten setelah pembayaran PAID.
- * Aman dipanggil berkali-kali dari webhook Midtrans maupun verifikasi klien.
- * Mendukung Guest Checkout (user_id NULL): menandai transaksi PAID dulu,
- * lalu workspace diaktifkan setelah user mengklaim/membuat akun.
+ * Aman dipanggil berkali-kali dari webhook payment gateway (Fintar) maupun verifikasi klien.
+ * Mendukung Guest Checkout (user_id NULL): otomatis membuat/menautkan akun lalu
+ * mengaktifkan workspace, sementara user menyelesaikan 1 langkah "Buat Password" di /claim-account.
  */
 export async function activatePaidSubscription(params: {
   orderId: string;
@@ -231,7 +68,7 @@ export async function activatePaidSubscription(params: {
   }
 
   // Jika transaksi berasal dari Hybrid Guest Checkout (user_id masih NULL),
-  // otomatis buatkan akun (atau tautkan akun lama dengan email sama) langsung di webhook PAID!
+  // otomatis buatkan akun (atau tautkan akun lama dengan email sama) langsung saat PAID!
   let resolvedUserId = subscription.user_id;
   let passwordSetRequired = Boolean(subscription.password_set_required);
 
@@ -359,7 +196,6 @@ export async function activatePaidSubscription(params: {
   let workspaceId = profile.active_workspace_id;
 
   if (!workspaceId) {
-    // Cek apakah sudah ada keanggotaan workspace milik user ini
     const { data: existingMembership } = await admin
       .from("workspace_members")
       .select("workspace_id")
@@ -369,7 +205,6 @@ export async function activatePaidSubscription(params: {
 
     if (existingMembership?.workspace_id) {
       workspaceId = existingMembership.workspace_id;
-      // Upgrade plan workspace jika user sebelumnya punya workspace dengan plan lebih rendah
       await admin
         .from("workspaces")
         .update({ plan: subscription.plan })
@@ -378,7 +213,6 @@ export async function activatePaidSubscription(params: {
       const firstName = profile.full_name.split(" ")[0] || "Kami";
       const coupleTitle = `${firstName} & Pasangan`;
 
-      // Coba buat invite_code unik (hingga 5 kali percobaan)
       let createdWorkspaceId: string | null = null;
       for (let attempt = 0; attempt < 5; attempt++) {
         const inviteCode = generateInviteCode(8);
@@ -407,7 +241,6 @@ export async function activatePaidSubscription(params: {
 
       workspaceId = createdWorkspaceId;
 
-      // Tautkan user sebagai OWNER di workspace_members
       const { error: memberError } = await admin.from("workspace_members").insert({
         workspace_id: workspaceId,
         user_id: profile.id,
@@ -415,7 +248,9 @@ export async function activatePaidSubscription(params: {
       });
 
       if (memberError) {
-        throw new Error(`Gagal menambahkan OWNER ke workspace_members: ${memberError.message}`);
+        throw new Error(
+          `Gagal menambahkan OWNER ke workspace_members: ${memberError.message}`
+        );
       }
     }
   } else {
@@ -436,7 +271,9 @@ export async function activatePaidSubscription(params: {
     .eq("id", profile.id);
 
   if (updateProfileError) {
-    throw new Error(`Gagal memperbarui status has_paid profil: ${updateProfileError.message}`);
+    throw new Error(
+      `Gagal memperbarui status has_paid profil: ${updateProfileError.message}`
+    );
   }
 
   // 6. Kirim notifikasi cadangan Email & WhatsApp otomatis (khusus transaksi guest yang baru lunas)

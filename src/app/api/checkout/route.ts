@@ -8,7 +8,7 @@ import {
   getDynamicPricingPlans,
   validateDynamicPromoCode,
 } from "@/lib/dynamic-config";
-import { createMidtransSnapTransaction } from "@/lib/midtrans";
+import { createFintarTransaction } from "@/lib/fintar";
 import { recordPendingReferral, validateReferralCode } from "@/lib/referral";
 import { getAppUrl } from "@/lib/utils";
 
@@ -221,35 +221,56 @@ export async function POST(request: Request) {
       ? profile?.email || user.email || ""
       : guestEmail || "";
 
-    const snap = await createMidtransSnapTransaction({
+    const fintarTx = await createFintarTransaction({
       orderId,
       amount: finalAmount,
       planName: planLabel,
       planId: targetPlan,
       customer: {
-        firstName: customerName,
+        name: customerName,
         email: customerEmail,
         phone: guestWhatsapp || undefined,
       },
-      finishUrl,
+      returnUrl: finishUrl,
     });
 
-    const expiresAt = new Date(Date.now() + 24 * 60 * 60 * 1000).toISOString();
+    const expiresAt =
+      fintarTx.expires_at ??
+      new Date(Date.now() + 24 * 60 * 60 * 1000).toISOString();
 
-    const { error: insertError } = await admin.from("subscriptions").insert({
+    const baseInsert = {
       user_id: user ? user.id : null,
       order_id: orderId,
       plan: targetPlan,
       amount: finalAmount,
       promo_code: promoResult.valid ? promoResult.code : null,
-      status: "PENDING",
-      snap_token: snap.token,
+      status: "PENDING" as const,
+      snap_token: fintarTx.id,
       guest_email: guestEmail,
       guest_name: guestName,
       guest_whatsapp: guestWhatsapp,
       claim_token: claimToken,
       expires_at: expiresAt,
+    };
+
+    let { error: insertError } = await admin.from("subscriptions").insert({
+      ...baseInsert,
+      payment_gateway: "fintar",
+      gateway_transaction_id: fintarTx.id,
+      checkout_url: fintarTx.checkout_url,
     });
+
+    // Fallback aman bila Migration 014 belum dijalankan di Supabase
+    if (
+      insertError &&
+      (insertError.code === "42703" ||
+        insertError.code === "PGRST204" ||
+        (insertError.message ?? "").includes("gateway_transaction_id") ||
+        (insertError.message ?? "").includes("payment_gateway"))
+    ) {
+      const retry = await admin.from("subscriptions").insert(baseInsert);
+      insertError = retry.error;
+    }
 
     if (insertError) {
       console.error("[API /api/checkout] Insert subscription failed:", insertError);
@@ -271,8 +292,8 @@ export async function POST(request: Request) {
 
     return NextResponse.json({
       orderId,
-      snapToken: snap.token,
-      redirectUrl: snap.redirect_url,
+      transactionId: fintarTx.id,
+      redirectUrl: fintarTx.checkout_url,
       amount: finalAmount,
       discountAmount: promoResult.discountAmount,
       promoApplied: promoResult.valid ? promoResult.code : null,
@@ -283,7 +304,7 @@ export async function POST(request: Request) {
     const message =
       err instanceof Error
         ? err.message
-        : "Gagal memproses transaksi Midtrans.";
+        : "Gagal memproses transaksi Fintar.";
     return NextResponse.json({ error: message }, { status: 500 });
   }
 }

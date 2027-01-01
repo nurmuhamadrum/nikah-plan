@@ -99,7 +99,7 @@ export default async function PrivacyPage() {
               </li>
               <li>
                 <strong>Data Transaksi:</strong> Order ID, jenis paket, nominal pembayaran,
-                kode promo, dan status pembayaran dari Midtrans. Kami{" "}
+                kode promo, dan status pembayaran dari Fintar. Kami{" "}
                 <strong>tidak pernah menyimpan</strong> nomor kartu kredit, CVV, maupun PIN
                 rekening bank Anda.
               </li>
@@ -146,7 +146,7 @@ export default async function PrivacyPage() {
                 penyimpanan file (bukti pembayaran &amp; galeri undangan).
               </li>
               <li>
-                <strong>Midtrans:</strong> Pemrosesan pembayaran transaksi Couple Pass secara
+                <strong>Fintar:</strong> Pemrosesan pembayaran transaksi Couple Pass secara
                 terstandarisasi.
               </li>
             </ul>

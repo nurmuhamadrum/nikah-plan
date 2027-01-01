@@ -110,7 +110,7 @@ export const USER_GUIDE_SECTIONS: UserGuideSection[] = [
       {
         title: "Selesaikan Pembayaran 1x Seumur Hidup",
         detail:
-          "Gunakan kode promo jika tersedia, selesaikan pembayaran via Midtrans (QRIS, VA Bank, E-Wallet). Begitu terverifikasi, akun langsung diarahkan ke Wizard Onboarding.",
+          "Gunakan kode promo jika tersedia, selesaikan pembayaran via Fintar (QRIS & Virtual Account Bank). Begitu terverifikasi, akun langsung diarahkan ke Wizard Onboarding.",
       },
       {
         title: "Isi Wizard 4 Langkah (Smart Allocator)",

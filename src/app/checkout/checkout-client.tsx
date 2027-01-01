@@ -1,7 +1,6 @@
 "use client";
 
 import { useEffect, useState, useCallback } from "react";
-import Script from "next/script";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import {
@@ -37,22 +36,6 @@ import {
 } from "@/components/ui/card";
 import { Separator } from "@/components/ui/separator";
 
-declare global {
-  interface Window {
-    snap?: {
-      pay: (
-        snapToken: string,
-        callbacks?: {
-          onSuccess?: (result: Record<string, unknown>) => void;
-          onPending?: (result: Record<string, unknown>) => void;
-          onError?: (result: Record<string, unknown>) => void;
-          onClose?: () => void;
-        }
-      ) => void;
-    };
-  }
-}
-
 interface CheckoutClientProps {
   isGuest?: boolean;
   userEmail: string;
@@ -61,8 +44,6 @@ interface CheckoutClientProps {
   plans: Record<PlanType, PlanDefinition>;
   isUpgrade?: boolean;
   upgradePrice?: number;
-  snapJsUrl: string;
-  midtransClientKey: string;
   callbackOrderId?: string;
   callbackClaimToken?: string;
   initialReferralCode?: string;
@@ -76,9 +57,7 @@ export function CheckoutClient({
   initialPlan,
   plans,
   isUpgrade = false,
-  upgradePrice = 50000,
-  snapJsUrl,
-  midtransClientKey,
+  upgradePrice = 10000,
   callbackOrderId,
   callbackClaimToken,
   initialReferralCode,
@@ -107,7 +86,6 @@ export function CheckoutClient({
     text: string;
   } | null>(null);
 
-  const [snapLoaded, setSnapLoaded] = useState(false);
   const [submitting, setSubmitting] = useState(false);
   const [verifying, setVerifying] = useState(false);
   const [errorMsg, setErrorMsg] = useState<string | null>(null);
@@ -369,9 +347,9 @@ export function CheckoutClient({
         return;
       }
 
-      const { orderId, snapToken, redirectUrl, claimToken } = data as {
+      const { orderId, redirectUrl, claimToken } = data as {
         orderId: string;
-        snapToken: string;
+        transactionId?: string;
         redirectUrl: string;
         claimToken?: string | null;
       };
@@ -389,28 +367,10 @@ export function CheckoutClient({
 
       setPendingOrder({ orderId, redirectUrl, claimToken: claimToken ?? null });
 
-      if (typeof window !== "undefined" && window.snap && snapToken) {
-        setSubmitting(false);
-        window.snap.pay(snapToken, {
-          onSuccess: () => {
-            verifyOrderStatus(orderId, claimToken);
-          },
-          onPending: () => {
-            setErrorMsg(
-              "Instruksi pembayaran telah dibuat. Selesaikan pembayaran lalu klik 'Periksa Status Pembayaran'."
-            );
-          },
-          onError: () => {
-            setErrorMsg("Pembayaran gagal diproses. Silakan coba metode lain.");
-          },
-          onClose: () => {
-            verifyOrderStatus(orderId, claimToken);
-          },
-        });
-      } else if (redirectUrl) {
+      if (redirectUrl) {
         window.location.href = redirectUrl;
       } else {
-        setErrorMsg("Midtrans Snap belum siap. Muat ulang halaman dan coba lagi.");
+        setErrorMsg("Tautan halaman pembayaran Fintar tidak tersedia. Coba lagi.");
         setSubmitting(false);
       }
     } catch {
@@ -421,15 +381,6 @@ export function CheckoutClient({
 
   return (
     <>
-      {midtransClientKey && (
-        <Script
-          src={snapJsUrl}
-          data-client-key={midtransClientKey}
-          strategy="afterInteractive"
-          onLoad={() => setSnapLoaded(true)}
-        />
-      )}
-
       <div className="relative min-h-screen px-4 py-8 overflow-x-hidden">
         <div
           aria-hidden="true"
@@ -684,14 +635,14 @@ export function CheckoutClient({
               )}
             </div>
 
-            {/* Order Summary & Midtrans Pay Button */}
+            {/* Order Summary & Fintar Pay Button */}
             <Card className="lg:col-span-5 rounded-[2rem] border border-black/[0.06] bg-white shadow-card sticky top-6">
               <CardHeader className="pb-4">
                 <CardTitle className="font-display text-xl text-[#323338]">
                   Ringkasan Pembayaran
                 </CardTitle>
                 <CardDescription className="text-[#535768]">
-                  Aktivasi otomatis via Midtrans Snap
+                  Aktivasi otomatis via Fintar (QRIS &amp; Virtual Account)
                 </CardDescription>
               </CardHeader>
 
@@ -926,7 +877,7 @@ export function CheckoutClient({
                             target="_blank"
                             rel="noreferrer"
                           >
-                            Buka Halaman Pembayaran Midtrans
+                            Buka Halaman Pembayaran Fintar
                             <ExternalLink className="h-3.5 w-3.5" />
                           </a>
                         </Button>
@@ -938,8 +889,7 @@ export function CheckoutClient({
                 <div className="flex items-center justify-center gap-1.5 text-[11px] text-sage-600 pt-1">
                   <ShieldCheck className="h-3.5 w-3.5 text-sage" />
                   <span>
-                    QRIS, Virtual Account, GoPay &amp; Kartu via Midtrans
-                    {snapLoaded ? " • Snap Siap" : ""}
+                    QRIS &amp; Virtual Account Bank aman via Fintar
                   </span>
                 </div>
 

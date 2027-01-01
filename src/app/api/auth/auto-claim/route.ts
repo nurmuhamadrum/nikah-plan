@@ -1,7 +1,7 @@
 import { NextResponse } from "next/server";
 import { z } from "zod";
 import { createClient } from "@/lib/supabase/server";
-import { claimPaidSubscriptionForUser } from "@/lib/midtrans";
+import { claimPaidSubscriptionForUser } from "@/lib/subscription-activation";
 
 const autoClaimSchema = z.object({
   claimToken: z.string().trim().min(16).max(128).optional().nullable(),

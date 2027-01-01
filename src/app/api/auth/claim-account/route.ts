@@ -1,7 +1,7 @@
 import { NextResponse } from "next/server";
 import { z } from "zod";
 import { createAdminClient } from "@/lib/supabase/admin";
-import { activatePaidSubscription } from "@/lib/midtrans";
+import { activatePaidSubscription } from "@/lib/subscription-activation";
 
 const claimAccountSchema = z.object({
   claimToken: z.string().trim().min(16).max(128),

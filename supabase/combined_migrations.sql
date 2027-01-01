@@ -1810,3 +1810,17 @@ UPDATE public.pricing_plans
 SET features = features || '[{"label": "Rundown Acara (Salin WA), Dokumen KUA, Seserahan & Timeline H-12", "included": true}]'::jsonb
 WHERE id = 'COMPLETE_PASS'
   AND NOT (features::text ILIKE '%Rundown Acara%');
+
+
+-- =============================================================================
+-- Migration 014: Migrasi Payment Gateway ke Fintar (https://api.fintar.id)
+-- =============================================================================
+
+ALTER TABLE public.subscriptions
+  ADD COLUMN IF NOT EXISTS payment_gateway VARCHAR(24) NOT NULL DEFAULT 'fintar',
+  ADD COLUMN IF NOT EXISTS gateway_transaction_id TEXT,
+  ADD COLUMN IF NOT EXISTS checkout_url TEXT;
+
+CREATE INDEX IF NOT EXISTS idx_subscriptions_gateway_tx_id
+  ON public.subscriptions(gateway_transaction_id)
+  WHERE gateway_transaction_id IS NOT NULL;
