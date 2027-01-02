@@ -164,10 +164,10 @@ function makeChime() {
 }
 
 /**
- * Generates a 60.0s warm, uplifting SaaS demo instrumental (F major, 104 BPM).
+ * Generates a warm, uplifting SaaS demo instrumental (F major, 104 BPM) for any target duration.
  * Soft Rhodes chord pad + delicate marimba/kalimba plucks + gentle low pulse.
  */
-function makeBgm60s(durationSec = 60.0) {
+function makeBgm(durationSec = 80.0) {
   const n = Math.floor(SR * durationSec);
   const left = new Float32Array(n);
   const right = new Float32Array(n);
@@ -304,22 +304,23 @@ function makeBgm60s(durationSec = 60.0) {
   return { left, right };
 }
 
-export function generateAllAudio(outDir) {
+export function generateAllAudio(outDir, durationSec = 80.0) {
   fs.mkdirSync(outDir, { recursive: true });
   writeWavMono(path.join(outDir, "click.wav"), makeClick());
   writeWavMono(path.join(outDir, "pop.wav"), makePop());
   writeWavMono(path.join(outDir, "whoosh.wav"), makeWhoosh());
   writeWavMono(path.join(outDir, "check.wav"), makeCheck());
   writeWavMono(path.join(outDir, "chime.wav"), makeChime());
-  const { left, right } = makeBgm60s(60.0);
-  writeWavStereo(path.join(outDir, "bgm-60s.wav"), left, right);
+  const { left, right } = makeBgm(durationSec);
+  const bgmFile = path.join(outDir, "bgm.wav");
+  writeWavStereo(bgmFile, left, right);
   return {
     click: path.join(outDir, "click.wav"),
     pop: path.join(outDir, "pop.wav"),
     whoosh: path.join(outDir, "whoosh.wav"),
     check: path.join(outDir, "check.wav"),
     chime: path.join(outDir, "chime.wav"),
-    bgm: path.join(outDir, "bgm-60s.wav"),
+    bgm: bgmFile,
   };
 }
 
