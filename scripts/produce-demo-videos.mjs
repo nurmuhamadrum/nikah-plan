@@ -1,21 +1,21 @@
 #!/usr/bin/env node
 /**
- * End-to-End 60-Second Smooth Real App Demo Video Producer for NikahPlan (v3)
+ * Full-Screen Coachmark Spotlight Tour Video Producer for NikahPlan (v4)
  *
  * Highlights:
- *   - 100% real live /demo application footage from 00:00 to 01:00 (no intro or outro bumper)
- *   - Deterministic frame-stepped 30fps CDP capture (zero frame drops, silky-smooth scroll & pointer)
- *   - Smooth 0.35s cross-dissolve (xfade) transitions between all 7 chapters
- *   - Includes full Live Invitation Preview chapter (real click "Buka Undangan" + smooth scroll)
- *   - Zoomed-in Mobile 9:16 screen (826x1510) with crisp top wording & zero blue line under device
+ *   - 100% Full-Screen edge-to-edge real application footage (ZERO outer frames, ZERO extra top/bottom wording)
+ *   - Desktop: 1280x720 @ 1.5x = exact 1920x1080 (16:9) native retina pixels
+ *   - Mobile:  360x640 @ 3.0x = exact 1080x1920 (9:16) native retina pixels
+ *   - Interactive Coachmark Spotlight Engine (Option 1: Soft Dimming + Electric Indigo #6161ff Ring + Tooltip Bubble)
+ *   - Complete 10-feature tour (~80.00s / 01:20) — zero intro/outro bumpers, smooth 30fps + 0.35s xfade
  *
  * Produces:
  *   Promo Masters (exports/videos/):
- *     - nikahplan-demo-desktop-1080p.mp4   (1920x1080, 16:9, 30fps, H.264 + AAC)
+ *     - nikahplan-demo-desktop-1080p.mp4    (1920x1080, 16:9, 30fps, H.264 + AAC)
  *     - nikahplan-demo-mobile-1080x1920.mp4 (1080x1920, 9:16, 30fps, H.264 + AAC)
  *   Web-Optimized Landing Page Videos (public/videos/):
- *     - nikahplan-demo-desktop.mp4         (1280x720, +faststart, lightweight)
- *     - nikahplan-demo-mobile.mp4          (540x960, +faststart, lightweight)
+ *     - nikahplan-demo-desktop.mp4          (1280x720, +faststart, lightweight)
+ *     - nikahplan-demo-mobile.mp4           (540x960, +faststart, lightweight)
  */
 
 import fs from "node:fs";
@@ -33,6 +33,7 @@ const FFMPEG = fs.existsSync("/opt/homebrew/bin/ffmpeg") ? "/opt/homebrew/bin/ff
 const FFPROBE = fs.existsSync("/opt/homebrew/bin/ffprobe") ? "/opt/homebrew/bin/ffprobe" : "ffprobe";
 const FPS = 30;
 const FADE_DUR = 0.35;
+const TOTAL_DURATION = 80.0;
 
 function loadPuppeteer() {
   const candidates = [
@@ -124,105 +125,24 @@ function startLocalServer(port) {
 }
 
 // ============================================================================
-// 7 Real-App Chapters (No Intro, No Outro — 6 xfade @ 0.35s = Exact 60.00s!)
-// Visible timeline:
-//   00:00-00:07 (7s)  Dashboard Anggaran (fast, immediate motion)
-//   00:07-00:15 (8s)  Vendor & Termin DP
-//   00:15-00:23 (8s)  Editor 12 Tema Undangan
-//   00:23-00:34 (11s) Preview Live Undangan (klik Buka Undangan + scroll isi)
-//   00:34-00:42 (8s)  Tabungan Bersama
-//   00:42-00:51 (9s)  Rundown, KUA & Seserahan
-//   00:51-01:00 (9s)  Timeline H-12 & Angpao Honeymoon
+// Complete 10-Feature Coachmark Storyboard (Exact 80.00s with 9 xfade @ 0.35s)
+// Sum of clipDuration = 83.15s; 83.15 - (9 * 0.35) = 80.00s exact!
 // ============================================================================
 const CHAPTERS = [
-  {
-    id: "dashboard",
-    index: "01",
-    visibleStart: 0,
-    clipDuration: 7.35,
-    route: "/demo",
-    urlDisplay: "nikahplan.id/demo",
-    badge: "Anggaran & Split Dana",
-    accent: "#6161ff",
-    desktopTitle: "Pantau Total Budget & Pembagian Dana Dua Keluarga",
-    mobileTitle: "Pantau Total Budget &\nDana Dua Keluarga",
-  },
-  {
-    id: "vendors",
-    index: "02",
-    visibleStart: 7,
-    clipDuration: 8.35,
-    route: "/demo/vendors",
-    urlDisplay: "nikahplan.id/demo/vendors",
-    badge: "Vendor & Termin DP",
-    accent: "#fdab3d",
-    desktopTitle: "Kelola Vendor & Jadwal Termin DP Anti Terlewat",
-    mobileTitle: "Kelola Vendor & Jadwal\nTermin DP Teratur",
-  },
-  {
-    id: "undangan_themes",
-    index: "03",
-    visibleStart: 15,
-    clipDuration: 8.35,
-    route: "/demo/undangan",
-    urlDisplay: "nikahplan.id/demo/undangan",
-    badge: "12 Tema Undangan Digital",
-    accent: "#9d50dd",
-    desktopTitle: "Pilih & Ganti 12 Tema Undangan Digital Real-Time",
-    mobileTitle: "Pilih & Ganti 12 Tema\nUndangan Real-Time",
-  },
-  {
-    id: "undangan_preview",
-    index: "04",
-    visibleStart: 23,
-    clipDuration: 11.35,
-    route: "/demo/undangan",
-    urlDisplay: "nikahplan.id/u/dimas-dan-nadya",
-    badge: "Preview Live Undangan",
-    accent: "#6161ff",
-    desktopTitle: "Buka Undangan Live: Mempelai, Jadwal, Amplop & RSVP",
-    mobileTitle: "Pratinjau Live Undangan\nDigital + RSVP Tamu",
-  },
-  {
-    id: "tabungan",
-    index: "05",
-    visibleStart: 34,
-    clipDuration: 8.35,
-    route: "/demo/tabungan",
-    urlDisplay: "nikahplan.id/demo/tabungan",
-    badge: "Tabungan Bersama",
-    accent: "#2a5c4e",
-    desktopTitle: "Proyeksi Tabungan Bersama vs Jadwal DP Vendor",
-    mobileTitle: "Tabungan Bersama &\nProyeksi Cashflow DP",
-  },
-  {
-    id: "kua_rundown",
-    index: "06",
-    visibleStart: 42,
-    clipDuration: 9.35,
-    route: "/demo/rundown",
-    urlDisplay: "nikahplan.id/demo/dokumen-kua",
-    badge: "Rundown, KUA & Seserahan",
-    accent: "#0073ea",
-    desktopTitle: "Rundown WhatsApp, Berkas KUA N1–N4 & Seserahan",
-    mobileTitle: "Rundown Acara, Berkas\nKUA N1–N4 & Seserahan",
-  },
-  {
-    id: "checklist_angpao",
-    index: "07",
-    visibleStart: 51,
-    clipDuration: 9.0,
-    route: "/demo/checklist",
-    urlDisplay: "nikahplan.id/demo/angpao",
-    badge: "Timeline H-12 & Angpao",
-    accent: "#6161ff",
-    desktopTitle: "Timeline H-12 Bulan, Rekap Angpao & Dana Honeymoon",
-    mobileTitle: "Timeline H-12, Rekap\nAngpao & Dana Honeymoon",
-  },
+  { id: "dashboard", index: "01", visibleStart: 0, clipDuration: 8.35 },
+  { id: "vendors", index: "02", visibleStart: 8, clipDuration: 8.35 },
+  { id: "undangan_themes", index: "03", visibleStart: 16, clipDuration: 9.35 },
+  { id: "undangan_preview", index: "04", visibleStart: 25, clipDuration: 11.35 },
+  { id: "tabungan", index: "05", visibleStart: 36, clipDuration: 8.35 },
+  { id: "rundown", index: "06", visibleStart: 44, clipDuration: 7.35 },
+  { id: "dokumen_kua", index: "07", visibleStart: 51, clipDuration: 7.35 },
+  { id: "seserahan", index: "08", visibleStart: 58, clipDuration: 7.35 },
+  { id: "checklist", index: "09", visibleStart: 65, clipDuration: 7.35 },
+  { id: "angpao", index: "10", visibleStart: 72, clipDuration: 8.0 },
 ];
 
 // ============================================================================
-// Page Helpers: Deterministic Frame-Stepped Pointer, Ripple & Scroll
+// Page Helpers: Pointer + Ripple + Coachmark Spotlight Engine (Option 1)
 // ============================================================================
 async function injectDemoHelpers(page, isMobile) {
   await page.evaluate((mobile) => {
@@ -230,7 +150,7 @@ async function injectDemoHelpers(page, isMobile) {
       localStorage.setItem("nikahplan_pwa_dismissed", "1");
     } catch {}
 
-    // Replace local 127.0.0.1 URL strings with production domain
+    // Replace local 127.0.0.1 URLs with production domain
     const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
     let node;
     while ((node = walker.nextNode())) {
@@ -244,8 +164,8 @@ async function injectDemoHelpers(page, isMobile) {
       style.id = "__np_demo_style";
       style.textContent = `
         html { scroll-behavior: auto !important; }
-        ::-webkit-scrollbar { width: 5px; height: 5px; }
-        ::-webkit-scrollbar-thumb { background: rgba(97,97,255,0.26); border-radius: 99px; }
+        ::-webkit-scrollbar { width: 4px; height: 4px; }
+        ::-webkit-scrollbar-thumb { background: rgba(97,97,255,0.28); border-radius: 99px; }
         #__np_pointer {
           position: fixed;
           top: 0;
@@ -260,15 +180,24 @@ async function injectDemoHelpers(page, isMobile) {
           position: fixed;
           z-index: 2147483646;
           pointer-events: none;
-          width: ${mobile ? 46 : 38}px;
-          height: ${mobile ? 46 : 38}px;
-          margin-left: ${mobile ? -23 : -19}px;
-          margin-top: ${mobile ? -23 : -19}px;
+          width: ${mobile ? 44 : 38}px;
+          height: ${mobile ? 44 : 38}px;
+          margin-left: ${mobile ? -22 : -19}px;
+          margin-top: ${mobile ? -22 : -19}px;
           border-radius: 9999px;
           border: 3px solid #6161ff;
-          background: rgba(97, 97, 255, 0.22);
+          background: rgba(97, 97, 255, 0.24);
           transform: scale(0.35);
           opacity: 1;
+        }
+        #__np_coachmark_root {
+          position: fixed;
+          inset: 0;
+          z-index: 2147483640;
+          pointer-events: none;
+          opacity: 0;
+          font-family: var(--font-poppins), 'Poppins', -apple-system, sans-serif;
+          -webkit-font-smoothing: antialiased;
         }
       `;
       document.head.appendChild(style);
@@ -278,14 +207,20 @@ async function injectDemoHelpers(page, isMobile) {
       const ptr = document.createElement("div");
       ptr.id = "__np_pointer";
       if (mobile) {
-        ptr.innerHTML = `<div style="width:26px;height:26px;margin-left:-13px;margin-top:-13px;border-radius:9999px;background:rgba(97,97,255,0.3);border:2.5px solid #ffffff;box-shadow:0 4px 14px rgba(50,51,56,0.32);"></div>`;
+        ptr.innerHTML = `<div style="width:24px;height:24px;margin-left:-12px;margin-top:-12px;border-radius:9999px;background:rgba(97,97,255,0.32);border:2.5px solid #ffffff;box-shadow:0 4px 14px rgba(50,51,56,0.34);"></div>`;
       } else {
-        ptr.innerHTML = `<svg width="26" height="26" viewBox="0 0 28 28" fill="none" style="filter:drop-shadow(0 3px 6px rgba(24,28,46,0.35))"><path d="M5 3L22 14.2L13.8 15.8L10.4 23.8L5 3Z" fill="#323338" stroke="#ffffff" stroke-width="2" stroke-linejoin="round"/></svg>`;
+        ptr.innerHTML = `<svg width="26" height="26" viewBox="0 0 28 28" fill="none" style="filter:drop-shadow(0 3px 6px rgba(24,28,46,0.36))"><path d="M5 3L22 14.2L13.8 15.8L10.4 23.8L5 3Z" fill="#323338" stroke="#ffffff" stroke-width="2" stroke-linejoin="round"/></svg>`;
       }
       document.body.appendChild(ptr);
     }
 
-    window.__npPtrPos = window.__npPtrPos || { x: mobile ? 188 : 640, y: mobile ? 340 : 360 };
+    if (!document.getElementById("__np_coachmark_root")) {
+      const cm = document.createElement("div");
+      cm.id = "__np_coachmark_root";
+      document.body.appendChild(cm);
+    }
+
+    window.__npPtrPos = window.__npPtrPos || { x: mobile ? 180 : 640, y: mobile ? 320 : 360 };
     window.__npSetPtr = (x, y, visible = true) => {
       const el = document.getElementById("__np_pointer");
       if (!el) return;
@@ -293,6 +228,7 @@ async function injectDemoHelpers(page, isMobile) {
       el.style.transform = `translate3d(${x.toFixed(1)}px, ${y.toFixed(1)}px, 0)`;
       window.__npPtrPos = { x, y };
     };
+
     window.__npSetRipple = (x, y, progress) => {
       let r = document.getElementById("__np_active_ripple");
       if (progress < 0 || progress >= 1) {
@@ -311,6 +247,96 @@ async function injectDemoHelpers(page, isMobile) {
       r.style.transform = `scale(${(0.35 + 1.05 * ease).toFixed(3)})`;
       r.style.opacity = String((1 - progress).toFixed(3));
     };
+
+    // Coachmark Spotlight Renderer (Option 1: Soft Dimming + Glowing #6161ff Ring + Surface Ink #323338 Tooltip)
+    window.__npRenderCoachmark = (cfg) => {
+      const root = document.getElementById("__np_coachmark_root");
+      if (!root) return;
+      if (!cfg || cfg.alpha <= 0.002) {
+        root.style.opacity = "0";
+        root.innerHTML = "";
+        return;
+      }
+
+      const vw = window.innerWidth;
+      const vh = window.innerHeight;
+      const pad = mobile ? 6 : 8;
+      const rx = Math.max(4, cfg.rect.left - pad);
+      const ry = Math.max(4, cfg.rect.top - pad);
+      const rw = Math.min(vw - rx - 4, cfg.rect.width + pad * 2);
+      const rh = Math.min(vh - ry - 4, cfg.rect.height + pad * 2);
+      const radius = mobile ? 14 : 16;
+
+      // Tooltip dimensions & smart placement (below or above spotlight, safely clamped inside viewport)
+      const tipW = mobile ? Math.min(324, vw - 24) : 370;
+      const tipMargin = mobile ? 12 : 24;
+      const targetCenterX = rx + rw / 2;
+      const tipLeft = Math.max(tipMargin, Math.min(vw - tipW - tipMargin, targetCenterX - tipW / 2));
+      const arrowLeft = Math.max(22, Math.min(tipW - 22, targetCenterX - tipLeft));
+
+      const spaceBelow = vh - (ry + rh);
+      const spaceAbove = ry;
+      const placeBelow = cfg.preferAbove ? spaceAbove < 142 && spaceBelow >= spaceAbove : spaceBelow >= 136 || spaceBelow >= spaceAbove;
+      const gap = 14;
+      const tipYStyle = placeBelow
+        ? `top:${Math.min(vh - 132, ry + rh + gap).toFixed(1)}px;`
+        : `bottom:${Math.min(vh - 132, vh - ry + gap).toFixed(1)}px;`;
+
+      const shiftPx = (1 - cfg.pop) * (placeBelow ? 10 : -10);
+      const tipScale = 0.93 + 0.07 * cfg.pop;
+      const ringScale = 1 + 0.008 * Math.sin(cfg.pulsePhase || 0);
+      const ringGlow = 5 + 3 * Math.sin(cfg.pulsePhase || 0);
+
+      // 10-dot mini tour progress strip
+      const dotsHtml = Array.from({ length: cfg.total }, (_, idx) => {
+        const n = idx + 1;
+        if (n === cfg.step) {
+          return `<span style="width:16px;height:5px;border-radius:99px;background:${cfg.accent};display:inline-block;"></span>`;
+        }
+        if (n < cfg.step) {
+          return `<span style="width:5px;height:5px;border-radius:99px;background:#4ade80;display:inline-block;"></span>`;
+        }
+        return `<span style="width:5px;height:5px;border-radius:99px;background:rgba(255,255,255,0.24);display:inline-block;"></span>`;
+      }).join("");
+
+      const arrowHtml = placeBelow
+        ? `<div style="position:absolute;top:-7px;left:${(arrowLeft - 7).toFixed(1)}px;width:14px;height:14px;background:#323338;border-left:1.5px solid rgba(255,255,255,0.16);border-top:1.5px solid rgba(255,255,255,0.16);transform:rotate(45deg);border-radius:2px 0 0 0;"></div>`
+        : `<div style="position:absolute;bottom:-7px;left:${(arrowLeft - 7).toFixed(1)}px;width:14px;height:14px;background:#323338;border-right:1.5px solid rgba(255,255,255,0.16);border-bottom:1.5px solid rgba(255,255,255,0.16);transform:rotate(45deg);border-radius:0 0 2px 0;"></div>`;
+
+      root.style.opacity = String(cfg.alpha.toFixed(3));
+      root.innerHTML = `
+        <svg width="${vw}" height="${vh}" viewBox="0 0 ${vw} ${vh}" style="position:fixed;inset:0;width:100%;height:100%;">
+          <defs>
+            <mask id="__np_spot_mask">
+              <rect x="0" y="0" width="${vw}" height="${vh}" fill="white" />
+              <rect x="${rx.toFixed(1)}" y="${ry.toFixed(1)}" width="${rw.toFixed(1)}" height="${rh.toFixed(1)}" rx="${radius}" fill="black" />
+            </mask>
+          </defs>
+          <rect x="0" y="0" width="${vw}" height="${vh}" fill="rgba(24, 28, 46, 0.45)" mask="url(#__np_spot_mask)" />
+        </svg>
+
+        <div style="position:fixed;left:${rx.toFixed(1)}px;top:${ry.toFixed(1)}px;width:${rw.toFixed(1)}px;height:${rh.toFixed(1)}px;border-radius:${radius}px;border:3px solid #6161ff;box-shadow:0 0 0 ${ringGlow.toFixed(1)}px rgba(97,97,255,0.24), 0 12px 30px rgba(97,97,255,0.22);transform:scale(${ringScale.toFixed(4)});transform-origin:center;"></div>
+
+        <div style="position:fixed;left:${tipLeft.toFixed(1)}px;${tipYStyle}width:${tipW}px;border-radius:16px;background:#323338;border:1.5px solid rgba(255,255,255,0.16);padding:${mobile ? "12px 14px" : "14px 16px"};color:#ffffff;box-shadow:0 20px 44px rgba(18,22,38,0.42);transform:translate3d(0,${shiftPx.toFixed(1)}px,0) scale(${tipScale.toFixed(3)});transform-origin:${arrowLeft.toFixed(1)}px ${placeBelow ? "top" : "bottom"};">
+          ${arrowHtml}
+          <div style="display:flex;align-items:center;gap:8px;margin-bottom:5px;">
+            <span style="display:inline-flex;align-items:center;border-radius:999px;background:${cfg.accent};color:#ffffff;font-size:${mobile ? "10px" : "11px"};font-weight:600;padding:2px 9px;letter-spacing:-0.01em;white-space:nowrap;">
+              ${cfg.step}/${cfg.total}
+            </span>
+            <span style="font-size:${mobile ? "13.5px" : "15px"};font-weight:600;letter-spacing:-0.02em;color:#ffffff;line-height:1.25;">
+              ${cfg.title}
+            </span>
+          </div>
+          <p style="font-size:${mobile ? "11.5px" : "12.5px"};font-weight:400;line-height:1.45;color:rgba(255,255,255,0.88);margin:0 0 8px 0;">
+            ${cfg.desc}
+          </p>
+          <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;">
+            <div style="display:flex;align-items:center;gap:4px;">${dotsHtml}</div>
+            <span style="font-size:10px;font-weight:500;color:#dbdbff;letter-spacing:0.01em;">nikahplan.id</span>
+          </div>
+        </div>
+      `;
+    };
   }, isMobile);
 }
 
@@ -322,19 +348,19 @@ async function navigateClean(page, url, isMobile) {
 }
 
 // ============================================================================
-// Deterministic 30fps Frame-Stepped Recorder (Zero Stutter, True 30fps!)
+// Deterministic 30fps Recorder with Built-in Coachmark Spotlight Support
 // ============================================================================
 const easeInOutCubic = (u) => (u < 0.5 ? 4 * u * u * u : 1 - Math.pow(-2 * u + 2, 3) / 2);
 const easeOutCubic = (u) => 1 - Math.pow(1 - u, 3);
 
 class DeterministicRecorder {
-  constructor(page, outMp4) {
+  constructor(page, outMp4, isMobile) {
     this.page = page;
     this.outMp4 = outMp4;
+    this.isMobile = isMobile;
     this.cdp = null;
     this.ff = null;
     this.ffErr = "";
-    this.frameCount = 0;
   }
 
   async start() {
@@ -362,7 +388,6 @@ class DeterministicRecorder {
   }
 
   async captureFrame() {
-    // Wait one compositor paint tick so scroll/DOM updates are flushed cleanly
     await this.page.evaluate(() => new Promise((r) => requestAnimationFrame(() => r())));
     const { data } = await this.cdp.send("Page.captureScreenshot", {
       format: "jpeg",
@@ -372,29 +397,28 @@ class DeterministicRecorder {
     if (!this.ff.stdin.write(buf)) {
       await new Promise((r) => this.ff.stdin.once("drain", r));
     }
-    this.frameCount++;
   }
 
   async hold(sec) {
     const n = Math.max(1, Math.round(sec * FPS));
-    for (let i = 0; i < n; i++) {
-      await this.captureFrame();
-    }
+    for (let i = 0; i < n; i++) await this.captureFrame();
   }
 
-  async movePointer(toX, toY, sec = 0.45) {
+  async movePointer(toX, toY, sec = 0.4) {
     const from = await this.page.evaluate(() => window.__npPtrPos || { x: 200, y: 200 });
     const n = Math.max(2, Math.round(sec * FPS));
     for (let i = 1; i <= n; i++) {
       const e = easeOutCubic(i / n);
-      const cx = from.x + (toX - from.x) * e;
-      const cy = from.y + (toY - from.y) * e;
-      await this.page.evaluate((x, y) => window.__npSetPtr(x, y, true), cx, cy);
+      await this.page.evaluate(
+        (x, y) => window.__npSetPtr(x, y, true),
+        from.x + (toX - from.x) * e,
+        from.y + (toY - from.y) * e
+      );
       await this.captureFrame();
     }
   }
 
-  async scrollWindow(targetY, sec = 1.8) {
+  async scrollWindow(targetY, sec = 1.6) {
     const { startY, maxScroll } = await this.page.evaluate(() => ({
       startY: window.scrollY,
       maxScroll: Math.max(0, document.documentElement.scrollHeight - window.innerHeight),
@@ -408,7 +432,7 @@ class DeterministicRecorder {
     }
   }
 
-  async scrollContainer(finderFn, targetRatioOrPx, sec = 2.5, isRatio = true) {
+  async scrollContainer(finderFn, targetRatioOrPx, sec = 2.2, isRatio = true) {
     const info = await this.page.evaluate(finderFn);
     if (!info || !info.found || info.maxScroll <= 10) {
       await this.hold(sec);
@@ -433,7 +457,7 @@ class DeterministicRecorder {
     }
   }
 
-  async clickMatch(selectors, textIncludes, { moveSec = 0.42, rippleSec = 0.3, settleSec = 0.55 } = {}) {
+  async clickMatch(selectors, textIncludes, { moveSec = 0.38, rippleSec = 0.28, settleSec = 0.5 } = {}) {
     const rect = await this.page.evaluate(
       (sels, txt) => {
         const list = Array.isArray(sels) ? sels : [sels];
@@ -461,7 +485,6 @@ class DeterministicRecorder {
     if (!rect.found) return false;
 
     await this.movePointer(rect.x, rect.y, moveSec);
-    // Click real DOM element right as ripple starts
     await this.page.mouse.click(rect.x, rect.y);
     const rFrames = Math.max(4, Math.round(rippleSec * FPS));
     for (let i = 0; i <= rFrames; i++) {
@@ -471,6 +494,132 @@ class DeterministicRecorder {
     await this.page.evaluate(() => window.__npSetRipple(0, 0, -1));
     if (settleSec > 0) await this.hold(settleSec);
     return true;
+  }
+
+  /**
+   * Finds a real DOM element matching text/selector, renders a smooth 30fps
+   * Option 1 Coachmark Spotlight (soft dimming + #6161ff ring + #323338 tooltip bubble).
+   */
+  async showCoachmark({
+    selectors = ["div", "section", "button"],
+    textMatch,
+    step,
+    total = 10,
+    title,
+    desc,
+    accent = "#6161ff",
+    holdSec = 2.0,
+    maxHeight,
+    preferAbove = false,
+    preferExactButton = false,
+  }) {
+    const mh = maxHeight || (this.isMobile ? 250 : 280);
+    const found = await this.page.evaluate(
+      (sels, txt, maxH, exactBtn, mobile) => {
+        const vw = window.innerWidth;
+        const vh = window.innerHeight;
+        const list = Array.isArray(sels) ? sels : [sels];
+
+        const isGoodBox = (r) =>
+          r.width >= (exactBtn ? 80 : 140) &&
+          r.height >= (exactBtn ? 28 : 54) &&
+          r.height <= maxH &&
+          r.width <= vw - 8 &&
+          r.top >= -10 &&
+          r.bottom <= vh + 10;
+
+        let best = null;
+        for (const sel of list) {
+          const nodes = [...document.querySelectorAll(sel)];
+          for (const el of nodes) {
+            const st = window.getComputedStyle(el);
+            if (st.display === "none" || st.visibility === "hidden" || st.opacity === "0") continue;
+            if (!el.textContent?.toLowerCase().includes(txt.toLowerCase())) continue;
+
+            // Walk upward from matching node to find the tightest visible card/button
+            let cur = el;
+            for (let depth = 0; depth < 6 && cur && cur !== document.body; depth++) {
+              const r = cur.getBoundingClientRect();
+              const cls = typeof cur.className === "string" ? cur.className : "";
+              const looksLikeCard =
+                exactBtn
+                  ? cur.tagName === "BUTTON" || cls.includes("rounded")
+                  : cls.includes("rounded") && (cls.includes("border") || cls.includes("bg-") || cls.includes("shadow"));
+              if (looksLikeCard && isGoodBox(r)) {
+                const area = r.width * r.height;
+                if (!best || (exactBtn ? area < best.area : area > best.area)) {
+                  best = {
+                    area,
+                    rect: {
+                      left: Math.max(8, r.left),
+                      top: Math.max(8, r.top),
+                      width: Math.min(vw - 16, r.width),
+                      height: Math.min(vh - 16, r.height),
+                    },
+                  };
+                }
+                if (exactBtn) break;
+              }
+              cur = cur.parentElement;
+            }
+          }
+        }
+        // Fallback safe centered upper card rect if selector didn't match closely
+        if (!best) {
+          return {
+            left: mobile ? 14 : 284,
+            top: mobile ? 105 : 118,
+            width: mobile ? vw - 28 : vw - 316,
+            height: mobile ? 175 : 190,
+          };
+        }
+        return best.rect;
+      },
+      selectors,
+      textMatch,
+      mh,
+      preferExactButton,
+      this.isMobile
+    );
+
+    // Hide pointer while coachmark is focused
+    await this.page.evaluate(() => {
+      const p = window.__npPtrPos || { x: -100, y: -100 };
+      window.__npSetPtr(p.x, p.y, false);
+    });
+
+    const inFrames = Math.round(0.38 * FPS);
+    const holdFrames = Math.round(holdSec * FPS);
+    const outFrames = Math.round(0.28 * FPS);
+
+    for (let i = 1; i <= inFrames; i++) {
+      const u = i / inFrames;
+      await this.page.evaluate(
+        (c) => window.__npRenderCoachmark(c),
+        { rect: found, step, total, title, desc, accent, preferAbove, alpha: easeOutCubic(u), pop: easeOutCubic(u), pulsePhase: 0 }
+      );
+      await this.captureFrame();
+    }
+
+    for (let i = 0; i < holdFrames; i++) {
+      const phase = (i / FPS) * 4.4;
+      await this.page.evaluate(
+        (c) => window.__npRenderCoachmark(c),
+        { rect: found, step, total, title, desc, accent, preferAbove, alpha: 1, pop: 1, pulsePhase: phase }
+      );
+      await this.captureFrame();
+    }
+
+    for (let i = 1; i <= outFrames; i++) {
+      const u = 1 - i / outFrames;
+      await this.page.evaluate(
+        (c) => window.__npRenderCoachmark(c),
+        { rect: found, step, total, title, desc, accent, preferAbove, alpha: easeOutCubic(u), pop: 0.96 + 0.04 * u, pulsePhase: 0 }
+      );
+      await this.captureFrame();
+    }
+
+    await this.page.evaluate(() => window.__npRenderCoachmark(null));
   }
 
   async stop() {
@@ -485,13 +634,11 @@ class DeterministicRecorder {
   }
 }
 
-// Helper function evaluated in browser to locate the scrollable invitation inner container
 const FIND_INVITATION_SCROLLER = () => {
   const candidates = [...document.querySelectorAll("div.overflow-y-auto")].filter((el) => {
     const r = el.getBoundingClientRect();
-    return r.width > 200 && r.height > 250 && el.scrollHeight > el.clientHeight + 80;
+    return r.width > 180 && r.height > 220 && el.scrollHeight > el.clientHeight + 80;
   });
-  // Prefer the innermost invitation preview scroller (not outer dialog wrapper)
   const target =
     candidates.find((el) => el.querySelector("section, h1, h2") && el.clientWidth <= 440) ||
     candidates[candidates.length - 1];
@@ -506,166 +653,192 @@ const FIND_INVITATION_SCROLLER = () => {
 };
 
 // ============================================================================
-// Smooth Choreographies for All 7 Real-App Chapters (Desktop & Mobile)
+// Complete 10-Module Full-Screen Coachmark Choreographies (Desktop & Mobile)
 // ============================================================================
 async function recordAllRealScenes(browser, baseUrl, mode, tmpDir) {
   const isMobile = mode === "mobile";
   const page = await browser.newPage();
 
   if (isMobile) {
-    // 376x688 @ 2x = 752x1376 exact even retina pixels -> enlarged zoomed mobile screen!
+    // 360x640 @ 3x = EXACT 1080x1920 (9:16) Full-Screen Retina!
     await page.setViewport({
-      width: 376,
-      height: 688,
-      deviceScaleFactor: 2,
+      width: 360,
+      height: 640,
+      deviceScaleFactor: 3,
       isMobile: true,
       hasTouch: true,
     });
   } else {
-    // 1280x720 @ 1.25x = exact 1600x900 native crisp retina pixels
+    // 1280x720 @ 1.5x = EXACT 1920x1080 (16:9) Full-Screen Retina!
     await page.setViewport({
       width: 1280,
       height: 720,
-      deviceScaleFactor: 1.25,
+      deviceScaleFactor: 1.5,
     });
   }
 
-  // Verify fresh server + CSS loaded
   await navigateClean(page, `${baseUrl}/demo`, isMobile);
   const cssCount = await page.evaluate(() => document.styleSheets.length);
-  if (cssCount < 1) {
-    throw new Error(`No CSS stylesheets loaded at ${baseUrl}/demo — aborting`);
-  }
+  if (cssCount < 1) throw new Error(`No CSS stylesheets loaded at ${baseUrl}/demo`);
 
   const clips = {};
 
-  // --- 01: Dashboard Anggaran (7.35s — SHORT & IMMEDIATELY MOVING!) ---
+  // --- 01: Dashboard Anggaran (8.35s — Immediate motion + Coachmark 1/10) ---
   clips.dashboard = path.join(tmpDir, `raw-${mode}-dashboard.mp4`);
   await navigateClean(page, `${baseUrl}/demo`, isMobile);
   {
-    const rec = new DeterministicRecorder(page, clips.dashboard);
+    const rec = new DeterministicRecorder(page, clips.dashboard, isMobile);
     await rec.start();
-    // Immediate smooth motion from 0.25s (no long static pause!)
-    await rec.hold(0.25);
-    await rec.movePointer(isMobile ? 210 : 680, isMobile ? 260 : 280, 0.55);
-    await rec.scrollWindow(isMobile ? 480 : 380, 2.35);
-    await rec.hold(0.35);
-    await rec.scrollWindow(isMobile ? 960 : 780, 2.35);
+    await rec.hold(0.2);
+    await rec.scrollWindow(isMobile ? 95 : 40, 0.55);
+    await rec.showCoachmark({
+      textMatch: "Sisa Anggaran Tersedia",
+      step: 1,
+      title: "Pantau Sisa Budget & Split Dana",
+      desc: "Lihat sisa dana tersedia, total deal vendor, serta pembagian biaya dua keluarga secara real-time.",
+      accent: "#6161ff",
+      holdSec: 2.15,
+    });
+    await rec.scrollWindow(isMobile ? 560 : 410, 2.2);
     await rec.hold(0.45);
-    await rec.scrollWindow(0, 1.05);
+    await rec.scrollWindow(isMobile ? 960 : 760, 1.85);
+    await rec.hold(0.25);
     await rec.stop();
   }
 
-  // --- 02: Vendor & Termin DP (8.35s) ---
+  // --- 02: Vendor & Termin DP (8.35s — Coachmark 2/10) ---
   clips.vendors = path.join(tmpDir, `raw-${mode}-vendors.mp4`);
   await navigateClean(page, `${baseUrl}/demo/vendors`, isMobile);
   {
-    const rec = new DeterministicRecorder(page, clips.vendors);
+    const rec = new DeterministicRecorder(page, clips.vendors, isMobile);
     await rec.start();
-    await rec.hold(0.35);
-    await rec.movePointer(isMobile ? 190 : 560, isMobile ? 280 : 290, 0.55);
-    await rec.scrollWindow(isMobile ? 500 : 360, 2.6);
-    await rec.hold(0.45);
-    await rec.scrollWindow(isMobile ? 1020 : 760, 2.9);
-    await rec.hold(0.6);
-    await rec.scrollWindow(isMobile ? 240 : 180, 0.9);
+    await rec.hold(0.2);
+    await rec.scrollWindow(isMobile ? 340 : 210, 1.0);
+    await rec.showCoachmark({
+      textMatch: "Jadwal Termin Pembayaran",
+      step: 2,
+      title: "Kelola Vendor & Termin DP",
+      desc: "Pantau termin lunas dan jadwal pembayaran jatuh tempo lengkap dengan pengingat kalender.",
+      accent: "#fdab3d",
+      holdSec: 2.15,
+    });
+    await rec.scrollWindow(isMobile ? 880 : 620, 2.5);
+    await rec.hold(0.5);
+    await rec.scrollWindow(isMobile ? 1160 : 880, 1.3);
     await rec.stop();
   }
 
-  // --- 03: Editor 12 Tema Undangan (8.35s) ---
+  // --- 03: 12 Tema Undangan Digital (9.35s — Coachmark 3/10 + Live Theme Switch) ---
   clips.undangan_themes = path.join(tmpDir, `raw-${mode}-undangan_themes.mp4`);
   await navigateClean(page, `${baseUrl}/demo/undangan?theme=NEWSPAPER_ZINE`, isMobile);
   {
-    const rec = new DeterministicRecorder(page, clips.undangan_themes);
+    const rec = new DeterministicRecorder(page, clips.undangan_themes, isMobile);
     await rec.start();
-    await rec.hold(0.35);
-    await rec.scrollWindow(isMobile ? 210 : 120, 0.85);
-    // Live switch theme 1: Koran Indie -> Aura Glass
+    await rec.scrollWindow(isMobile ? 230 : 120, 0.75);
+    await rec.showCoachmark({
+      selectors: ["div", "button[role='combobox']"],
+      textMatch: "Pilih Tema Undangan",
+      step: 3,
+      title: "Pilih 12 Tema Undangan Digital",
+      desc: "Ganti desain undangan Gen-Z, Editorial, atau Adat secara instan tanpa biaya tambahan.",
+      accent: "#9d50dd",
+      holdSec: 2.0,
+      maxHeight: 165,
+    });
     const open1 =
-      (await rec.clickMatch(["button[role='combobox']"], "Wedding Times", { moveSec: 0.45, settleSec: 0.45 })) ||
-      (await rec.clickMatch(["button[role='combobox']"], "Koran", { moveSec: 0.45, settleSec: 0.45 }));
+      (await rec.clickMatch(["button[role='combobox']"], "Wedding Times", { moveSec: 0.4, settleSec: 0.4 })) ||
+      (await rec.clickMatch(["button[role='combobox']"], "Koran", { moveSec: 0.4, settleSec: 0.4 }));
     if (open1) {
-      await rec.clickMatch(["[role='option']"], "Aura Glass", { moveSec: 0.4, settleSec: 1.4 });
-      // Live switch theme 2: Aura Glass -> Javanese Heritage
-      const open2 = await rec.clickMatch(["button[role='combobox']"], "Aura Glass", { moveSec: 0.4, settleSec: 0.4 });
+      await rec.clickMatch(["[role='option']"], "Aura Glass", { moveSec: 0.35, settleSec: 1.25 });
+      const open2 = await rec.clickMatch(["button[role='combobox']"], "Aura Glass", { moveSec: 0.35, settleSec: 0.35 });
       if (open2) {
-        await rec.clickMatch(["[role='option']"], "Javanese", { moveSec: 0.4, settleSec: 1.45 });
+        await rec.clickMatch(["[role='option']"], "Javanese", { moveSec: 0.35, settleSec: 1.25 });
       }
     } else {
       await rec.hold(3.5);
     }
-    await rec.hold(0.6);
+    await rec.hold(0.4);
     await rec.stop();
   }
 
-  // --- 04: Preview Live Undangan Digital (11.35s — Click "Buka Undangan" & Smooth Scroll Content!) ---
+  // --- 04: Preview Live Undangan Digital (11.35s — Coachmark 4/10 + Buka Undangan + Smooth Scroll!) ---
   clips.undangan_preview = path.join(tmpDir, `raw-${mode}-undangan_preview.mp4`);
   await navigateClean(page, `${baseUrl}/demo/undangan?theme=AURA_GLASS`, isMobile);
   {
-    const rec = new DeterministicRecorder(page, clips.undangan_preview);
+    const rec = new DeterministicRecorder(page, clips.undangan_preview, isMobile);
     await rec.start();
     if (isMobile) {
-      await rec.hold(0.25);
-      // Tap "Pratinjau Penuh" button in top dark header or sticky bottom bar
+      await rec.hold(0.15);
       const openedModal =
-        (await rec.clickMatch(["button"], "Pratinjau Penuh", { moveSec: 0.42, settleSec: 0.65 })) ||
-        (await rec.clickMatch(["button"], "Pratinjau", { moveSec: 0.42, settleSec: 0.65 }));
+        (await rec.clickMatch(["button"], "Pratinjau Penuh", { moveSec: 0.35, settleSec: 0.55 })) ||
+        (await rec.clickMatch(["button"], "Pratinjau", { moveSec: 0.35, settleSec: 0.55 }));
       if (openedModal) {
-        // Click real "Buka Undangan" button inside the live cover!
+        await rec.showCoachmark({
+          selectors: ["button"],
+          textMatch: "Buka Undangan",
+          step: 4,
+          title: "Pratinjau Live Undangan Tamu",
+          desc: "Dilengkapi nama tamu personal, musik ambient, jadwal akad, amplop digital, dan RSVP otomatis.",
+          accent: "#6161ff",
+          holdSec: 1.9,
+          preferAbove: true,
+          preferExactButton: true,
+          maxHeight: 90,
+        });
         const openedCover =
-          (await rec.clickMatch(["button"], "Buka Undangan", { moveSec: 0.5, settleSec: 0.85 })) ||
-          (await rec.clickMatch(["button"], "Isi Undangan", { moveSec: 0.45, settleSec: 0.75 }));
+          (await rec.clickMatch(["button"], "Buka Undangan", { moveSec: 0.38, settleSec: 0.7 })) ||
+          (await rec.clickMatch(["button"], "Isi Undangan", { moveSec: 0.38, settleSec: 0.6 }));
         if (openedCover) {
-          // Smoothly scroll through the entire real wedding invitation content (Quote -> Couple -> Schedule -> Gift -> RSVP)
-          await rec.scrollContainer(FIND_INVITATION_SCROLLER, 0.34, 2.35, true);
+          await rec.scrollContainer(FIND_INVITATION_SCROLLER, 0.36, 2.0, true);
+          await rec.hold(0.25);
+          await rec.scrollContainer(FIND_INVITATION_SCROLLER, 0.72, 2.1, true);
+          await rec.hold(0.25);
+          await rec.scrollContainer(FIND_INVITATION_SCROLLER, 0.98, 1.8, true);
           await rec.hold(0.35);
-          await rec.scrollContainer(FIND_INVITATION_SCROLLER, 0.68, 2.45, true);
-          await rec.hold(0.35);
-          await rec.scrollContainer(FIND_INVITATION_SCROLLER, 0.96, 2.15, true);
-          await rec.hold(0.45);
-        } else {
-          await rec.hold(6.5);
         }
-      } else {
-        await rec.hold(8.5);
       }
     } else {
-      // Desktop: Right-hand LivePreviewPanel is directly visible alongside editor!
-      await rec.scrollWindow(110, 0.55);
-      await rec.hold(0.35);
-      // Click real "Buka Undangan" button inside the embedded live phone preview!
+      await rec.scrollWindow(110, 0.5);
+      await rec.showCoachmark({
+        selectors: ["aside button", "button"],
+        textMatch: "Buka Undangan",
+        step: 4,
+        title: "Pratinjau Live Undangan Tamu",
+        desc: "Ketuk Buka Undangan untuk melihat profil mempelai, hitung mundur, jadwal acara, amplop digital, dan RSVP.",
+        accent: "#6161ff",
+        holdSec: 2.0,
+        preferAbove: true,
+        preferExactButton: true,
+        maxHeight: 90,
+      });
       const openedCover =
-        (await rec.clickMatch(["aside button", "button"], "Buka Undangan", { moveSec: 0.55, settleSec: 0.9 })) ||
-        (await rec.clickMatch(["aside button", "button"], "Isi Undangan", { moveSec: 0.5, settleSec: 0.8 }));
+        (await rec.clickMatch(["aside button", "button"], "Buka Undangan", { moveSec: 0.42, settleSec: 0.75 })) ||
+        (await rec.clickMatch(["aside button", "button"], "Isi Undangan", { moveSec: 0.4, settleSec: 0.65 }));
       if (openedCover) {
-        // Smoothly scroll through the entire live invitation inside the phone mockup
-        await rec.scrollContainer(FIND_INVITATION_SCROLLER, 0.32, 2.45, true);
-        await rec.hold(0.4);
-        await rec.scrollContainer(FIND_INVITATION_SCROLLER, 0.66, 2.55, true);
-        await rec.hold(0.4);
-        await rec.scrollContainer(FIND_INVITATION_SCROLLER, 0.97, 2.3, true);
-        await rec.hold(0.45);
-      } else {
-        await rec.hold(7.5);
+        await rec.scrollContainer(FIND_INVITATION_SCROLLER, 0.35, 2.1, true);
+        await rec.hold(0.3);
+        await rec.scrollContainer(FIND_INVITATION_SCROLLER, 0.7, 2.1, true);
+        await rec.hold(0.3);
+        await rec.scrollContainer(FIND_INVITATION_SCROLLER, 0.98, 1.9, true);
+        await rec.hold(0.35);
       }
     }
     await rec.stop();
   }
 
-  // --- 05: Tabungan Bersama (8.35s — Mobile shows Bottom Sheet Menu Drawer -> Tabungan Bersama!) ---
+  // --- 05: Tabungan Bersama (8.35s — Mobile Drawer + Coachmark 5/10) ---
   clips.tabungan = path.join(tmpDir, `raw-${mode}-tabungan.mp4`);
   if (isMobile) {
     await navigateClean(page, `${baseUrl}/demo`, isMobile);
-    const rec = new DeterministicRecorder(page, clips.tabungan);
+    const rec = new DeterministicRecorder(page, clips.tabungan, isMobile);
     await rec.start();
-    await rec.hold(0.25);
+    await rec.hold(0.2);
     const openedDrawer =
-      (await rec.clickMatch(["nav button", "button"], "Menu", { moveSec: 0.35, settleSec: 0.85 })) ||
-      (await rec.clickMatch(["nav button", "button"], "Lainnya", { moveSec: 0.35, settleSec: 0.85 }));
+      (await rec.clickMatch(["nav button", "button"], "Menu", { moveSec: 0.32, settleSec: 0.7 })) ||
+      (await rec.clickMatch(["nav button", "button"], "Lainnya", { moveSec: 0.32, settleSec: 0.7 }));
     if (openedDrawer) {
-      // Wait for bottom sheet slide animation to settle completely before measuring link coordinates
-      await sleep(350);
-      await rec.clickMatch(['a[href="/demo/tabungan"]'], "", { moveSec: 0.35, settleSec: 0.7 });
+      await sleep(300);
+      await rec.clickMatch(['a[href="/demo/tabungan"]'], "", { moveSec: 0.32, settleSec: 0.55 });
       if (!page.url().includes("/demo/tabungan")) {
         await navigateClean(page, `${baseUrl}/demo/tabungan`, isMobile);
       } else {
@@ -674,85 +847,149 @@ async function recordAllRealScenes(browser, baseUrl, mode, tmpDir) {
     } else {
       await navigateClean(page, `${baseUrl}/demo/tabungan`, isMobile);
     }
-    await rec.hold(0.45);
-    await rec.scrollWindow(420, 2.35);
-    await rec.hold(0.4);
-    await rec.scrollWindow(780, 1.85);
+    await rec.scrollWindow(95, 0.45);
+    await rec.showCoachmark({
+      textMatch: "Total Tabungan Terkumpul",
+      step: 5,
+      title: "Tabungan Bersama & Cashflow",
+      desc: "Pantau setoran pihak pria dan wanita lalu cocokkan dengan jadwal DP vendor.",
+      accent: "#2a5c4e",
+      holdSec: 2.0,
+    });
+    await rec.scrollWindow(560, 2.1);
     await rec.hold(0.35);
     await rec.stop();
   } else {
     await navigateClean(page, `${baseUrl}/demo/tabungan`, isMobile);
-    const rec = new DeterministicRecorder(page, clips.tabungan);
+    const rec = new DeterministicRecorder(page, clips.tabungan, isMobile);
     await rec.start();
-    await rec.hold(0.35);
-    await rec.movePointer(600, 310, 0.5);
-    await rec.scrollWindow(360, 2.6);
+    await rec.scrollWindow(80, 0.5);
+    await rec.showCoachmark({
+      textMatch: "Tabungan Menuju Hari-H",
+      step: 5,
+      title: "Proyeksi Tabungan vs Jadwal DP",
+      desc: "Bandingkan target tabungan bulanan berdua dengan kewajiban DP vendor empat bulan ke depan.",
+      accent: "#2a5c4e",
+      holdSec: 2.2,
+      maxHeight: 270,
+    });
+    await rec.scrollWindow(420, 2.4);
     await rec.hold(0.5);
-    await rec.scrollWindow(720, 2.8);
-    await rec.hold(0.7);
-    await rec.scrollWindow(180, 0.9);
+    await rec.scrollWindow(700, 1.9);
+    await rec.hold(0.35);
     await rec.stop();
   }
 
-  // --- 06: Rundown, Dokumen KUA & Seserahan (9.35s) ---
-  clips.kua_rundown = path.join(tmpDir, `raw-${mode}-kua_rundown.mp4`);
+  // --- 06: Rundown Acara (7.35s — Coachmark 6/10) ---
+  clips.rundown = path.join(tmpDir, `raw-${mode}-rundown.mp4`);
   await navigateClean(page, `${baseUrl}/demo/rundown`, isMobile);
   {
-    const rec = new DeterministicRecorder(page, clips.kua_rundown);
+    const rec = new DeterministicRecorder(page, clips.rundown, isMobile);
     await rec.start();
-    await rec.hold(0.3);
-    await rec.scrollWindow(isMobile ? 340 : 250, 1.85);
-    await rec.hold(0.35);
-    // Navigate live to Dokumen KUA
-    if (!isMobile) {
-      const ok = await rec.clickMatch(["aside a", "a"], "Dokumen KUA", { moveSec: 0.4, settleSec: 0.6 });
-      if (!ok) await navigateClean(page, `${baseUrl}/demo/dokumen-kua`, isMobile);
-      else await injectDemoHelpers(page, isMobile);
-    } else {
-      await navigateClean(page, `${baseUrl}/demo/dokumen-kua`, isMobile);
-      await rec.hold(0.35);
-    }
-    await rec.clickMatch(["button"], "Belum Diurus", { moveSec: 0.42, settleSec: 0.95 });
-    await rec.scrollWindow(isMobile ? 260 : 180, 1.0);
-    // Navigate live to Seserahan & Hadiah
-    if (!isMobile) {
-      const ok = await rec.clickMatch(["aside a", "a"], "Seserahan", { moveSec: 0.4, settleSec: 0.6 });
-      if (!ok) await navigateClean(page, `${baseUrl}/demo/seserahan`, isMobile);
-      else await injectDemoHelpers(page, isMobile);
-    } else {
-      await navigateClean(page, `${baseUrl}/demo/seserahan`, isMobile);
-      await rec.hold(0.35);
-    }
-    await rec.scrollWindow(isMobile ? 340 : 240, 1.55);
+    await rec.scrollWindow(isMobile ? 80 : 40, 0.45);
+    await rec.showCoachmark({
+      selectors: ["button", "div"],
+      textMatch: "Salin WA",
+      step: 6,
+      title: "Rundown Acara Siap Salin WA",
+      desc: "Susun jadwal akad dan resepsi lengkap dengan penanggung jawab, lalu salin satu klik ke grup WhatsApp.",
+      accent: "#0073ea",
+      holdSec: 2.1,
+      preferExactButton: true,
+      maxHeight: 110,
+    });
+    await rec.scrollWindow(isMobile ? 420 : 320, 2.35);
     await rec.hold(0.45);
+    await rec.scrollWindow(isMobile ? 740 : 540, 1.3);
     await rec.stop();
   }
 
-  // --- 07: Timeline H-12 & Angpao Honeymoon (9.00s — Clean final live app finish!) ---
-  clips.checklist_angpao = path.join(tmpDir, `raw-${mode}-checklist_angpao.mp4`);
+  // --- 07: Dokumen KUA & Legal (7.35s — Coachmark 7/10 + Live Status Click) ---
+  clips.dokumen_kua = path.join(tmpDir, `raw-${mode}-dokumen_kua.mp4`);
+  await navigateClean(page, `${baseUrl}/demo/dokumen-kua`, isMobile);
+  {
+    const rec = new DeterministicRecorder(page, clips.dokumen_kua, isMobile);
+    await rec.start();
+    await rec.scrollWindow(isMobile ? 90 : 40, 0.45);
+    await rec.showCoachmark({
+      textMatch: "Kelengkapan Berkas KUA",
+      step: 7,
+      title: "Checklist Berkas KUA N1–N4",
+      desc: "Pisahkan syarat pihak pria, wanita, dan bersama mulai dari surat pengantar hingga SIMKAH.",
+      accent: "#6161ff",
+      holdSec: 2.05,
+      maxHeight: 200,
+    });
+    await rec.scrollWindow(isMobile ? 340 : 210, 1.15);
+    await rec.clickMatch(["button"], "Belum Diurus", { moveSec: 0.4, settleSec: 1.05 });
+    await rec.scrollWindow(isMobile ? 540 : 380, 1.25);
+    await rec.stop();
+  }
+
+  // --- 08: Seserahan & Hadiah (7.35s — Coachmark 8/10) ---
+  clips.seserahan = path.join(tmpDir, `raw-${mode}-seserahan.mp4`);
+  await navigateClean(page, `${baseUrl}/demo/seserahan`, isMobile);
+  {
+    const rec = new DeterministicRecorder(page, clips.seserahan, isMobile);
+    await rec.start();
+    await rec.scrollWindow(isMobile ? 90 : 40, 0.45);
+    await rec.showCoachmark({
+      textMatch: "Total Estimasi",
+      step: 8,
+      title: "Daftar Mahar & Box Seserahan",
+      desc: "Catat daftar mahar, nomor box hias, dan kontrol estimasi dibanding realisasi belanja.",
+      accent: "#9d50dd",
+      holdSec: 2.1,
+      maxHeight: 220,
+    });
+    await rec.scrollWindow(isMobile ? 420 : 280, 2.3);
+    await rec.hold(0.45);
+    await rec.scrollWindow(isMobile ? 680 : 480, 1.35);
+    await rec.stop();
+  }
+
+  // --- 09: Checklist & Timeline H-12 (7.35s — Coachmark 9/10 + Live Check!) ---
+  clips.checklist = path.join(tmpDir, `raw-${mode}-checklist.mp4`);
   await navigateClean(page, `${baseUrl}/demo/checklist`, isMobile);
   {
-    const rec = new DeterministicRecorder(page, clips.checklist_angpao);
+    const rec = new DeterministicRecorder(page, clips.checklist, isMobile);
     await rec.start();
+    await rec.scrollWindow(isMobile ? 150 : 90, 0.5);
+    await rec.showCoachmark({
+      textMatch: "H-12 Bulan",
+      step: 9,
+      title: "Timeline Tugas Sejak H-12 Bulan",
+      desc: "Panduan persiapan terstruktur dari dua belas bulan sebelum hari pernikahan lengkap dengan PIC.",
+      accent: "#fdab3d",
+      holdSec: 2.05,
+      maxHeight: 230,
+    });
+    await rec.clickMatch(["main button[aria-label]", "button"], "Tandai", { moveSec: 0.4, settleSec: 0.95 });
+    await rec.scrollWindow(isMobile ? 520 : 360, 2.35);
     await rec.hold(0.35);
-    await rec.clickMatch(["main button[aria-label]", "button"], "Tandai", { moveSec: 0.42, settleSec: 0.85 });
-    await rec.scrollWindow(isMobile ? 280 : 200, 1.35);
-    // Navigate live to Angpao & Gift Bridge
-    const clickedAngpao = await rec.clickMatch(
-      isMobile ? ["nav a", "a"] : ["aside a", "a"],
-      "Angpao",
-      { moveSec: 0.42, settleSec: 0.7 }
-    );
-    if (!clickedAngpao) {
-      await navigateClean(page, `${baseUrl}/demo/angpao`, isMobile);
-    } else {
-      await injectDemoHelpers(page, isMobile);
-    }
+    await rec.stop();
+  }
+
+  // --- 10: Angpao & Dompet Honeymoon (8.00s — Coachmark 10/10) ---
+  clips.angpao = path.join(tmpDir, `raw-${mode}-angpao.mp4`);
+  await navigateClean(page, `${baseUrl}/demo/angpao`, isMobile);
+  {
+    const rec = new DeterministicRecorder(page, clips.angpao, isMobile);
+    await rec.start();
+    await rec.scrollWindow(isMobile ? 190 : 120, 0.65);
+    await rec.showCoachmark({
+      textMatch: "Aksi Cepat Jembatan Angpao",
+      step: 10,
+      title: "Rekap Angpao ke Dana Honeymoon",
+      desc: "Catat amplop tunai, transfer, dan kado tamu lalu alokasikan langsung ke dompet bulan madu.",
+      accent: "#2a5c4e",
+      holdSec: 2.25,
+      maxHeight: 210,
+    });
+    await rec.scrollWindow(isMobile ? 540 : 400, 2.45);
     await rec.hold(0.5);
-    await rec.scrollWindow(isMobile ? 480 : 360, 2.55);
-    await rec.hold(0.65);
-    await rec.scrollWindow(0, 1.15);
-    await rec.hold(0.35);
+    await rec.scrollWindow(0, 1.35);
+    await rec.hold(0.25);
     await rec.stop();
   }
 
@@ -761,249 +998,22 @@ async function recordAllRealScenes(browser, baseUrl, mode, tmpDir) {
 }
 
 // ============================================================================
-// Studio Frame Cutout Overlays (True Alpha Hole, No Blue Line Under Device)
+// Normalize Full-Screen Clips + Crossfade (xfade) + Mixed 80s Audio + Export
 // ============================================================================
-const LOGO_RINGS_SVG = (size = 28) => `
-<svg width="${Math.round(size * 1.45)}" height="${size}" viewBox="0 0 42 28" fill="none" xmlns="http://www.w3.org/2000/svg">
-  <path d="M12.5 5.2L15.2 2.5H18.8L21.5 5.2L17 9.3L12.5 5.2Z" stroke="#323338" stroke-width="2" stroke-linejoin="round"/>
-  <circle cx="14.5" cy="17.2" r="8.2" stroke="#323338" stroke-width="2.8"/>
-  <circle cx="26.5" cy="17.2" r="8.2" stroke="#6161ff" stroke-width="2.8"/>
-</svg>`;
-
-async function extractAppFonts(browser, baseUrl) {
-  const fontPage = await browser.newPage();
-  await fontPage.goto(`${baseUrl}/demo`, { waitUntil: "domcontentloaded", timeout: 45000 });
-  await fontPage.evaluate(() => document.fonts.ready);
-  const res = await fontPage.evaluate(() => {
-    const links = [...document.querySelectorAll('link[rel="stylesheet"]')].map((l) => l.outerHTML);
-    return { fontStyles: links.join("\n"), htmlClass: document.documentElement.className };
-  });
-  await fontPage.close();
-  return res;
-}
-
-async function renderChapterOverlays(browser, baseUrl, mode, tmpDir, fontMeta) {
+function normalizeFullScreenClip({ rawClip, mode, targetDuration, outMp4 }) {
   const isMobile = mode === "mobile";
   const W = isMobile ? 1080 : 1920;
   const H = isMobile ? 1920 : 1080;
-
-  const page = await browser.newPage();
-  await page.setViewport({ width: W, height: H, deviceScaleFactor: 1 });
-  const { fontStyles, htmlClass } = fontMeta;
-  const overlayPaths = {};
-
-  for (const ch of CHAPTERS) {
-    const outPng = path.join(tmpDir, `overlay-${mode}-${ch.id}.png`);
-    const html = (isMobile
-      ? buildMobileOverlayHtml(ch, fontStyles, baseUrl)
-      : buildDesktopOverlayHtml(ch, fontStyles, baseUrl)
-    ).replace("<html>", `<html class="${htmlClass}">`);
-
-    await page.setContent(html, { waitUntil: "load" });
-    await page.evaluate(() => document.fonts.ready);
-    await sleep(80);
-    await page.screenshot({ path: outPng, omitBackground: true });
-    overlayPaths[ch.id] = outPng;
-  }
-
-  await page.close();
-  return overlayPaths;
-}
-
-function buildDesktopOverlayHtml(ch, fontStyles, baseUrl) {
-  return `<!DOCTYPE html>
-<html>
-<head>
-<meta charset="utf-8" />
-<base href="${baseUrl}/" />
-${fontStyles}
-<style>
-  * { box-sizing: border-box; margin: 0; padding: 0; }
-  html, body {
-    width: 1920px; height: 1080px; overflow: hidden;
-    background: transparent !important;
-    font-family: var(--font-poppins), 'Poppins', -apple-system, sans-serif;
-    -webkit-font-smoothing: antialiased;
-  }
-</style>
-</head>
-<body>
-  <svg width="1920" height="1080" viewBox="0 0 1920 1080" style="position:absolute;inset:0;">
-    <defs>
-      <pattern id="dotGrid" width="24" height="24" patternUnits="userSpaceOnUse">
-        <circle cx="2" cy="2" r="1.2" fill="rgba(97,97,255,0.13)" />
-      </pattern>
-      <radialGradient id="glowL" cx="15%" cy="15%" r="45%">
-        <stop offset="0%" stop-color="#dbdbff" stop-opacity="0.7" />
-        <stop offset="100%" stop-color="#f0f3ff" stop-opacity="0" />
-      </radialGradient>
-      <radialGradient id="glowR" cx="88%" cy="85%" r="45%">
-        <stop offset="0%" stop-color="#fcd0f8" stop-opacity="0.45" />
-        <stop offset="100%" stop-color="#f0f3ff" stop-opacity="0" />
-      </radialGradient>
-      <mask id="screenHole">
-        <rect x="0" y="0" width="1920" height="1080" fill="white" />
-        <path d="M 160 144 H 1760 V 1024 A 20 20 0 0 1 1740 1044 H 180 A 20 20 0 0 1 160 1024 Z" fill="black" />
-      </mask>
-      <filter id="winShadow" x="-10%" y="-10%" width="120%" height="120%">
-        <feDropShadow dx="0" dy="14" stdDeviation="24" flood-color="#595ad4" flood-opacity="0.16" />
-      </filter>
-    </defs>
-
-    <g mask="url(#screenHole)">
-      <rect x="0" y="0" width="1920" height="1080" fill="#f0f3ff" />
-      <rect x="0" y="0" width="1920" height="1080" fill="url(#glowL)" />
-      <rect x="0" y="0" width="1920" height="1080" fill="url(#glowR)" />
-      <rect x="0" y="0" width="1920" height="1080" fill="url(#dotGrid)" />
-      <rect x="158" y="98" width="1604" height="948" rx="22" fill="#ffffff" filter="url(#winShadow)" />
-    </g>
-
-    <path d="M 160 144 V 120 A 20 20 0 0 1 180 100 H 1740 A 20 20 0 0 1 1760 120 V 144 Z" fill="#ffffff" />
-    <line x1="160" y1="144" x2="1760" y2="144" stroke="#dddfeb" stroke-width="1.5" />
-    <rect x="160" y="100" width="1600" height="944" rx="20" fill="none" stroke="#dddfeb" stroke-width="2" />
-
-    <circle cx="192" cy="122" r="6.5" fill="#ff7575" />
-    <circle cx="214" cy="122" r="6.5" fill="#fdab3d" />
-    <circle cx="236" cy="122" r="6.5" fill="#2a5c4e" />
-  </svg>
-
-  <div style="position:absolute;top:107px;left:50%;transform:translateX(-50%);height:30px;padding:0 18px;border-radius:999px;background:#f0f3ff;border:1px solid #dddfeb;display:flex;align-items:center;gap:8px;font-size:13px;font-weight:500;color:#535768;">
-    <span style="width:7px;height:7px;border-radius:99px;background:#2a5c4e;display:inline-block;"></span>
-    <span>https://${ch.urlDisplay}</span>
-  </div>
-
-  <div style="position:absolute;top:110px;right:184px;display:flex;align-items:center;gap:6px;font-size:12px;font-weight:600;color:#6161ff;">
-    <span style="width:7px;height:7px;border-radius:99px;background:#6161ff;display:inline-block;"></span>
-    <span>Demo Aplikasi Asli</span>
-  </div>
-
-  <div style="position:absolute;top:24px;left:160px;right:160px;height:60px;display:flex;align-items:center;justify-content:space-between;gap:24px;">
-    <div style="display:flex;align-items:center;gap:12px;background:#ffffff;border:1.5px solid #dddfeb;border-radius:999px;padding:8px 20px 8px 14px;box-shadow:0 4px 18px rgba(89,90,212,0.08);">
-      ${LOGO_RINGS_SVG(24)}
-      <span style="font-size:19px;font-weight:600;letter-spacing:-0.02em;color:#323338;">NikahPlan</span>
-      <span style="font-size:13px;font-weight:500;color:#6161ff;background:#f0f3ff;padding:3px 10px;border-radius:999px;">nikahplan.id</span>
-    </div>
-
-    <div style="display:flex;align-items:center;gap:14px;background:#ffffff;border:1.5px solid #dddfeb;border-radius:999px;padding:8px 24px 8px 12px;box-shadow:0 4px 18px rgba(89,90,212,0.08);">
-      <span style="display:inline-flex;align-items:center;gap:7px;border-radius:999px;background:${ch.accent};color:#ffffff;font-size:13px;font-weight:600;padding:5px 14px;letter-spacing:-0.01em;">
-        ${ch.index} · ${ch.badge}
-      </span>
-      <span style="font-size:19px;font-weight:600;letter-spacing:-0.02em;color:#323338;">
-        ${ch.desktopTitle}
-      </span>
-    </div>
-  </div>
-</body>
-</html>`;
-}
-
-function buildMobileOverlayHtml(ch, fontStyles, baseUrl) {
-  const lines = ch.mobileTitle.split("\n");
-  return `<!DOCTYPE html>
-<html>
-<head>
-<meta charset="utf-8" />
-<base href="${baseUrl}/" />
-${fontStyles}
-<style>
-  * { box-sizing: border-box; margin: 0; padding: 0; }
-  html, body {
-    width: 1080px; height: 1920px; overflow: hidden;
-    background: transparent !important;
-    font-family: var(--font-poppins), 'Poppins', -apple-system, sans-serif;
-    -webkit-font-smoothing: antialiased;
-  }
-</style>
-</head>
-<body>
-  <svg width="1080" height="1920" viewBox="0 0 1080 1920" style="position:absolute;inset:0;">
-    <defs>
-      <pattern id="dotGridM" width="24" height="24" patternUnits="userSpaceOnUse">
-        <circle cx="2" cy="2" r="1.25" fill="rgba(97,97,255,0.13)" />
-      </pattern>
-      <radialGradient id="glowMT" cx="20%" cy="14%" r="55%">
-        <stop offset="0%" stop-color="#dbdbff" stop-opacity="0.78" />
-        <stop offset="100%" stop-color="#f0f3ff" stop-opacity="0" />
-      </radialGradient>
-      <radialGradient id="glowMB" cx="85%" cy="86%" r="50%">
-        <stop offset="0%" stop-color="#fcd0f8" stop-opacity="0.48" />
-        <stop offset="100%" stop-color="#f0f3ff" stop-opacity="0" />
-      </radialGradient>
-      <mask id="phoneHole">
-        <rect x="0" y="0" width="1080" height="1920" fill="white" />
-        <rect x="127" y="312" width="826" height="1510" rx="42" fill="black" />
-      </mask>
-      <filter id="phoneShadow" x="-15%" y="-10%" width="130%" height="120%">
-        <feDropShadow dx="0" dy="22" stdDeviation="28" flood-color="#323338" flood-opacity="0.22" />
-      </filter>
-    </defs>
-
-    <g mask="url(#phoneHole)">
-      <rect x="0" y="0" width="1080" height="1920" fill="#f0f3ff" />
-      <rect x="0" y="0" width="1080" height="1920" fill="url(#glowMT)" />
-      <rect x="0" y="0" width="1080" height="1920" fill="url(#glowMB)" />
-      <rect x="0" y="0" width="1080" height="1920" fill="url(#dotGridM)" />
-      <rect x="111" y="296" width="858" height="1542" rx="56" fill="#23252d" filter="url(#phoneShadow)" />
-      <rect x="114" y="299" width="852" height="1536" rx="53" fill="none" stroke="rgba(255,255,255,0.16)" stroke-width="2" />
-      <rect x="105" y="510" width="6" height="72" rx="3" fill="#323338" />
-      <rect x="105" y="610" width="6" height="106" rx="3" fill="#323338" />
-      <rect x="969" y="575" width="6" height="132" rx="3" fill="#323338" />
-    </g>
-
-    <rect x="127" y="312" width="826" height="1510" rx="42" fill="none" stroke="rgba(255,255,255,0.14)" stroke-width="1.5" />
-    <rect x="476" y="322" width="128" height="24" rx="12" fill="#181920" />
-  </svg>
-
-  <div style="position:absolute;top:88px;left:64px;right:64px;display:flex;flex-direction:column;align-items:center;text-align:center;gap:12px;">
-    <div style="display:flex;align-items:center;gap:12px;">
-      <div style="display:inline-flex;align-items:center;gap:9px;background:#ffffff;border:1.5px solid #dddfeb;border-radius:999px;padding:7px 18px 7px 13px;box-shadow:0 4px 16px rgba(89,90,212,0.08);">
-        ${LOGO_RINGS_SVG(21)}
-        <span style="font-size:18px;font-weight:600;letter-spacing:-0.02em;color:#323338;">nikahplan.id</span>
-      </div>
-      <span style="display:inline-flex;align-items:center;gap:6px;border-radius:999px;background:${ch.accent};color:#ffffff;font-size:16px;font-weight:600;padding:8px 18px;box-shadow:0 6px 18px rgba(97,97,255,0.22);">
-        ${ch.index} · ${ch.badge}
-      </span>
-    </div>
-
-    <div style="font-size:38px;font-weight:600;line-height:1.2;letter-spacing:-0.025em;color:#323338;">
-      ${lines.join("<br/>")}
-    </div>
-  </div>
-</body>
-</html>`;
-}
-
-// ============================================================================
-// FFmpeg Compositing + Smooth Crossfade (xfade) + Audio Mix + Dual Export
-// ============================================================================
-function compositeLiveChapter({ rawClip, overlayPng, mode, targetDuration, outMp4 }) {
-  const isMobile = mode === "mobile";
-  const W = isMobile ? 1080 : 1920;
-  const H = isMobile ? 1920 : 1080;
-  const slotW = isMobile ? 826 : 1600;
-  const slotH = isMobile ? 1510 : 900;
-  const slotX = isMobile ? 127 : 160;
-  const slotY = isMobile ? 312 : 144;
 
   const actualDur = getDuration(rawClip);
-  const safeRatio = actualDur > 0.5 ? Math.max(0.75, Math.min(1.35, targetDuration / actualDur)) : 1.0;
-
-  const filterComplex = [
-    `[0:v]setpts=${safeRatio.toFixed(5)}*PTS,fps=${FPS},scale=${slotW}:${slotH}:flags=lanczos,setsar=1[app]`,
-    `color=c=#f0f3ff:s=${W}x${H}:r=${FPS}:d=${targetDuration}[bg]`,
-    `[bg][app]overlay=x=${slotX}:y=${slotY}:shortest=0[mid]`,
-    `[mid][1:v]overlay=0:0:shortest=0,trim=duration=${targetDuration},setpts=PTS-STARTPTS,format=yuv420p[outv]`,
-  ].join(";");
+  const safeRatio = actualDur > 0.5 ? Math.max(0.75, Math.min(1.38, targetDuration / actualDur)) : 1.0;
 
   runSync(
     FFMPEG,
     [
       "-y",
       "-i", rawClip,
-      "-loop", "1",
-      "-i", overlayPng,
-      "-filter_complex", filterComplex,
-      "-map", "[outv]",
+      "-vf", `setpts=${safeRatio.toFixed(5)}*PTS,fps=${FPS},scale=${W}:${H}:flags=lanczos,setsar=1,trim=duration=${targetDuration},setpts=PTS-STARTPTS,format=yuv420p`,
       "-t", String(targetDuration),
       "-c:v", "libx264",
       "-preset", "veryfast",
@@ -1014,27 +1024,37 @@ function compositeLiveChapter({ rawClip, overlayPng, mode, targetDuration, outMp
       "-video_track_timescale", "30000",
       outMp4,
     ],
-    `composite ${path.basename(outMp4)}`
+    `normalize ${path.basename(outMp4)}`
   );
 }
 
 function buildMixedAudio({ audioAssets, voPath, bgmOverride, outWav }) {
   const bgmFile = bgmOverride || audioAssets.bgm;
-  // Synced to the 7 smooth crossfade chapters (0, 7, 15, 23, 34, 42, 51)
+  // Synced to all 10 Coachmark pop-ins + 9 crossfade transitions + interactive clicks
   const sfxEvents = [
-    { file: audioAssets.pop, at: 0.25, vol: 0.24 },
-    { file: audioAssets.whoosh, at: 6.9, vol: 0.26 },
-    { file: audioAssets.whoosh, at: 14.9, vol: 0.26 },
-    { file: audioAssets.click, at: 16.7, vol: 0.34 },
-    { file: audioAssets.pop, at: 19.3, vol: 0.26 },
-    { file: audioAssets.whoosh, at: 22.9, vol: 0.26 },
-    { file: audioAssets.chime, at: 24.4, vol: 0.42 }, // Buka Undangan!
-    { file: audioAssets.whoosh, at: 33.9, vol: 0.26 },
-    { file: audioAssets.click, at: 35.1, vol: 0.34 },
-    { file: audioAssets.whoosh, at: 41.9, vol: 0.26 },
-    { file: audioAssets.check, at: 46.2, vol: 0.4 },
-    { file: audioAssets.whoosh, at: 50.9, vol: 0.26 },
-    { file: audioAssets.check, at: 52.1, vol: 0.4 },
+    { file: audioAssets.pop, at: 0.75, vol: 0.28 },
+    { file: audioAssets.whoosh, at: 7.9, vol: 0.24 },
+    { file: audioAssets.pop, at: 9.2, vol: 0.28 },
+    { file: audioAssets.whoosh, at: 15.9, vol: 0.24 },
+    { file: audioAssets.pop, at: 16.8, vol: 0.28 },
+    { file: audioAssets.click, at: 19.8, vol: 0.32 },
+    { file: audioAssets.whoosh, at: 24.9, vol: 0.24 },
+    { file: audioAssets.pop, at: 25.8, vol: 0.28 },
+    { file: audioAssets.chime, at: 28.6, vol: 0.42 }, // Buka Undangan!
+    { file: audioAssets.whoosh, at: 35.9, vol: 0.24 },
+    { file: audioAssets.pop, at: 37.2, vol: 0.28 },
+    { file: audioAssets.whoosh, at: 43.9, vol: 0.24 },
+    { file: audioAssets.pop, at: 44.6, vol: 0.28 },
+    { file: audioAssets.whoosh, at: 50.9, vol: 0.24 },
+    { file: audioAssets.pop, at: 51.6, vol: 0.28 },
+    { file: audioAssets.check, at: 55.6, vol: 0.4 }, // Status KUA updated!
+    { file: audioAssets.whoosh, at: 57.9, vol: 0.24 },
+    { file: audioAssets.pop, at: 58.6, vol: 0.28 },
+    { file: audioAssets.whoosh, at: 64.9, vol: 0.24 },
+    { file: audioAssets.pop, at: 65.6, vol: 0.28 },
+    { file: audioAssets.check, at: 68.7, vol: 0.4 }, // Checklist checked!
+    { file: audioAssets.whoosh, at: 71.9, vol: 0.24 },
+    { file: audioAssets.pop, at: 72.7, vol: 0.28 },
   ];
 
   const inputs = ["-i", bgmFile];
@@ -1043,7 +1063,7 @@ function buildMixedAudio({ audioAssets, voPath, bgmOverride, outWav }) {
 
   const bgmVol = voPath ? 0.22 : 0.72;
   const filterParts = [
-    `[0:a]atrim=0:60,asetpts=PTS-STARTPTS,volume=${bgmVol}[bgm]`,
+    `[0:a]atrim=0:${TOTAL_DURATION},asetpts=PTS-STARTPTS,volume=${bgmVol}[bgm]`,
   ];
   const mixLabels = ["[bgm]"];
 
@@ -1063,7 +1083,7 @@ function buildMixedAudio({ audioAssets, voPath, bgmOverride, outWav }) {
   }
 
   filterParts.push(
-    `${mixLabels.join("")}amix=inputs=${mixLabels.length}:duration=first:normalize=0,alimiter=limit=0.92,atrim=0:60[aout]`
+    `${mixLabels.join("")}amix=inputs=${mixLabels.length}:duration=first:normalize=0,alimiter=limit=0.92,atrim=0:${TOTAL_DURATION}[aout]`
   );
 
   runSync(
@@ -1075,7 +1095,7 @@ function buildMixedAudio({ audioAssets, voPath, bgmOverride, outWav }) {
       "-map", "[aout]",
       "-ar", "44100",
       "-ac", "2",
-      "-t", "60",
+      "-t", String(TOTAL_DURATION),
       outWav,
     ],
     "mix audio"
@@ -1093,7 +1113,6 @@ function assembleWithXfade({ segmentInfos, mixedAudioWav, mode, promoOut, webOut
   inputs.push("-i", mixedAudioWav);
   const audioIdx = segmentInfos.length;
 
-  // Build smooth chained xfade filtergraph across all 7 chapters
   const filters = [];
   for (let i = 0; i < segmentInfos.length; i++) {
     filters.push(`[${i}:v]settb=AVTB,fps=${FPS},format=yuv420p[v${i}]`);
@@ -1110,7 +1129,7 @@ function assembleWithXfade({ segmentInfos, mixedAudioWav, mode, promoOut, webOut
     prevLabel = nextLabel;
   }
 
-  // 1. Promo Master (Full HD 1080p, smooth 30fps, clean yuv420p)
+  // 1. Promo Master (Full-Screen 1080p, 30fps, clean yuv420p)
   runSync(
     FFMPEG,
     [
@@ -1119,7 +1138,7 @@ function assembleWithXfade({ segmentInfos, mixedAudioWav, mode, promoOut, webOut
       "-filter_complex", filters.join(";"),
       "-map", "[vout]",
       "-map", `${audioIdx}:a:0`,
-      "-t", "60",
+      "-t", String(TOTAL_DURATION),
       "-c:v", "libx264",
       "-profile:v", "high",
       "-level:v", "4.1",
@@ -1135,10 +1154,10 @@ function assembleWithXfade({ segmentInfos, mixedAudioWav, mode, promoOut, webOut
     `export promo ${mode}`
   );
 
-  // 2. Web-Optimized MP4 for Landing Page
+  // 2. Web-Optimized MP4 for Landing Page (lightweight ~3.5-4.8 MB for 80s, +faststart)
   const webScale = isMobile ? "540:960" : "1280:720";
-  const webMaxRate = isMobile ? "480k" : "600k";
-  const webBufSize = isMobile ? "960k" : "1200k";
+  const webMaxRate = isMobile ? "420k" : "480k";
+  const webBufSize = isMobile ? "840k" : "960k";
   runSync(
     FFMPEG,
     [
@@ -1162,14 +1181,14 @@ function assembleWithXfade({ segmentInfos, mixedAudioWav, mode, promoOut, webOut
     `export web ${mode}`
   );
 
-  // 3. Visual QA Contact Sheet (12 evenly-spaced frames across 0s..59s)
-  const tileScale = isMobile ? "270:480" : "480:270";
+  // 3. Visual QA Contact Sheet (15 evenly-spaced frames in 5x3 grid covering all 10 features!)
+  const tileScale = isMobile ? "240:426" : "426:240";
   runSync(
     FFMPEG,
     [
       "-y",
       "-i", promoOut,
-      "-vf", `fps=1/5,scale=${tileScale}:flags=lanczos,tile=4x3:padding=8:margin=8:color=#323338`,
+      "-vf", `fps=15/80,scale=${tileScale}:flags=lanczos,tile=5x3:padding=8:margin=8:color=#323338`,
       "-frames:v", "1",
       "-q:v", "3",
       qaSheetOut,
@@ -1188,9 +1207,9 @@ async function main() {
   fs.rmSync(tmpDir, { recursive: true, force: true });
   fs.mkdirSync(tmpDir, { recursive: true });
 
-  console.log("[1/5] Generating royalty-free BGM & UI SFX audio...");
-  const audioAssets = generateAllAudio(path.join(tmpDir, "audio"));
-  const mixedAudioWav = path.join(tmpDir, "mixed-60s.wav");
+  console.log(`[1/4] Generating ${TOTAL_DURATION}s royalty-free BGM & UI SFX audio...`);
+  const audioAssets = generateAllAudio(path.join(tmpDir, "audio"), TOTAL_DURATION);
+  const mixedAudioWav = path.join(tmpDir, "mixed-80s.wav");
   buildMixedAudio({
     audioAssets,
     voPath: args.vo,
@@ -1202,11 +1221,11 @@ async function main() {
   const port = args.port || (await getFreePort());
   const baseUrl = args.url || `http://127.0.0.1:${port}`;
   if (!args.url) {
-    console.log(`[2/5] Starting local Next.js production server at ${baseUrl}...`);
+    console.log(`[2/4] Starting local Next.js production server at ${baseUrl}...`);
     serverChild = startLocalServer(port);
     await waitForServer(baseUrl);
   } else {
-    console.log(`[2/5] Using running server at ${baseUrl}...`);
+    console.log(`[2/4] Using running server at ${baseUrl}...`);
     await waitForServer(baseUrl);
   }
 
@@ -1225,29 +1244,24 @@ async function main() {
       ],
     });
 
-    const fontMeta = await extractAppFonts(browser, baseUrl);
     const modes = args.only ? [args.only] : ["desktop", "mobile"];
     for (const mode of modes) {
-      console.log(`\n[3/5] Capturing SMOOTH 30fps live /demo chapters (${mode.toUpperCase()})...`);
+      console.log(`\n[3/4] Capturing FULL-SCREEN 30fps Coachmark chapters (${mode.toUpperCase()})...`);
       const rawClips = await recordAllRealScenes(browser, baseUrl, mode, tmpDir);
-
-      console.log(`[4/5] Rendering studio overlays & compositing (${mode.toUpperCase()})...`);
-      const overlays = await renderChapterOverlays(browser, baseUrl, mode, tmpDir, fontMeta);
 
       const segmentInfos = [];
       for (const ch of CHAPTERS) {
-        const compMp4 = path.join(tmpDir, `seg-${mode}-${ch.index}-${ch.id}.mp4`);
-        compositeLiveChapter({
+        const normMp4 = path.join(tmpDir, `seg-${mode}-${ch.index}-${ch.id}.mp4`);
+        normalizeFullScreenClip({
           rawClip: rawClips[ch.id],
-          overlayPng: overlays[ch.id],
           mode,
           targetDuration: ch.clipDuration,
-          outMp4: compMp4,
+          outMp4: normMp4,
         });
-        segmentInfos.push({ path: compMp4, duration: ch.clipDuration });
+        segmentInfos.push({ path: normMp4, duration: ch.clipDuration });
       }
 
-      console.log(`[5/5] Crossfading & exporting 60s Promo Master + Web MP4 (${mode.toUpperCase()})...`);
+      console.log(`[4/4] Crossfading & exporting 80s Promo Master + Web MP4 (${mode.toUpperCase()})...`);
       const promoOut =
         mode === "desktop"
           ? path.join(ROOT, "exports/videos/nikahplan-demo-desktop-1080p.mp4")

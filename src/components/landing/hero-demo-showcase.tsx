@@ -31,18 +31,18 @@ const DEMO_CHAPTERS: DemoChapter[] = [
   {
     id: "dashboard",
     time: 0,
-    end: 7,
+    end: 8,
     timeLabel: "0:00",
     label: "Dashboard Anggaran",
     mobileLabel: "Anggaran",
-    shortDesc: "Total budget & pembagian dana dua keluarga",
+    shortDesc: "Sisa budget & pembagian dana dua keluarga",
     accent: "#6161ff",
   },
   {
     id: "vendors",
-    time: 7,
-    end: 15,
-    timeLabel: "0:07",
+    time: 8,
+    end: 16,
+    timeLabel: "0:08",
     label: "Vendor & Termin DP",
     mobileLabel: "Vendor DP",
     shortDesc: "Jadwal pembayaran DP vendor anti terlewat",
@@ -50,9 +50,9 @@ const DEMO_CHAPTERS: DemoChapter[] = [
   },
   {
     id: "undangan",
-    time: 15,
-    end: 23,
-    timeLabel: "0:15",
+    time: 16,
+    end: 25,
+    timeLabel: "0:16",
     label: "12 Tema Undangan",
     mobileLabel: "12 Tema",
     shortDesc: "Ganti desain undangan digital secara real-time",
@@ -60,9 +60,9 @@ const DEMO_CHAPTERS: DemoChapter[] = [
   },
   {
     id: "preview_undangan",
-    time: 23,
-    end: 34,
-    timeLabel: "0:23",
+    time: 25,
+    end: 36,
+    timeLabel: "0:25",
     label: "Preview Live Undangan",
     mobileLabel: "Isi Undangan",
     shortDesc: "Buka undangan live: mempelai, jadwal, amplop & RSVP",
@@ -70,23 +70,63 @@ const DEMO_CHAPTERS: DemoChapter[] = [
   },
   {
     id: "tabungan",
-    time: 34,
-    end: 42,
-    timeLabel: "0:34",
+    time: 36,
+    end: 44,
+    timeLabel: "0:36",
     label: "Tabungan Bersama",
     mobileLabel: "Tabungan",
     shortDesc: "Target bulanan & proyeksi cashflow DP",
     accent: "#2a5c4e",
   },
   {
-    id: "kua_angpao",
-    time: 42,
-    end: 60,
-    timeLabel: "0:42",
-    label: "KUA, Timeline & Angpao",
-    mobileLabel: "KUA & Angpao",
-    shortDesc: "Rundown WA, berkas KUA, seserahan & honeymoon",
+    id: "rundown",
+    time: 44,
+    end: 51,
+    timeLabel: "0:44",
+    label: "Rundown Acara",
+    mobileLabel: "Rundown WA",
+    shortDesc: "Jadwal akad & resepsi siap salin ke WhatsApp",
     accent: "#0073ea",
+  },
+  {
+    id: "dokumen_kua",
+    time: 51,
+    end: 58,
+    timeLabel: "0:51",
+    label: "Dokumen KUA & Legal",
+    mobileLabel: "Berkas KUA",
+    shortDesc: "Checklist N1–N4, imunisasi & daftar SIMKAH",
+    accent: "#6161ff",
+  },
+  {
+    id: "seserahan",
+    time: 58,
+    end: 65,
+    timeLabel: "0:58",
+    label: "Seserahan & Hadiah",
+    mobileLabel: "Seserahan",
+    shortDesc: "Daftar mahar, nomor box hias & kontrol biaya",
+    accent: "#9d50dd",
+  },
+  {
+    id: "checklist",
+    time: 65,
+    end: 72,
+    timeLabel: "1:05",
+    label: "Checklist H-12",
+    mobileLabel: "Checklist",
+    shortDesc: "Master tugas H-12 bulan hingga Hari-H & PIC",
+    accent: "#fdab3d",
+  },
+  {
+    id: "angpao",
+    time: 72,
+    end: 80,
+    timeLabel: "1:12",
+    label: "Angpao & Honeymoon",
+    mobileLabel: "Angpao",
+    shortDesc: "Rekap amplop tamu & dompet dana bulan madu",
+    accent: "#2a5c4e",
   },
 ];
 
@@ -111,7 +151,7 @@ const VIDEO_SOURCES: Record<
 };
 
 function formatSeconds(sec: number): string {
-  const clamped = Math.max(0, Math.min(60, Math.floor(sec)));
+  const clamped = Math.max(0, Math.floor(sec));
   const m = Math.floor(clamped / 60);
   const s = clamped % 60;
   return `${m}:${String(s).padStart(2, "0")}`;
@@ -128,7 +168,7 @@ export function HeroDemoShowcase() {
   const [userPaused, setUserPaused] = useState(false);
   const [inView, setInView] = useState(true);
   const [currentTime, setCurrentTime] = useState(0);
-  const [duration, setDuration] = useState(60);
+  const [duration, setDuration] = useState(80);
 
   // Auto-select matching device preview on client mount
   useEffect(() => {
@@ -188,7 +228,7 @@ export function HeroDemoShowcase() {
       const vid = videoRef.current;
       if (!vid) return;
       const onLoaded = () => {
-        if (resumeTime > 0 && resumeTime < 58) {
+        if (resumeTime > 0 && resumeTime < 78) {
           try {
             vid.currentTime = resumeTime;
           } catch {
@@ -273,7 +313,7 @@ export function HeroDemoShowcase() {
               <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-[#2a5c4e] opacity-60" />
               <span className="relative inline-flex h-2 w-2 rounded-full bg-[#2a5c4e]" />
             </span>
-            Video Demo Aplikasi Asli · 60 Detik
+            Tur Fitur Aplikasi Asli · {formatSeconds(duration)}
           </span>
           {activeChapter && (
             <span className="hidden md:inline-flex items-center gap-1.5 rounded-full bg-[#edf1fc] px-3 py-1 text-xs font-medium text-[#323338]">
